@@ -1,0 +1,508 @@
+﻿[
+  {
+    "avatar_code": "AVT-101",
+    "slug": "sagrado-coracao-de-jesus",
+    "label": "Sagrado Coração de Jesus",
+    "category": "jesus",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Ivory tunic, wine-red mantle, cruciform halo, radiant heart crowned with thorns and a small cross at the chest.",
+    "sort_order": 1
+  },
+  {
+    "avatar_code": "AVT-102",
+    "slug": "jesus-bom-pastor",
+    "label": "Jesus Bom Pastor",
+    "category": "jesus",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Ivory tunic, muted olive cloak, a small white lamb held close and a shepherd’s staff.",
+    "sort_order": 2
+  },
+  {
+    "avatar_code": "AVT-103",
+    "slug": "jesus-misericordioso",
+    "label": "Jesus Misericordioso",
+    "category": "jesus",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Ivory tunic, blessing hand, one pale ray and one red ray from the chest as in the Divine Mercy image, contained within the silhouette.",
+    "sort_order": 3
+  },
+  {
+    "avatar_code": "AVT-104",
+    "slug": "cristo-rei",
+    "label": "Cristo Rei",
+    "category": "jesus",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Gold crown, deep red royal mantle over ivory, one hand blessing and a small globus cruciger.",
+    "sort_order": 4
+  },
+  {
+    "avatar_code": "AVT-105",
+    "slug": "menino-jesus",
+    "label": "Menino Jesus",
+    "category": "jesus",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Traditional Infant Jesus, ivory tunic, tiny blessing hand, simple cruciform halo and a small orb with cross.",
+    "sort_order": 5
+  },
+  {
+    "avatar_code": "AVT-106",
+    "slug": "cristo-pantocrator",
+    "label": "Jesus Cristo Pantocrator",
+    "category": "jesus",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Byzantine ivory and burgundy robes, frontal gaze, cruciform halo, blessing and closed gilded Gospel book.",
+    "sort_order": 6
+  },
+  {
+    "avatar_code": "AVT-107",
+    "slug": "nossa-senhora-de-fatima",
+    "label": "Nossa Senhora de Fátima",
+    "category": "nossa-senhora",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "White veil and mantle with fine gold edging, hands joined around a small white rosary.",
+    "sort_order": 7
+  },
+  {
+    "avatar_code": "AVT-108",
+    "slug": "nossa-senhora-de-lourdes",
+    "label": "Nossa Senhora de Lourdes",
+    "category": "nossa-senhora",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "White veil and gown, broad blue sash visible at the waist and hands joined in prayer with a rosary.",
+    "sort_order": 8
+  },
+  {
+    "avatar_code": "AVT-109",
+    "slug": "nossa-senhora-aparecida",
+    "label": "Nossa Senhora Aparecida",
+    "category": "nossa-senhora",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Dark terracotta likeness, hands joined, broad deep navy triangular mantle with gold embroidery and the small Brazilian imperial crown.",
+    "sort_order": 9
+  },
+  {
+    "avatar_code": "AVT-110",
+    "slug": "nossa-senhora-de-guadalupe",
+    "label": "Nossa Senhora de Guadalupe",
+    "category": "nossa-senhora",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Tan complexion, inclined face, rose dress and turquoise mantle with gold stars, hands joined.",
+    "sort_order": 10
+  },
+  {
+    "avatar_code": "AVT-111",
+    "slug": "nossa-senhora-das-gracas",
+    "label": "Nossa Senhora das Graças",
+    "category": "nossa-senhora",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Ivory veil and dress, blue mantle, open hands with very short soft rays and a restrained ring of twelve stars.",
+    "sort_order": 11
+  },
+  {
+    "avatar_code": "AVT-112",
+    "slug": "nossa-senhora-do-carmo",
+    "label": "Nossa Senhora do Carmo",
+    "category": "nossa-senhora",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Brown Carmelite robes and cream mantle, a brown scapular held clearly in one hand.",
+    "sort_order": 12
+  },
+  {
+    "avatar_code": "AVT-113",
+    "slug": "imaculado-coracao-de-maria",
+    "label": "Imaculado Coração de Maria",
+    "category": "nossa-senhora",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Ivory veil, muted blue mantle, heart with white roses and a small flame at the chest.",
+    "sort_order": 13
+  },
+  {
+    "avatar_code": "AVT-114",
+    "slug": "nossa-senhora-das-dores",
+    "label": "Nossa Senhora das Dores",
+    "category": "nossa-senhora",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Deep indigo veil, serene sorrow, a symbolic slender sword pointing toward the heart, no injury.",
+    "sort_order": 14
+  },
+  {
+    "avatar_code": "AVT-115",
+    "slug": "sao-jose",
+    "label": "São José",
+    "category": "santos",
+    "saint_code": "SNT-002",
+    "search_keywords": [],
+    "iconography": "Middle-aged carpenter, ochre mantle over muted cream, single white lily stem.",
+    "sort_order": 15
+  },
+  {
+    "avatar_code": "AVT-116",
+    "slug": "sao-bento",
+    "label": "São Bento",
+    "category": "santos",
+    "saint_code": "SNT-020",
+    "search_keywords": [
+      "São Bento de Núrsia"
+    ],
+    "iconography": "Mature Benedictine abbot with black hooded habit and beard, simple crozier and small recognizable medal.",
+    "sort_order": 16
+  },
+  {
+    "avatar_code": "AVT-117",
+    "slug": "santa-rita-de-cassia",
+    "label": "Santa Rita de Cássia",
+    "category": "santas",
+    "saint_code": "SNT-034",
+    "search_keywords": [],
+    "iconography": "Black Augustinian veil over ivory wimple, a pink rose and small wooden crucifix.",
+    "sort_order": 17
+  },
+  {
+    "avatar_code": "AVT-118",
+    "slug": "sao-francisco-de-assis",
+    "label": "São Francisco de Assis",
+    "category": "santos",
+    "saint_code": "SNT-026",
+    "search_keywords": [],
+    "iconography": "Brown Franciscan habit with cord at the belt, simple tonsure and a bird on his open hand.",
+    "sort_order": 18
+  },
+  {
+    "avatar_code": "AVT-119",
+    "slug": "santo-agostinho",
+    "label": "Santo Agostinho",
+    "category": "santos",
+    "saint_code": "SNT-018",
+    "search_keywords": [],
+    "iconography": "Bishop's ivory mitre, modest wine-colored vestment and a book with a small flaming heart on its cover.",
+    "sort_order": 19
+  },
+  {
+    "avatar_code": "AVT-120",
+    "slug": "sao-tomas-de-aquino",
+    "label": "São Tomás de Aquino",
+    "category": "santos",
+    "saint_code": "SNT-030",
+    "search_keywords": [],
+    "iconography": "Dominican white habit and black cape, closed book and small golden sunburst on the chest.",
+    "sort_order": 20
+  },
+  {
+    "avatar_code": "AVT-121",
+    "slug": "sao-padre-pio",
+    "label": "São Padre Pio",
+    "category": "santos",
+    "saint_code": "SNT-062",
+    "search_keywords": [
+      "São Pio de Pietrelcina"
+    ],
+    "iconography": "Elderly Capuchin with white beard, brown habit and dark fingerless gloves.",
+    "sort_order": 21
+  },
+  {
+    "avatar_code": "AVT-122",
+    "slug": "santa-teresinha-do-menino-jesus",
+    "label": "Santa Teresinha do Menino Jesus",
+    "category": "santas",
+    "saint_code": "SNT-059",
+    "search_keywords": [],
+    "iconography": "Young Carmelite in brown habit and black veil holding a small crucifix and a cluster of pink roses.",
+    "sort_order": 22
+  },
+  {
+    "avatar_code": "AVT-123",
+    "slug": "santa-teresa-de-avila",
+    "label": "Santa Teresa de Ávila",
+    "category": "santas",
+    "saint_code": "SNT-039",
+    "search_keywords": [],
+    "iconography": "Mature Carmelite with dark veil and cream wimple, quill and book held at chest level.",
+    "sort_order": 23
+  },
+  {
+    "avatar_code": "AVT-124",
+    "slug": "santa-monica",
+    "label": "Santa Mônica",
+    "category": "santas",
+    "saint_code": "SNT-013",
+    "search_keywords": [],
+    "iconography": "Older North African Roman Christian woman, modest deep indigo veil and joined hands.",
+    "sort_order": 24
+  },
+  {
+    "avatar_code": "AVT-125",
+    "slug": "sao-joao-paulo-ii",
+    "label": "São João Paulo II",
+    "category": "santos",
+    "saint_code": "SNT-067",
+    "search_keywords": [],
+    "iconography": "Elderly Polish pope in white cassock, white zucchetto and silver cruciform papal staff.",
+    "sort_order": 25
+  },
+  {
+    "avatar_code": "AVT-126",
+    "slug": "sao-luis-maria-grignion-de-montfort",
+    "label": "São Luís Maria Grignion de Montfort",
+    "category": "santos",
+    "saint_code": "SNT-046",
+    "search_keywords": [],
+    "iconography": "French priest in black cassock with white collar, a rosary and a small crucifix, distinct narrow face.",
+    "sort_order": 26
+  },
+  {
+    "avatar_code": "AVT-127",
+    "slug": "sao-cristovao",
+    "label": "São Cristóvão",
+    "category": "santos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Strong, kind bearded man in a muted wine cloak with a wooden staff and small Christ Child on his shoulder.",
+    "sort_order": 27
+  },
+  {
+    "avatar_code": "AVT-128",
+    "slug": "santa-cecilia",
+    "label": "Santa Cecília",
+    "category": "santas",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Young Roman woman in ochre and cream, stylized small portative organ and a floral wreath.",
+    "sort_order": 28
+  },
+  {
+    "avatar_code": "AVT-129",
+    "slug": "sao-domingos-de-gusmao",
+    "label": "São Domingos de Gusmão",
+    "category": "santos",
+    "saint_code": "SNT-025",
+    "search_keywords": [],
+    "iconography": "Dominican black cape over white habit, modest tonsure, a small gold star above the brow and a book.",
+    "sort_order": 29
+  },
+  {
+    "avatar_code": "AVT-130",
+    "slug": "santo-antonio-de-padua",
+    "label": "Santo Antônio de Pádua",
+    "category": "santos",
+    "saint_code": "SNT-027",
+    "search_keywords": [
+      "Santo Antônio de Lisboa"
+    ],
+    "iconography": "Young Franciscan friar with tonsure and brown habit, white lily and the Christ Child seated on a closed book.",
+    "sort_order": 30
+  },
+  {
+    "avatar_code": "AVT-131",
+    "slug": "sao-joao-bosco",
+    "label": "São João Bosco",
+    "category": "santos",
+    "saint_code": "SNT-056",
+    "search_keywords": [],
+    "iconography": "Nineteenth-century Italian priest, black cassock, recognizable curly dark hair and gentle expression.",
+    "sort_order": 31
+  },
+  {
+    "avatar_code": "AVT-132",
+    "slug": "santa-clara-de-assis",
+    "label": "Santa Clara de Assis",
+    "category": "santas",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Poor Clare dark brown habit and black veil with ivory wimple, holding a small golden monstrance.",
+    "sort_order": 32
+  },
+  {
+    "avatar_code": "AVT-133",
+    "slug": "sao-jeronimo",
+    "label": "São Jerônimo",
+    "category": "santos",
+    "saint_code": "SNT-017",
+    "search_keywords": [],
+    "iconography": "Elderly bearded scholar in muted red with a manuscript, quill and a small lion at one shoulder.",
+    "sort_order": 33
+  },
+  {
+    "avatar_code": "AVT-134",
+    "slug": "santo-inacio-de-loyola",
+    "label": "Santo Inácio de Loyola",
+    "category": "santos",
+    "saint_code": "SNT-036",
+    "search_keywords": [],
+    "iconography": "Mature Basque Jesuit in a black cassock, little goatee and a closed book of spiritual exercises with a cross but no letters.",
+    "sort_order": 34
+  },
+  {
+    "avatar_code": "AVT-135",
+    "slug": "sao-francisco-xavier",
+    "label": "São Francisco Xavier",
+    "category": "santos",
+    "saint_code": "SNT-037",
+    "search_keywords": [],
+    "iconography": "Sixteenth-century Jesuit in black cassock and white surplice, holding a small wooden crucifix.",
+    "sort_order": 35
+  },
+  {
+    "avatar_code": "AVT-136",
+    "slug": "sao-joao-maria-vianney",
+    "label": "São João Maria Vianney",
+    "category": "santos",
+    "saint_code": "SNT-052",
+    "search_keywords": [],
+    "iconography": "Slender elderly Curé of Ars with flowing white hair, black cassock and ivory surplice.",
+    "sort_order": 36
+  },
+  {
+    "avatar_code": "AVT-137",
+    "slug": "sao-joao-da-cruz",
+    "label": "São João da Cruz",
+    "category": "santos",
+    "saint_code": "SNT-041",
+    "search_keywords": [],
+    "iconography": "Discalced Carmelite with brown habit and cream mantle, short beard and simple wooden cross.",
+    "sort_order": 37
+  },
+  {
+    "avatar_code": "AVT-138",
+    "slug": "sao-maximiliano-maria-kolbe",
+    "label": "São Maximiliano Maria Kolbe",
+    "category": "santos",
+    "saint_code": "SNT-063",
+    "search_keywords": [],
+    "iconography": "Polish Conventual Franciscan in black habit, round glasses and short beard, prayer beads in hand.",
+    "sort_order": 38
+  },
+  {
+    "avatar_code": "AVT-139",
+    "slug": "sao-carlo-acutis",
+    "label": "São Carlo Acutis",
+    "category": "santos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Italian teenage saint with curly dark hair, contemporary wine-red polo, muted backpack strap and discreet Eucharistic emblem on a small book.",
+    "sort_order": 39
+  },
+  {
+    "avatar_code": "AVT-140",
+    "slug": "santa-faustina-kowalska",
+    "label": "Santa Faustina Kowalska",
+    "category": "santas",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Black veil and white wimple of the Sisters of Our Lady of Mercy, simple crucifix and a small devotional booklet.",
+    "sort_order": 40
+  },
+  {
+    "avatar_code": "AVT-141",
+    "slug": "santa-catarina-de-sena",
+    "label": "Santa Catarina de Sena",
+    "category": "santas",
+    "saint_code": "SNT-033",
+    "search_keywords": [],
+    "iconography": "Dominican tertiary in ivory with black veil, small crucifix and symbolic crown of thorns with no injury.",
+    "sort_order": 41
+  },
+  {
+    "avatar_code": "AVT-142",
+    "slug": "sao-pedro-apostolo",
+    "label": "São Pedro Apóstolo",
+    "category": "santos",
+    "saint_code": "SNT-001",
+    "search_keywords": [],
+    "iconography": "Older Galilean with short gray beard, ochre cloak and two large keys, gold and silver.",
+    "sort_order": 42
+  },
+  {
+    "avatar_code": "AVT-143",
+    "slug": "sao-paulo-apostolo",
+    "label": "São Paulo Apóstolo",
+    "category": "santos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Early Christian apostle with short dark beard and receding hairline, muted red cloak, book and downward ceremonial sword.",
+    "sort_order": 43
+  },
+  {
+    "avatar_code": "AVT-144",
+    "slug": "sao-miguel-arcanjo",
+    "label": "São Miguel Arcanjo",
+    "category": "arcanjos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Ivory wings and antique gold armor, a small shield and lowered ceremonial sword, no combat scene.",
+    "sort_order": 44
+  },
+  {
+    "avatar_code": "AVT-145",
+    "slug": "sao-gabriel-arcanjo",
+    "label": "São Gabriel Arcanjo",
+    "category": "arcanjos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Ivory wings, antique cream and rose robes, annunciation lily held up near shoulder.",
+    "sort_order": 45
+  },
+  {
+    "avatar_code": "AVT-146",
+    "slug": "sao-rafael-arcanjo",
+    "label": "São Rafael Arcanjo",
+    "category": "arcanjos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Cream wings, olive and teal traveler robes, a staff and a small silver fish as in Tobit.",
+    "sort_order": 46
+  },
+  {
+    "avatar_code": "AVT-147",
+    "slug": "santissimo-sacramento",
+    "label": "Santíssimo Sacramento",
+    "category": "simbolos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Centered golden radial monstrance around a luminous white host with a simple cross, no human figure and no inscriptions.",
+    "sort_order": 47
+  },
+  {
+    "avatar_code": "AVT-148",
+    "slug": "espirito-santo",
+    "label": "Espírito Santo",
+    "category": "simbolos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Centered white dove descending with extended wings and short warm gold rays contained within the silhouette, no human figure.",
+    "sort_order": 48
+  },
+  {
+    "avatar_code": "AVT-149",
+    "slug": "medalha-de-sao-bento",
+    "label": "Medalha de São Bento",
+    "category": "simbolos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Centered antique gold round Benedictine medal with the central cross recognizable, omit legible inscriptions while preserving the relief composition, no human figure.",
+    "sort_order": 49
+  },
+  {
+    "avatar_code": "AVT-150",
+    "slug": "santo-rosario",
+    "label": "Santo Rosário",
+    "category": "simbolos",
+    "saint_code": null,
+    "search_keywords": [],
+    "iconography": "Centered loop of deep garnet rosary beads with a short strand and small gold crucifix, no human figure.",
+    "sort_order": 50
+  }
+]

@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { SaintAvatar } from "@/components/ui/user-avatar";
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -285,7 +286,8 @@ export function DailyFormationView({
               {feastSaint || memory ? "Santo do dia" : "Santo em destaque"}
             </div>
             <div className="space-y-3 p-5 sm:p-6">
-              <h2 id="daily-saint-title" className="font-editorial text-3xl leading-tight">
+              <h2 id="daily-saint-title" className="font-editorial flex items-center gap-3 text-3xl leading-tight">
+                {saint && <SaintAvatar saintId={saint.saint_id} size={64} />}
                 {saintName}
               </h2>
               <p className="font-reading leading-relaxed text-[var(--color-text-muted)]">

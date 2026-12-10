@@ -13,6 +13,7 @@ import type {
   FavoriteRecord,
   LiturgicalColorKey,
 } from "@/types/veritas";
+import type { AvatarRecord } from "@/config/avatars";
 
 export interface UserPreferencesState {
   displayName: string;
@@ -110,7 +111,11 @@ interface VeritasContextValue {
     email: string;
     displayName: string;
     role: "member" | "editor" | "admin";
+    avatarCode: string;
+    customAvatarUrl: string | null;
   } | null;
+  avatarCatalog: AvatarRecord[];
+  setProfileAvatar: (avatarCode: string, customAvatarUrl: string | null) => void;
   liveLiturgicalColor: LiturgicalColorKey;
   effectiveLiturgicalColor: LiturgicalColorKey;
   resolvedTheme: "light" | "dark";
@@ -155,11 +160,13 @@ export function VeritasProvider({
   initialLiturgicalColor,
   supabaseConfigured,
   initialAuthUser,
+  avatarCatalog,
 }: {
   children: React.ReactNode;
   initialLiturgicalColor: LiturgicalColorKey;
   supabaseConfigured: boolean;
   initialAuthUser: VeritasContextValue["authUser"];
+  avatarCatalog: AvatarRecord[];
 }) {
   const [state, setState] = useState<PersistedState>(() => ({
     ...DEFAULT_STATE,
@@ -169,6 +176,11 @@ export function VeritasProvider({
     },
   }));
   const [hydrated, setHydrated] = useState(false);
+  const [accountAvatar, setAccountAvatar] = useState<{
+    userId: string;
+    avatarCode: string;
+    customAvatarDataUrl: string | null;
+  } | null>(null);
   const [systemDark, setSystemDark] = useState(false);
   // Estado estritamente efêmero em memória (nunca persistido) para o Modo de Concentração
   const [focusMode, setFocusMode] = useState(false);
@@ -253,6 +265,25 @@ export function VeritasProvider({
     },
     []
   );
+
+  const userId = initialAuthUser?.id;
+  const setProfileAvatar = useCallback((avatarCode: string, customAvatarDataUrl: string | null) => {
+    if (userId) {
+      setAccountAvatar({ userId, avatarCode, customAvatarDataUrl });
+    } else {
+      updatePreferences({ avatarCode, customAvatarDataUrl });
+    }
+  }, [userId, updatePreferences]);
+
+  const visiblePreferences = useMemo(() => {
+    if (!initialAuthUser) return state.preferences;
+    const localChoice = accountAvatar?.userId === initialAuthUser.id ? accountAvatar : null;
+    return {
+      ...state.preferences,
+      avatarCode: localChoice?.avatarCode ?? initialAuthUser.avatarCode,
+      customAvatarDataUrl: localChoice ? localChoice.customAvatarDataUrl : initialAuthUser.customAvatarUrl,
+    };
+  }, [accountAvatar, initialAuthUser, state.preferences]);
 
   const toggleFavorite = useCallback(
     (item: Omit<FavoriteRecord, "savedAt">) => {
@@ -485,10 +516,12 @@ export function VeritasProvider({
       focusMode,
       setFocusMode,
       authUser: initialAuthUser,
+      avatarCatalog,
+      setProfileAvatar,
       liveLiturgicalColor: initialLiturgicalColor,
       effectiveLiturgicalColor,
       resolvedTheme,
-      preferences: state.preferences,
+      preferences: visiblePreferences,
       favorites: state.favorites,
       completedKeys: state.completedKeys,
       readingProgress: state.readingProgress,
@@ -517,6 +550,9 @@ export function VeritasProvider({
       supabaseConfigured,
       focusMode,
       initialAuthUser,
+      avatarCatalog,
+      setProfileAvatar,
+      visiblePreferences,
       initialLiturgicalColor,
       effectiveLiturgicalColor,
       resolvedTheme,

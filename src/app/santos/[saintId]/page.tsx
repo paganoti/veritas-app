@@ -1,3 +1,4 @@
+import { SaintAvatar } from "@/components/ui/user-avatar";
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -236,7 +237,8 @@ export default async function SaintDetailPage({
           </span>
         </div>
 
-        <h1 className="font-editorial mt-4 text-3xl font-semibold tracking-tight sm:text-5xl">
+        <h1 className="font-editorial mt-4 flex items-center gap-3 text-3xl font-semibold tracking-tight sm:text-5xl">
+          <SaintAvatar saintId={saint.saint_id} size={64} />
           {saint.primary_name}
         </h1>
 

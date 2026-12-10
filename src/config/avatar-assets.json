@@ -1,0 +1,502 @@
+{
+  "cristo-pantocrator": {
+    "image_path": "/avatars/jesus/cristo-pantocrator.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/cristo-pantocrator-32.webp",
+      "64": "/avatars/thumbnails/cristo-pantocrator-64.webp",
+      "128": "/avatars/thumbnails/cristo-pantocrator-128.webp",
+      "256": "/avatars/thumbnails/cristo-pantocrator-256.webp",
+      "512": "/avatars/jesus/cristo-pantocrator.webp"
+    }
+  },
+  "cristo-rei": {
+    "image_path": "/avatars/jesus/cristo-rei.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/cristo-rei-32.webp",
+      "64": "/avatars/thumbnails/cristo-rei-64.webp",
+      "128": "/avatars/thumbnails/cristo-rei-128.webp",
+      "256": "/avatars/thumbnails/cristo-rei-256.webp",
+      "512": "/avatars/jesus/cristo-rei.webp"
+    }
+  },
+  "imaculado-coracao-de-maria": {
+    "image_path": "/avatars/nossa-senhora/imaculado-coracao-de-maria.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/imaculado-coracao-de-maria-32.webp",
+      "64": "/avatars/thumbnails/imaculado-coracao-de-maria-64.webp",
+      "128": "/avatars/thumbnails/imaculado-coracao-de-maria-128.webp",
+      "256": "/avatars/thumbnails/imaculado-coracao-de-maria-256.webp",
+      "512": "/avatars/nossa-senhora/imaculado-coracao-de-maria.webp"
+    }
+  },
+  "jesus-bom-pastor": {
+    "image_path": "/avatars/jesus/jesus-bom-pastor.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/jesus-bom-pastor-32.webp",
+      "64": "/avatars/thumbnails/jesus-bom-pastor-64.webp",
+      "128": "/avatars/thumbnails/jesus-bom-pastor-128.webp",
+      "256": "/avatars/thumbnails/jesus-bom-pastor-256.webp",
+      "512": "/avatars/jesus/jesus-bom-pastor.webp"
+    }
+  },
+  "jesus-misericordioso": {
+    "image_path": "/avatars/jesus/jesus-misericordioso.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/jesus-misericordioso-32.webp",
+      "64": "/avatars/thumbnails/jesus-misericordioso-64.webp",
+      "128": "/avatars/thumbnails/jesus-misericordioso-128.webp",
+      "256": "/avatars/thumbnails/jesus-misericordioso-256.webp",
+      "512": "/avatars/jesus/jesus-misericordioso.webp"
+    }
+  },
+  "menino-jesus": {
+    "image_path": "/avatars/jesus/menino-jesus.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/menino-jesus-32.webp",
+      "64": "/avatars/thumbnails/menino-jesus-64.webp",
+      "128": "/avatars/thumbnails/menino-jesus-128.webp",
+      "256": "/avatars/thumbnails/menino-jesus-256.webp",
+      "512": "/avatars/jesus/menino-jesus.webp"
+    }
+  },
+  "nossa-senhora-aparecida": {
+    "image_path": "/avatars/nossa-senhora/nossa-senhora-aparecida.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/nossa-senhora-aparecida-32.webp",
+      "64": "/avatars/thumbnails/nossa-senhora-aparecida-64.webp",
+      "128": "/avatars/thumbnails/nossa-senhora-aparecida-128.webp",
+      "256": "/avatars/thumbnails/nossa-senhora-aparecida-256.webp",
+      "512": "/avatars/nossa-senhora/nossa-senhora-aparecida.webp"
+    }
+  },
+  "nossa-senhora-das-dores": {
+    "image_path": "/avatars/nossa-senhora/nossa-senhora-das-dores.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/nossa-senhora-das-dores-32.webp",
+      "64": "/avatars/thumbnails/nossa-senhora-das-dores-64.webp",
+      "128": "/avatars/thumbnails/nossa-senhora-das-dores-128.webp",
+      "256": "/avatars/thumbnails/nossa-senhora-das-dores-256.webp",
+      "512": "/avatars/nossa-senhora/nossa-senhora-das-dores.webp"
+    }
+  },
+  "nossa-senhora-das-gracas": {
+    "image_path": "/avatars/nossa-senhora/nossa-senhora-das-gracas.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/nossa-senhora-das-gracas-32.webp",
+      "64": "/avatars/thumbnails/nossa-senhora-das-gracas-64.webp",
+      "128": "/avatars/thumbnails/nossa-senhora-das-gracas-128.webp",
+      "256": "/avatars/thumbnails/nossa-senhora-das-gracas-256.webp",
+      "512": "/avatars/nossa-senhora/nossa-senhora-das-gracas.webp"
+    }
+  },
+  "nossa-senhora-de-fatima": {
+    "image_path": "/avatars/nossa-senhora/nossa-senhora-de-fatima.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/nossa-senhora-de-fatima-32.webp",
+      "64": "/avatars/thumbnails/nossa-senhora-de-fatima-64.webp",
+      "128": "/avatars/thumbnails/nossa-senhora-de-fatima-128.webp",
+      "256": "/avatars/thumbnails/nossa-senhora-de-fatima-256.webp",
+      "512": "/avatars/nossa-senhora/nossa-senhora-de-fatima.webp"
+    }
+  },
+  "nossa-senhora-de-guadalupe": {
+    "image_path": "/avatars/nossa-senhora/nossa-senhora-de-guadalupe.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/nossa-senhora-de-guadalupe-32.webp",
+      "64": "/avatars/thumbnails/nossa-senhora-de-guadalupe-64.webp",
+      "128": "/avatars/thumbnails/nossa-senhora-de-guadalupe-128.webp",
+      "256": "/avatars/thumbnails/nossa-senhora-de-guadalupe-256.webp",
+      "512": "/avatars/nossa-senhora/nossa-senhora-de-guadalupe.webp"
+    }
+  },
+  "nossa-senhora-de-lourdes": {
+    "image_path": "/avatars/nossa-senhora/nossa-senhora-de-lourdes.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/nossa-senhora-de-lourdes-32.webp",
+      "64": "/avatars/thumbnails/nossa-senhora-de-lourdes-64.webp",
+      "128": "/avatars/thumbnails/nossa-senhora-de-lourdes-128.webp",
+      "256": "/avatars/thumbnails/nossa-senhora-de-lourdes-256.webp",
+      "512": "/avatars/nossa-senhora/nossa-senhora-de-lourdes.webp"
+    }
+  },
+  "nossa-senhora-do-carmo": {
+    "image_path": "/avatars/nossa-senhora/nossa-senhora-do-carmo.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/nossa-senhora-do-carmo-32.webp",
+      "64": "/avatars/thumbnails/nossa-senhora-do-carmo-64.webp",
+      "128": "/avatars/thumbnails/nossa-senhora-do-carmo-128.webp",
+      "256": "/avatars/thumbnails/nossa-senhora-do-carmo-256.webp",
+      "512": "/avatars/nossa-senhora/nossa-senhora-do-carmo.webp"
+    }
+  },
+  "sagrado-coracao-de-jesus": {
+    "image_path": "/avatars/jesus/sagrado-coracao-de-jesus.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sagrado-coracao-de-jesus-32.webp",
+      "64": "/avatars/thumbnails/sagrado-coracao-de-jesus-64.webp",
+      "128": "/avatars/thumbnails/sagrado-coracao-de-jesus-128.webp",
+      "256": "/avatars/thumbnails/sagrado-coracao-de-jesus-256.webp",
+      "512": "/avatars/jesus/sagrado-coracao-de-jesus.webp"
+    }
+  },
+  "sao-bento": {
+    "image_path": "/avatars/santos/sao-bento.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-bento-32.webp",
+      "64": "/avatars/thumbnails/sao-bento-64.webp",
+      "128": "/avatars/thumbnails/sao-bento-128.webp",
+      "256": "/avatars/thumbnails/sao-bento-256.webp",
+      "512": "/avatars/santos/sao-bento.webp"
+    }
+  },
+  "sao-jose": {
+    "image_path": "/avatars/santos/sao-jose.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-jose-32.webp",
+      "64": "/avatars/thumbnails/sao-jose-64.webp",
+      "128": "/avatars/thumbnails/sao-jose-128.webp",
+      "256": "/avatars/thumbnails/sao-jose-256.webp",
+      "512": "/avatars/santos/sao-jose.webp"
+    }
+  },
+  "santa-monica": {
+    "image_path": "/avatars/santas/santa-monica.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santa-monica-32.webp",
+      "64": "/avatars/thumbnails/santa-monica-64.webp",
+      "128": "/avatars/thumbnails/santa-monica-128.webp",
+      "256": "/avatars/thumbnails/santa-monica-256.webp",
+      "512": "/avatars/santas/santa-monica.webp"
+    }
+  },
+  "santa-rita-de-cassia": {
+    "image_path": "/avatars/santas/santa-rita-de-cassia.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santa-rita-de-cassia-32.webp",
+      "64": "/avatars/thumbnails/santa-rita-de-cassia-64.webp",
+      "128": "/avatars/thumbnails/santa-rita-de-cassia-128.webp",
+      "256": "/avatars/thumbnails/santa-rita-de-cassia-256.webp",
+      "512": "/avatars/santas/santa-rita-de-cassia.webp"
+    }
+  },
+  "santa-teresa-de-avila": {
+    "image_path": "/avatars/santas/santa-teresa-de-avila.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santa-teresa-de-avila-32.webp",
+      "64": "/avatars/thumbnails/santa-teresa-de-avila-64.webp",
+      "128": "/avatars/thumbnails/santa-teresa-de-avila-128.webp",
+      "256": "/avatars/thumbnails/santa-teresa-de-avila-256.webp",
+      "512": "/avatars/santas/santa-teresa-de-avila.webp"
+    }
+  },
+  "santa-teresinha-do-menino-jesus": {
+    "image_path": "/avatars/santas/santa-teresinha-do-menino-jesus.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santa-teresinha-do-menino-jesus-32.webp",
+      "64": "/avatars/thumbnails/santa-teresinha-do-menino-jesus-64.webp",
+      "128": "/avatars/thumbnails/santa-teresinha-do-menino-jesus-128.webp",
+      "256": "/avatars/thumbnails/santa-teresinha-do-menino-jesus-256.webp",
+      "512": "/avatars/santas/santa-teresinha-do-menino-jesus.webp"
+    }
+  },
+  "santo-agostinho": {
+    "image_path": "/avatars/santos/santo-agostinho.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santo-agostinho-32.webp",
+      "64": "/avatars/thumbnails/santo-agostinho-64.webp",
+      "128": "/avatars/thumbnails/santo-agostinho-128.webp",
+      "256": "/avatars/thumbnails/santo-agostinho-256.webp",
+      "512": "/avatars/santos/santo-agostinho.webp"
+    }
+  },
+  "sao-francisco-de-assis": {
+    "image_path": "/avatars/santos/sao-francisco-de-assis.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-francisco-de-assis-32.webp",
+      "64": "/avatars/thumbnails/sao-francisco-de-assis-64.webp",
+      "128": "/avatars/thumbnails/sao-francisco-de-assis-128.webp",
+      "256": "/avatars/thumbnails/sao-francisco-de-assis-256.webp",
+      "512": "/avatars/santos/sao-francisco-de-assis.webp"
+    }
+  },
+  "sao-joao-paulo-ii": {
+    "image_path": "/avatars/santos/sao-joao-paulo-ii.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-joao-paulo-ii-32.webp",
+      "64": "/avatars/thumbnails/sao-joao-paulo-ii-64.webp",
+      "128": "/avatars/thumbnails/sao-joao-paulo-ii-128.webp",
+      "256": "/avatars/thumbnails/sao-joao-paulo-ii-256.webp",
+      "512": "/avatars/santos/sao-joao-paulo-ii.webp"
+    }
+  },
+  "sao-luis-maria-grignion-de-montfort": {
+    "image_path": "/avatars/santos/sao-luis-maria-grignion-de-montfort.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-luis-maria-grignion-de-montfort-32.webp",
+      "64": "/avatars/thumbnails/sao-luis-maria-grignion-de-montfort-64.webp",
+      "128": "/avatars/thumbnails/sao-luis-maria-grignion-de-montfort-128.webp",
+      "256": "/avatars/thumbnails/sao-luis-maria-grignion-de-montfort-256.webp",
+      "512": "/avatars/santos/sao-luis-maria-grignion-de-montfort.webp"
+    }
+  },
+  "sao-padre-pio": {
+    "image_path": "/avatars/santos/sao-padre-pio.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-padre-pio-32.webp",
+      "64": "/avatars/thumbnails/sao-padre-pio-64.webp",
+      "128": "/avatars/thumbnails/sao-padre-pio-128.webp",
+      "256": "/avatars/thumbnails/sao-padre-pio-256.webp",
+      "512": "/avatars/santos/sao-padre-pio.webp"
+    }
+  },
+  "sao-tomas-de-aquino": {
+    "image_path": "/avatars/santos/sao-tomas-de-aquino.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-tomas-de-aquino-32.webp",
+      "64": "/avatars/thumbnails/sao-tomas-de-aquino-64.webp",
+      "128": "/avatars/thumbnails/sao-tomas-de-aquino-128.webp",
+      "256": "/avatars/thumbnails/sao-tomas-de-aquino-256.webp",
+      "512": "/avatars/santos/sao-tomas-de-aquino.webp"
+    }
+  },
+  "santa-cecilia": {
+    "image_path": "/avatars/santas/santa-cecilia.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santa-cecilia-32.webp",
+      "64": "/avatars/thumbnails/santa-cecilia-64.webp",
+      "128": "/avatars/thumbnails/santa-cecilia-128.webp",
+      "256": "/avatars/thumbnails/santa-cecilia-256.webp",
+      "512": "/avatars/santas/santa-cecilia.webp"
+    }
+  },
+  "santa-clara-de-assis": {
+    "image_path": "/avatars/santas/santa-clara-de-assis.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santa-clara-de-assis-32.webp",
+      "64": "/avatars/thumbnails/santa-clara-de-assis-64.webp",
+      "128": "/avatars/thumbnails/santa-clara-de-assis-128.webp",
+      "256": "/avatars/thumbnails/santa-clara-de-assis-256.webp",
+      "512": "/avatars/santas/santa-clara-de-assis.webp"
+    }
+  },
+  "santo-antonio-de-padua": {
+    "image_path": "/avatars/santos/santo-antonio-de-padua.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santo-antonio-de-padua-32.webp",
+      "64": "/avatars/thumbnails/santo-antonio-de-padua-64.webp",
+      "128": "/avatars/thumbnails/santo-antonio-de-padua-128.webp",
+      "256": "/avatars/thumbnails/santo-antonio-de-padua-256.webp",
+      "512": "/avatars/santos/santo-antonio-de-padua.webp"
+    }
+  },
+  "santo-inacio-de-loyola": {
+    "image_path": "/avatars/santos/santo-inacio-de-loyola.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santo-inacio-de-loyola-32.webp",
+      "64": "/avatars/thumbnails/santo-inacio-de-loyola-64.webp",
+      "128": "/avatars/thumbnails/santo-inacio-de-loyola-128.webp",
+      "256": "/avatars/thumbnails/santo-inacio-de-loyola-256.webp",
+      "512": "/avatars/santos/santo-inacio-de-loyola.webp"
+    }
+  },
+  "sao-cristovao": {
+    "image_path": "/avatars/santos/sao-cristovao.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-cristovao-32.webp",
+      "64": "/avatars/thumbnails/sao-cristovao-64.webp",
+      "128": "/avatars/thumbnails/sao-cristovao-128.webp",
+      "256": "/avatars/thumbnails/sao-cristovao-256.webp",
+      "512": "/avatars/santos/sao-cristovao.webp"
+    }
+  },
+  "sao-domingos-de-gusmao": {
+    "image_path": "/avatars/santos/sao-domingos-de-gusmao.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-domingos-de-gusmao-32.webp",
+      "64": "/avatars/thumbnails/sao-domingos-de-gusmao-64.webp",
+      "128": "/avatars/thumbnails/sao-domingos-de-gusmao-128.webp",
+      "256": "/avatars/thumbnails/sao-domingos-de-gusmao-256.webp",
+      "512": "/avatars/santos/sao-domingos-de-gusmao.webp"
+    }
+  },
+  "sao-jeronimo": {
+    "image_path": "/avatars/santos/sao-jeronimo.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-jeronimo-32.webp",
+      "64": "/avatars/thumbnails/sao-jeronimo-64.webp",
+      "128": "/avatars/thumbnails/sao-jeronimo-128.webp",
+      "256": "/avatars/thumbnails/sao-jeronimo-256.webp",
+      "512": "/avatars/santos/sao-jeronimo.webp"
+    }
+  },
+  "sao-joao-bosco": {
+    "image_path": "/avatars/santos/sao-joao-bosco.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-joao-bosco-32.webp",
+      "64": "/avatars/thumbnails/sao-joao-bosco-64.webp",
+      "128": "/avatars/thumbnails/sao-joao-bosco-128.webp",
+      "256": "/avatars/thumbnails/sao-joao-bosco-256.webp",
+      "512": "/avatars/santos/sao-joao-bosco.webp"
+    }
+  },
+  "santa-catarina-de-sena": {
+    "image_path": "/avatars/santas/santa-catarina-de-sena.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santa-catarina-de-sena-32.webp",
+      "64": "/avatars/thumbnails/santa-catarina-de-sena-64.webp",
+      "128": "/avatars/thumbnails/santa-catarina-de-sena-128.webp",
+      "256": "/avatars/thumbnails/santa-catarina-de-sena-256.webp",
+      "512": "/avatars/santas/santa-catarina-de-sena.webp"
+    }
+  },
+  "santa-faustina-kowalska": {
+    "image_path": "/avatars/santas/santa-faustina-kowalska.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santa-faustina-kowalska-32.webp",
+      "64": "/avatars/thumbnails/santa-faustina-kowalska-64.webp",
+      "128": "/avatars/thumbnails/santa-faustina-kowalska-128.webp",
+      "256": "/avatars/thumbnails/santa-faustina-kowalska-256.webp",
+      "512": "/avatars/santas/santa-faustina-kowalska.webp"
+    }
+  },
+  "sao-carlo-acutis": {
+    "image_path": "/avatars/santos/sao-carlo-acutis.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-carlo-acutis-32.webp",
+      "64": "/avatars/thumbnails/sao-carlo-acutis-64.webp",
+      "128": "/avatars/thumbnails/sao-carlo-acutis-128.webp",
+      "256": "/avatars/thumbnails/sao-carlo-acutis-256.webp",
+      "512": "/avatars/santos/sao-carlo-acutis.webp"
+    }
+  },
+  "sao-francisco-xavier": {
+    "image_path": "/avatars/santos/sao-francisco-xavier.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-francisco-xavier-32.webp",
+      "64": "/avatars/thumbnails/sao-francisco-xavier-64.webp",
+      "128": "/avatars/thumbnails/sao-francisco-xavier-128.webp",
+      "256": "/avatars/thumbnails/sao-francisco-xavier-256.webp",
+      "512": "/avatars/santos/sao-francisco-xavier.webp"
+    }
+  },
+  "sao-joao-da-cruz": {
+    "image_path": "/avatars/santos/sao-joao-da-cruz.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-joao-da-cruz-32.webp",
+      "64": "/avatars/thumbnails/sao-joao-da-cruz-64.webp",
+      "128": "/avatars/thumbnails/sao-joao-da-cruz-128.webp",
+      "256": "/avatars/thumbnails/sao-joao-da-cruz-256.webp",
+      "512": "/avatars/santos/sao-joao-da-cruz.webp"
+    }
+  },
+  "sao-joao-maria-vianney": {
+    "image_path": "/avatars/santos/sao-joao-maria-vianney.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-joao-maria-vianney-32.webp",
+      "64": "/avatars/thumbnails/sao-joao-maria-vianney-64.webp",
+      "128": "/avatars/thumbnails/sao-joao-maria-vianney-128.webp",
+      "256": "/avatars/thumbnails/sao-joao-maria-vianney-256.webp",
+      "512": "/avatars/santos/sao-joao-maria-vianney.webp"
+    }
+  },
+  "sao-maximiliano-maria-kolbe": {
+    "image_path": "/avatars/santos/sao-maximiliano-maria-kolbe.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-maximiliano-maria-kolbe-32.webp",
+      "64": "/avatars/thumbnails/sao-maximiliano-maria-kolbe-64.webp",
+      "128": "/avatars/thumbnails/sao-maximiliano-maria-kolbe-128.webp",
+      "256": "/avatars/thumbnails/sao-maximiliano-maria-kolbe-256.webp",
+      "512": "/avatars/santos/sao-maximiliano-maria-kolbe.webp"
+    }
+  },
+  "sao-pedro-apostolo": {
+    "image_path": "/avatars/santos/sao-pedro-apostolo.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-pedro-apostolo-32.webp",
+      "64": "/avatars/thumbnails/sao-pedro-apostolo-64.webp",
+      "128": "/avatars/thumbnails/sao-pedro-apostolo-128.webp",
+      "256": "/avatars/thumbnails/sao-pedro-apostolo-256.webp",
+      "512": "/avatars/santos/sao-pedro-apostolo.webp"
+    }
+  },
+  "espirito-santo": {
+    "image_path": "/avatars/simbolos/espirito-santo.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/espirito-santo-32.webp",
+      "64": "/avatars/thumbnails/espirito-santo-64.webp",
+      "128": "/avatars/thumbnails/espirito-santo-128.webp",
+      "256": "/avatars/thumbnails/espirito-santo-256.webp",
+      "512": "/avatars/simbolos/espirito-santo.webp"
+    }
+  },
+  "medalha-de-sao-bento": {
+    "image_path": "/avatars/simbolos/medalha-de-sao-bento.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/medalha-de-sao-bento-32.webp",
+      "64": "/avatars/thumbnails/medalha-de-sao-bento-64.webp",
+      "128": "/avatars/thumbnails/medalha-de-sao-bento-128.webp",
+      "256": "/avatars/thumbnails/medalha-de-sao-bento-256.webp",
+      "512": "/avatars/simbolos/medalha-de-sao-bento.webp"
+    }
+  },
+  "santissimo-sacramento": {
+    "image_path": "/avatars/simbolos/santissimo-sacramento.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santissimo-sacramento-32.webp",
+      "64": "/avatars/thumbnails/santissimo-sacramento-64.webp",
+      "128": "/avatars/thumbnails/santissimo-sacramento-128.webp",
+      "256": "/avatars/thumbnails/santissimo-sacramento-256.webp",
+      "512": "/avatars/simbolos/santissimo-sacramento.webp"
+    }
+  },
+  "santo-rosario": {
+    "image_path": "/avatars/simbolos/santo-rosario.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/santo-rosario-32.webp",
+      "64": "/avatars/thumbnails/santo-rosario-64.webp",
+      "128": "/avatars/thumbnails/santo-rosario-128.webp",
+      "256": "/avatars/thumbnails/santo-rosario-256.webp",
+      "512": "/avatars/simbolos/santo-rosario.webp"
+    }
+  },
+  "sao-gabriel-arcanjo": {
+    "image_path": "/avatars/arcanjos/sao-gabriel-arcanjo.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-gabriel-arcanjo-32.webp",
+      "64": "/avatars/thumbnails/sao-gabriel-arcanjo-64.webp",
+      "128": "/avatars/thumbnails/sao-gabriel-arcanjo-128.webp",
+      "256": "/avatars/thumbnails/sao-gabriel-arcanjo-256.webp",
+      "512": "/avatars/arcanjos/sao-gabriel-arcanjo.webp"
+    }
+  },
+  "sao-miguel-arcanjo": {
+    "image_path": "/avatars/arcanjos/sao-miguel-arcanjo.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-miguel-arcanjo-32.webp",
+      "64": "/avatars/thumbnails/sao-miguel-arcanjo-64.webp",
+      "128": "/avatars/thumbnails/sao-miguel-arcanjo-128.webp",
+      "256": "/avatars/thumbnails/sao-miguel-arcanjo-256.webp",
+      "512": "/avatars/arcanjos/sao-miguel-arcanjo.webp"
+    }
+  },
+  "sao-paulo-apostolo": {
+    "image_path": "/avatars/santos/sao-paulo-apostolo.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-paulo-apostolo-32.webp",
+      "64": "/avatars/thumbnails/sao-paulo-apostolo-64.webp",
+      "128": "/avatars/thumbnails/sao-paulo-apostolo-128.webp",
+      "256": "/avatars/thumbnails/sao-paulo-apostolo-256.webp",
+      "512": "/avatars/santos/sao-paulo-apostolo.webp"
+    }
+  },
+  "sao-rafael-arcanjo": {
+    "image_path": "/avatars/arcanjos/sao-rafael-arcanjo.webp",
+    "thumbnails": {
+      "32": "/avatars/thumbnails/sao-rafael-arcanjo-32.webp",
+      "64": "/avatars/thumbnails/sao-rafael-arcanjo-64.webp",
+      "128": "/avatars/thumbnails/sao-rafael-arcanjo-128.webp",
+      "256": "/avatars/thumbnails/sao-rafael-arcanjo-256.webp",
+      "512": "/avatars/arcanjos/sao-rafael-arcanjo.webp"
+    }
+  }
+}

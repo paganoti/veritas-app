@@ -1,5 +1,6 @@
 "use client";
 
+import { SaintAvatar, UserAvatar } from "@/components/ui/user-avatar";
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -233,7 +234,8 @@ export function CollectionClient({
           >
             Área Pessoal
           </p>
-          <h1 className="font-editorial mt-1 text-3xl font-semibold sm:text-4xl">
+          <h1 className="font-editorial mt-1 flex items-center gap-3 text-3xl font-semibold sm:text-4xl">
+            <UserAvatar size={40} name="" />
             Minha Coleção
           </h1>
           <p
@@ -546,7 +548,8 @@ export function CollectionClient({
                             className="hover:underline"
                             style={{ color: "var(--color-text)" }}
                           >
-                            {item.title}
+                            {item.entityType === "saint" && <SaintAvatar saintId={item.entityCode} size={32} />}
+                            {" "}{item.title}
                           </Link>
                         </h2>
                         {item.subtitle && (

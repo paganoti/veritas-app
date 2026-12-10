@@ -30,7 +30,7 @@ export const recoverySchema = z.object({
 
 export const preferencesSchema = z.object({
   displayName: z.string().trim().min(2).max(60),
-  avatarCode: z.string().regex(/^AVT-\d{2}$/),
+  avatarCode: z.string().regex(/^AVT-\d{2,9}$/),
   themeMode: z.enum(["light", "dark", "auto"]),
   liturgicalAdaptation: z.boolean(),
   fontScale: z.enum(["small", "normal", "large", "xlarge"]),

@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   BookOpen,
   CalendarCheck2,
+  CircleUserRound,
   CheckCircle2,
   Database,
   FileSearch,
@@ -18,6 +19,7 @@ import {
 import type { EditorialStatus, LibraryDocument } from "@/types/veritas";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
+import { AvatarManagement } from "./avatar-management";
 
 export interface AdminQualityTelemetry {
   totalCatalogedDocuments: number;
@@ -58,7 +60,7 @@ export interface AdminTriadAudit {
   generatedAt: string;
 }
 
-type AdminTab = "daily" | "editorial" | "governance";
+type AdminTab = "daily" | "editorial" | "governance" | "avatars";
 
 const EDITORIAL_STATUS_LABELS: Record<EditorialStatus, string> = {
   draft: "Rascunho (draft)",
@@ -377,6 +379,12 @@ export function AdminDashboardClient({
             badge: `${governanceGaps.length}`,
             icon: <Scale className="h-4 w-4" />,
           },
+          ...(adminUser?.role === "admin" ? [{
+            id: "avatars" as const,
+            label: "Avatares",
+            badge: "",
+            icon: <CircleUserRound className="h-4 w-4" />,
+          }] : []),
         ].map((tab) => {
           const active = activeTab === tab.id;
           return (
@@ -707,6 +715,7 @@ export function AdminDashboardClient({
       {/* ====================================================================
           ABA 3: LACUNAS E GOVERNANÇA
          ==================================================================== */}
+      {activeTab === "avatars" && adminUser?.role === "admin" && <AvatarManagement />}
       {activeTab === "governance" && (
         <section
           aria-label="Lacunas documentadas e governança"

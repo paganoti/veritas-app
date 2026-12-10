@@ -4,6 +4,7 @@ import { resolveLiturgicalDay } from "@/services/liturgical-calendar";
 import { getCurrentUserContext } from "@/lib/supabase/server";
 import { VeritasProvider } from "@/components/providers/veritas-provider";
 import { AppShell } from "@/components/layout/app-shell";
+import { readVisibleAvatarCatalog } from "@/lib/supabase/avatar-server";
 
 export const metadata: Metadata = {
   title: {
@@ -23,7 +24,10 @@ export default async function RootLayout({
     new Date(),
     process.env.APP_TIMEZONE || "America/Fortaleza"
   );
-  const authCtx = await getCurrentUserContext();
+  const [authCtx, avatarCatalog] = await Promise.all([
+    getCurrentUserContext(),
+    readVisibleAvatarCatalog(),
+  ]);
 
   return (
     <html
@@ -48,6 +52,7 @@ export default async function RootLayout({
           initialLiturgicalColor={liturgy.colorKey}
           supabaseConfigured={authCtx.configured}
           initialAuthUser={authCtx.user}
+          avatarCatalog={avatarCatalog}
         >
           <AppShell liturgy={liturgy}>{children}</AppShell>
         </VeritasProvider>

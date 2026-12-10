@@ -1,5 +1,6 @@
 "use client";
 
+import { SaintAvatar } from "@/components/ui/user-avatar";
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
@@ -370,7 +371,8 @@ export function SaintsCatalogClient({
                 )}
               </div>
 
-              <h2 className="font-editorial text-3xl font-normal">
+              <h2 className="font-editorial flex items-center gap-3 text-3xl font-normal">
+                <SaintAvatar saintId={saintOfTheDay.saint_id} size={56} />
                 {saintOfTheDay.primary_name}
               </h2>
 
@@ -618,7 +620,8 @@ export function SaintsCatalogClient({
                   </div>
 
                   <div>
-                    <h2 className="font-editorial text-2xl font-semibold leading-snug group-hover:underline">
+                    <h2 className="font-editorial flex items-center gap-2 text-2xl font-semibold leading-snug group-hover:underline">
+                      <SaintAvatar saintId={saint.saint_id} size={48} />
                       {saint.primary_name}
                     </h2>
                     {saint.name_variants.length > 0 && (

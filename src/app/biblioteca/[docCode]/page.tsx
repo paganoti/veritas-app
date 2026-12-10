@@ -1,4 +1,5 @@
 import React from "react";
+import { SaintAvatar } from "@/components/ui/user-avatar";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -762,7 +763,8 @@ export default async function LibraryDocumentDetailPage({
                 <span className="veritas-liturgical-badge inline-block rounded px-2 py-0.5 text-[10px] font-medium">
                   {saint.ecclesiastical_category}
                 </span>
-                <p className="font-editorial mt-2 text-lg font-semibold group-hover:underline">
+                <p className="font-editorial mt-2 flex items-center gap-2 text-lg font-semibold group-hover:underline">
+                  <SaintAvatar saintId={saint.saint_id} size={36} />
                   {saint.primary_name}
                 </p>
                 <p

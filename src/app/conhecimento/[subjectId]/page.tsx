@@ -1,4 +1,5 @@
 import React from "react";
+import { SaintAvatar } from "@/components/ui/user-avatar";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -321,7 +322,8 @@ export default async function ConhecimentoSubjectPage({
                     }}
                   >
                     <div>
-                      <p className="text-sm font-semibold">
+                      <p className="flex items-center gap-2 text-sm font-semibold">
+                        <SaintAvatar saintId={saint.saint_id} size={36} />
                         {saint.primary_name}
                       </p>
                       <p

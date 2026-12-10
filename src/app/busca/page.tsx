@@ -1,3 +1,4 @@
+import { SaintAvatar } from "@/components/ui/user-avatar";
 import React from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
@@ -120,7 +121,8 @@ export default async function BuscaPage({
                       </span>
                     )}
                   </div>
-                  <h2 className="font-editorial mt-2 text-xl font-semibold">
+                  <h2 className="font-editorial mt-2 flex items-center gap-2 text-xl font-semibold">
+                    {item.type === "saint" && <SaintAvatar saintId={item.id} size={40} />}
                     {item.title}
                   </h2>
                   <p

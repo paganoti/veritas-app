@@ -1,5 +1,7 @@
 "use client";
 
+import { SaintAvatar } from "@/components/ui/user-avatar";
+
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -951,12 +953,13 @@ export function KnowledgeTreeClient({
                         <Link
                           key={saint.saint_id}
                           href={`/santos/${saint.saint_id}`}
-                          className="rounded-lg border px-2.5 py-1 text-xs font-medium hover:underline"
+                          className="inline-flex items-center gap-2 rounded-lg border px-2.5 py-1 text-xs font-medium hover:underline"
                           style={{
                             borderColor: "var(--color-border)",
                             color: "var(--color-liturgical)",
                           }}
                         >
+                          <SaintAvatar saintId={saint.saint_id} size={24} />
                           {saint.primary_name}
                         </Link>
                       ))}

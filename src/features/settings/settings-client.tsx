@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -13,13 +13,13 @@ import {
   RotateCcw,
   Sun,
   Trash2,
-  Upload,
   User,
 } from "lucide-react";
 import type { LiturgicalColorKey } from "@/types/veritas";
-import { CATHOLIC_AVATARS } from "@/config/site";
+import { UserAvatar } from "@/components/ui/user-avatar";
+import { AvatarPicker } from "./avatar-picker";
 import { useVeritas } from "@/components/providers/veritas-provider";
-import { avatarFileSchema, preferencesSchema } from "@/schemas/veritas";
+import { preferencesSchema } from "@/schemas/veritas";
 import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 
@@ -99,8 +99,6 @@ export function SettingsClient() {
     clearReadingHistory,
   } = useVeritas();
 
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
-
   const [displayNameInput, setDisplayNameInput] = useState(
     preferences.displayName
   );
@@ -108,10 +106,8 @@ export function SettingsClient() {
     kind: "ok" | "error";
     text: string;
   } | null>(null);
-  const [avatarCategory, setAvatarCategory] = useState<string>("Todas");
-  const [uploadError, setUploadError] = useState<string | null>(null);
-  const [uploadNotice, setUploadNotice] = useState<string | null>(null);
-  const [uploading, setUploading] = useState(false);
+  const [choosingAvatar, setChoosingAvatar] = useState(false);
+  const [avatarSaved, setAvatarSaved] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [confirmClearHistory, setConfirmClearHistory] = useState(false);
   const [historyCleared, setHistoryCleared] = useState(false);
@@ -121,25 +117,6 @@ export function SettingsClient() {
       setDisplayNameInput(preferences.displayName);
     }
   }, [hydrated, preferences.displayName]);
-
-  const avatarCategories = useMemo(() => {
-    const unique = Array.from(
-      new Set(CATHOLIC_AVATARS.map((avatar) => avatar.category))
-    );
-    return ["Todas", ...unique];
-  }, []);
-
-  const filteredAvatars = useMemo(() => {
-    if (avatarCategory === "Todas") return CATHOLIC_AVATARS;
-    return CATHOLIC_AVATARS.filter((a) => a.category === avatarCategory);
-  }, [avatarCategory]);
-
-  const selectedAvatar =
-    CATHOLIC_AVATARS.find((a) => a.avatar_code === preferences.avatarCode) ??
-    CATHOLIC_AVATARS[0];
-
-  const activeAvatarSrc =
-    preferences.customAvatarDataUrl || selectedAvatar.image_path;
 
   const handleSaveDisplayName = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -176,102 +153,6 @@ export function SettingsClient() {
       kind: "ok",
       text: "Nome de exibição atualizado com sucesso.",
     });
-  };
-
-  const handleSelectGalleryAvatar = (avatarCode: string) => {
-    updatePreferences({ avatarCode, customAvatarDataUrl: null });
-    setUploadError(null);
-    setUploadNotice("Emblema católico selecionado para o seu perfil.");
-  };
-
-  const handleAvatarUpload = async (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploadError(null);
-    setUploadNotice(null);
-
-    const validation = avatarFileSchema.safeParse({
-      size: file.size,
-      type: file.type,
-    });
-
-    if (!validation.success) {
-      setUploadError(
-        validation.error.issues[0]?.message ??
-          "Arquivo inválido. Envie PNG, JPEG ou WebP de até 2 MB."
-      );
-      if (fileInputRef.current) fileInputRef.current.value = "";
-      return;
-    }
-
-    setUploading(true);
-    try {
-      // Se conectado ao Supabase Auth, tenta enviar para o bucket "avatars"
-      if (supabaseConfigured && authUser) {
-        const supabase = createClient();
-        if (supabase) {
-          const ext =
-            file.type === "image/png"
-              ? "png"
-              : file.type === "image/webp"
-                ? "webp"
-                : "jpg";
-          const storagePath = `${authUser.id}/avatar.${ext}`;
-          const { error: storageError } = await supabase.storage
-            .from("avatars")
-            .upload(storagePath, file, {
-              upsert: true,
-              contentType: file.type,
-            });
-          if (!storageError) {
-            const { data } = supabase.storage
-              .from("avatars")
-              .getPublicUrl(storagePath);
-            if (data?.publicUrl) {
-              updatePreferences({
-                customAvatarDataUrl: `${data.publicUrl}?t=${Date.now()}`,
-              });
-              setUploadNotice(
-                "Imagem personalizada enviada e salva na sua conta."
-              );
-              return;
-            }
-          }
-        }
-      }
-
-      // Fallback seguro via FileReader (pré-visualização e armazenamento local)
-      const dataUrl = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => {
-          if (typeof reader.result === "string") {
-            resolve(reader.result);
-          } else {
-            reject(new Error("Falha ao ler a imagem selecionada."));
-          }
-        };
-        reader.onerror = () =>
-          reject(new Error("Não foi possível ler o arquivo de imagem."));
-        reader.readAsDataURL(file);
-      });
-
-      updatePreferences({ customAvatarDataUrl: dataUrl });
-      setUploadNotice(
-        "Imagem personalizada validada e aplicada ao seu perfil local."
-      );
-    } catch (err) {
-      setUploadError(
-        err instanceof Error
-          ? err.message
-          : "Não foi possível processar a imagem."
-      );
-    } finally {
-      setUploading(false);
-      if (fileInputRef.current) fileInputRef.current.value = "";
-    }
   };
 
   const handleSignOut = async () => {
@@ -321,7 +202,7 @@ export function SettingsClient() {
       </header>
 
       {/* ====================================================================
-          SEÇÃO 1: CONTA E PERFIL + GALERIA DE 14 AVATARES CATÓLICOS
+          SEÇÃO 1: CONTA E PERFIL
          ==================================================================== */}
       <section
         id="conta"
@@ -359,36 +240,27 @@ export function SettingsClient() {
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="veritas-elevated flex flex-col justify-between gap-4 rounded-xl p-4 lg:col-span-5">
             <div className="flex items-center gap-4">
-              <div
-                className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full border-2"
-                style={{
-                  borderColor: "var(--color-liturgical)",
-                  backgroundColor: "var(--color-surface)",
-                }}
+              <button
+                type="button"
+                aria-label="Alterar avatar"
+                aria-haspopup="dialog"
+                onClick={() => { setChoosingAvatar(true); setAvatarSaved(false); }}
+                className="shrink-0 rounded-full border-2 border-[var(--color-liturgical)]"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={activeAvatarSrc}
-                  alt={
-                    preferences.customAvatarDataUrl
-                      ? "Avatar personalizado do perfil"
-                      : selectedAvatar.label
-                  }
-                  className="sacred-artwork-img h-full w-full object-cover"
-                />
-              </div>
+                <UserAvatar size={80} name="" loading={!hydrated} eager />
+              </button>
               <div className="min-w-0">
                 <p className="font-editorial truncate text-2xl font-semibold">
                   {hydrated ? preferences.displayName : "Peregrino"}
                 </p>
-                <p
-                  className="truncate text-xs"
-                  style={{ color: "var(--color-text-muted)" }}
+                <button
+                  type="button"
+                  onClick={() => { setChoosingAvatar(true); setAvatarSaved(false); }}
+                  className="veritas-editorial-link text-xs"
                 >
-                  {preferences.customAvatarDataUrl
-                    ? "Imagem personalizada"
-                    : `${selectedAvatar.label} (${selectedAvatar.category})`}
-                </p>
+                  Escolher imagem de perfil
+                </button>
+                {avatarSaved && <p role="status" className="mt-1 text-xs">Avatar salvo.</p>}
                 <div className="mt-2">
                   {authUser ? (
                     <span className="veritas-liturgical-badge inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-medium">
@@ -461,7 +333,7 @@ export function SettingsClient() {
             </div>
           </div>
 
-          {/* Formulário Nome de Exibição + Upload Personalizado */}
+          {/* Formulário do nome de exibição */}
           <div className="space-y-4 lg:col-span-7">
             <form onSubmit={handleSaveDisplayName} className="space-y-2">
               <label
@@ -507,195 +379,14 @@ export function SettingsClient() {
               )}
             </form>
 
-            {/* Upload de avatar personalizado */}
-            <div
-              className="rounded-xl border border-dashed p-4"
-              style={{ borderColor: "var(--color-border)" }}
-            >
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm font-medium">
-                    Enviar imagem personalizada
-                  </p>
-                  <p
-                    className="mt-0.5 text-xs"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    Formatos aceitos: PNG, JPEG ou WebP (máximo de 2 MB).
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-2">
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/png,image/jpeg,image/webp"
-                    onChange={handleAvatarUpload}
-                    className="sr-only"
-                    id="custom-avatar-upload"
-                  />
-                  <label
-                    htmlFor="custom-avatar-upload"
-                    className={cn(
-                      "veritas-btn-secondary inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium",
-                      uploading && "pointer-events-none opacity-60"
-                    )}
-                  >
-                    <Upload className="h-3.5 w-3.5" />
-                    <span>{uploading ? "Validando…" : "Escolher arquivo"}</span>
-                  </label>
-                  {preferences.customAvatarDataUrl && (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        updatePreferences({ customAvatarDataUrl: null });
-                        setUploadError(null);
-                        setUploadNotice(
-                          "Avatar restaurado para os emblemas da galeria católica."
-                        );
-                      }}
-                      className="veritas-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-medium"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      <span>Voltar aos emblemas</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-              {uploadError && (
-                <p
-                  role="alert"
-                  className="mt-2 text-xs font-medium"
-                  style={{ color: "#a12626" }}
-                >
-                  {uploadError}
-                </p>
-              )}
-              {uploadNotice && !uploadError && (
-                <p
-                  role="status"
-                  className="mt-2 text-xs"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  {uploadNotice}
-                </p>
-              )}
-            </div>
           </div>
         </div>
-
-        {/* Galeria de 14 Avatares Católicos */}
-        <div className="space-y-3 pt-2">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <h3 className="font-editorial text-xl font-semibold">
-                Galeria de Avatares Católicos ({CATHOLIC_AVATARS.length}{" "}
-                emblemas)
-              </h3>
-              <p
-                className="text-xs"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Escolha um emblema sacro curado para o seu perfil no Veritas.
-              </p>
-            </div>
-          </div>
-
-          {/* Filtro por categoria */}
-          <div className="flex flex-wrap gap-1.5">
-            {avatarCategories.map((cat) => {
-              const active = avatarCategory === cat;
-              return (
-                <button
-                  key={cat}
-                  type="button"
-                  onClick={() => setAvatarCategory(cat)}
-                  aria-pressed={active}
-                  className="rounded-full px-3 py-1 text-xs font-medium transition-colors"
-                  style={
-                    active
-                      ? {
-                          backgroundColor: "var(--color-liturgical)",
-                          color: "var(--color-liturgical-on)",
-                        }
-                      : {
-                          backgroundColor: "var(--color-background)",
-                          color: "var(--color-text-muted)",
-                          border: "1px solid var(--color-border)",
-                        }
-                  }
-                >
-                  {cat}
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Grade de avatares */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7">
-            {filteredAvatars.map((avatar) => {
-              const isSelected =
-                !preferences.customAvatarDataUrl &&
-                preferences.avatarCode === avatar.avatar_code;
-              return (
-                <button
-                  key={avatar.avatar_code}
-                  type="button"
-                  onClick={() => handleSelectGalleryAvatar(avatar.avatar_code)}
-                  aria-pressed={isSelected}
-                  className="group flex flex-col items-center rounded-xl border p-3 text-center transition-all hover:border-[var(--color-liturgical)]"
-                  style={{
-                    borderColor: isSelected
-                      ? "var(--color-liturgical)"
-                      : "var(--color-border)",
-                    backgroundColor: isSelected
-                      ? "var(--color-liturgical-soft)"
-                      : "var(--color-background)",
-                  }}
-                >
-                  <div className="relative">
-                    <div
-                      className="h-16 w-16 overflow-hidden rounded-full border-2 transition-transform group-hover:scale-105"
-                      style={{
-                        borderColor: isSelected
-                          ? "var(--color-liturgical)"
-                          : "var(--color-border)",
-                        backgroundColor: "var(--color-surface)",
-                      }}
-                    >
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={avatar.image_path}
-                        alt={avatar.label}
-                        className="sacred-artwork-img h-full w-full object-cover"
-                      />
-                    </div>
-                    {isSelected && (
-                      <span
-                        className="absolute -right-0.5 -bottom-0.5 flex h-5 w-5 items-center justify-center rounded-full"
-                        style={{
-                          backgroundColor: "var(--color-liturgical)",
-                          color: "var(--color-liturgical-on)",
-                        }}
-                        aria-hidden="true"
-                      >
-                        <Check className="h-3 w-3" />
-                      </span>
-                    )}
-                  </div>
-                  <span className="mt-2 line-clamp-2 text-xs font-medium leading-tight">
-                    {avatar.label}
-                  </span>
-                  <span
-                    className="mt-0.5 text-[10px]"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    {avatar.category}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        {choosingAvatar && (
+          <AvatarPicker
+            onClose={() => setChoosingAvatar(false)}
+            onSaved={() => { setChoosingAvatar(false); setAvatarSaved(true); }}
+          />
+        )}
       </section>
 
       {/* ====================================================================

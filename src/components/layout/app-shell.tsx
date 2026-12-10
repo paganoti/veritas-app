@@ -23,13 +23,13 @@ import {
   X,
 } from "lucide-react";
 import {
-  CATHOLIC_AVATARS,
   NAVIGATION_GROUPS,
   type NavItemConfig,
 } from "@/config/site";
 import type { LiturgicalDayInfo } from "@/types/veritas";
 import { useVeritas } from "@/components/providers/veritas-provider";
 import { GlobalSearchModal } from "@/components/search/global-search-modal";
+import { UserAvatar } from "@/components/ui/user-avatar";
 import { cn } from "@/lib/utils";
 
 function NavIcon({
@@ -96,10 +96,6 @@ export function AppShell({
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-
-  const currentAvatar =
-    CATHOLIC_AVATARS.find((a) => a.avatar_code === preferences.avatarCode) ??
-    CATHOLIC_AVATARS[0];
 
   const isActive = (href: string) => {
     if (href === "/inicio") {
@@ -290,12 +286,7 @@ export function AppShell({
               collapsed && "justify-center"
             )}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={preferences.customAvatarDataUrl || currentAvatar.image_path}
-              alt={preferences.displayName}
-              className="h-6 w-6 shrink-0 rounded-full object-cover opacity-90"
-            />
+            <UserAvatar size={24} name="" eager />
             {!collapsed && (
               <div className="min-w-0 flex-1">
                 <p className="truncate text-xs font-medium">
@@ -531,12 +522,7 @@ export function AppShell({
                 className="flex items-center gap-2 text-xs transition-opacity hover:opacity-80"
                 aria-label="Perfil e conta"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={preferences.customAvatarDataUrl || currentAvatar.image_path}
-                  alt={preferences.displayName}
-                  className="h-6 w-6 rounded-full object-cover"
-                />
+                <UserAvatar size={24} name="" eager />
                 <span
                   className="hidden sm:inline"
                   style={{ color: "var(--color-text-muted)" }}

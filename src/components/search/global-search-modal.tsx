@@ -1,5 +1,6 @@
 "use client";
 
+import { SaintAvatar } from "@/components/ui/user-avatar";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -206,7 +207,8 @@ export function GlobalSearchModal({
                       >
                         {item.badge}
                       </span>
-                      <p className="font-editorial mt-0.5 text-lg font-medium leading-snug transition-colors group-hover:text-[var(--color-liturgical)]">
+                      <p className="font-editorial mt-0.5 flex items-center gap-2 text-lg font-medium leading-snug transition-colors group-hover:text-[var(--color-liturgical)]">
+                        {item.type === "saint" && <SaintAvatar saintId={item.id} size={32} />}
                         {item.title}
                       </p>
                       {item.excerpt && (
