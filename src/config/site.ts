@@ -251,4 +251,10 @@ export const ARTWORK_CREDITS = [
     usage: "Biblioteca Digital Católica",
     credit: "Pintura digital autoral em estilo barroco criada exclusivamente para o Projeto Veritas",
   },
+  {
+    file: "/images/rosary/goz-1.jpg .. glo-5.jpg",
+    title: "Coleção dos 20 Mistérios do Santo Rosário (Fra Angelico, Ghirlandaio, Honthorst, Rembrandt, Dürer, Piero della Francesca, Giotto, Rafael, Juan de Juanes, Mantegna, Caravaggio, Ciseri, Ticiano, Velázquez, El Greco, Gentile da Fabriano)",
+    usage: "Galeria visual e meditação guiada do Santo Rosário (/rosario)",
+    credit: "20 pinturas clássicas em Domínio Público (PD-Art · Wikimedia Commons)",
+  },
 ];

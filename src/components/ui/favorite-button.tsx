@@ -31,32 +31,18 @@ export function FavoriteButton({
         toggleFavorite({ entityType, entityCode, title, href, subtitle })
       }
       aria-pressed={saved}
+      data-selected={saved ? "true" : "false"}
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs transition-colors",
-        compact ? "py-1" : "rounded-sm border px-3 py-1.5"
+        "veritas-option-btn inline-flex items-center justify-center gap-1.5 text-xs font-medium",
+        compact ? "min-h-[38px] rounded-lg px-3 py-1.5" : "min-h-[44px] px-4 py-2"
       )}
-      style={
-        compact
-          ? {
-              color: saved
-                ? "var(--color-liturgical)"
-                : "var(--color-text-muted)",
-            }
-          : saved
-            ? {
-                backgroundColor: "var(--color-liturgical-soft)",
-                borderColor: "var(--color-liturgical-border)",
-                color: "var(--color-liturgical)",
-              }
-            : {
-                borderColor: "var(--color-border)",
-                color: "var(--color-text-muted)",
-              }
-      }
+      style={{
+        color: saved ? "var(--color-liturgical)" : "var(--color-text)",
+      }}
     >
       <Bookmark
-        className={cn("h-3.5 w-3.5", saved && "fill-current")}
-        strokeWidth={1.5}
+        className={cn("h-3.5 w-3.5 shrink-0", saved && "fill-current")}
+        strokeWidth={1.75}
       />
       <span>{saved ? "Salvo na coleção" : "Favoritar"}</span>
     </button>
@@ -80,28 +66,13 @@ export function CompletionToggleButton({
       type="button"
       onClick={() => toggleCompleted(completionKey)}
       aria-pressed={done}
-      className="inline-flex items-center gap-1.5 py-1 text-xs transition-colors"
+      data-selected={done ? "true" : "false"}
+      className="veritas-option-btn inline-flex min-h-[38px] items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium"
       style={{
         color: done ? "var(--color-liturgical)" : "var(--color-text-muted)",
-        fontWeight: done ? 500 : 400,
       }}
     >
-      <span
-        className="flex h-3.5 w-3.5 items-center justify-center rounded-full border transition-colors"
-        style={
-          done
-            ? {
-                backgroundColor: "var(--color-liturgical)",
-                borderColor: "var(--color-liturgical)",
-                color: "var(--color-liturgical-on)",
-              }
-            : {
-                borderColor: "var(--color-border)",
-              }
-        }
-      >
-        {done && <Check className="h-2.5 w-2.5" strokeWidth={2.2} />}
-      </span>
+      <Check className="h-3.5 w-3.5 shrink-0" strokeWidth={2} />
       <span>{done ? labelDone : labelPending}</span>
     </button>
   );

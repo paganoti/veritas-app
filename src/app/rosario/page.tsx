@@ -6,6 +6,7 @@ import {
 } from "@/repositories/research-repository";
 import { getRecommendedRosarySetId } from "@/services/rosary";
 import { resolveLiturgicalDay } from "@/services/liturgical-calendar";
+import { getMonthlySacredArt } from "@/services/monthly-sacred-art";
 import { getDatePartsInTimezone } from "@/lib/utils";
 import { RosaryClient } from "@/features/rosary/rosary-client";
 
@@ -14,7 +15,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Santo Rosário Interativo",
   description:
-    "Reze e medite o Santo Rosário passo a passo com os mistérios recomendados do dia, contas visuais, meditações e referências bíblicas e magisteriais.",
+    "Reze e medite o Santo Rosário com pinturas sacras de cada mistério, galeria visual dos quatro conjuntos, contas interativas e oração guiada.",
 };
 
 export default function RosarioPage() {
@@ -23,6 +24,7 @@ export default function RosarioPage() {
   const liturgy = resolveLiturgicalDay(nowParts.iso, tz);
   const sets = getRosarySets();
   const recommendedSetId = getRecommendedRosarySetId(nowParts.weekday);
+  const monthlyArt = getMonthlySacredArt(nowParts.month);
 
   const docIds = new Set<string>();
   for (const s of sets) {
@@ -49,6 +51,7 @@ export default function RosarioPage() {
       weekdayName={liturgy.weekdayName}
       formattedDate={liturgy.formattedDate}
       seasonName={liturgy.seasonName}
+      monthlyArt={monthlyArt}
       docMeta={docMeta}
     />
   );

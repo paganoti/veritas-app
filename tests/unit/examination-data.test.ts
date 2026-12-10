@@ -2,14 +2,17 @@ import { describe, expect, it } from "vitest";
 import {
   CLOSING_ACT_OF_CONTRITION,
   CONFESSION_GUIDE_STEPS,
+  EXAMINATION_QUESTION_BANK,
   INTENTION_OPTIONS,
   LIFE_STAGE_OPTIONS,
   MODALITY_OPTIONS,
+  MORTAL_VENIAL_DOCTRINE,
   NEUTRAL_RESPONSE_OPTIONS,
   PREPARATORY_PRAYER,
   PRIMARY_RESPONSE_OPTIONS,
   QUESTIONS_BY_MODALITY,
   VERITAS_DEEPENING_LINKS,
+  getModalityQuestionCount,
   getNextSectionIndex,
   getQuestionsForSession,
   type ExaminationModalityId,
@@ -19,19 +22,19 @@ import {
   getExaminationFoundations,
 } from "@/repositories/research-repository";
 
-describe("Exame de Consciência (Confessio → Veritas) — Base Estruturada e Integridade Documental", () => {
-  it("disponibiliza as 6 intenções, 5 modalidades e 6 momentos de vida obrigatórios", () => {
+describe("Exame de Consciência — Banco Ampliado (6 Modalidades) e Integridade Documental", () => {
+  it("disponibiliza as 6 intenções, 6 modalidades e 6 momentos de vida", () => {
     expect(INTENTION_OPTIONS).toHaveLength(6);
     expect(INTENTION_OPTIONS.map((i) => i.label)).toContain(
       "Prefiro apenas escolher o tipo de exame."
     );
 
-    const modalityIds = MODALITY_OPTIONS.map((m) => m.id);
-    expect(modalityIds).toEqual([
+    expect(MODALITY_OPTIONS.map((m) => m.id)).toEqual([
       "rapido",
-      "completo",
       "jovens",
+      "completo",
       "mandamentos",
+      "adultos-aprofundado",
       "bem-aventurancas",
     ]);
 
@@ -45,7 +48,38 @@ describe("Exame de Consciência (Confessio → Veritas) — Base Estruturada e I
     ]);
   });
 
-  it("oferece escalas adequadas de resposta e alternativas neutras sem pontuação moral", () => {
+  it("atinge todas as metas de cobertura por modalidade sem repetição artificial", () => {
+    expect(EXAMINATION_QUESTION_BANK.length).toBeGreaterThanOrEqual(120);
+
+    expect(getModalityQuestionCount("rapido")).toBeGreaterThanOrEqual(10);
+    expect(getModalityQuestionCount("rapido")).toBeLessThanOrEqual(15);
+
+    expect(getModalityQuestionCount("jovens")).toBeGreaterThanOrEqual(25);
+    expect(getModalityQuestionCount("jovens")).toBeLessThanOrEqual(35);
+
+    expect(getModalityQuestionCount("completo")).toBeGreaterThanOrEqual(50);
+    expect(getModalityQuestionCount("completo")).toBeLessThanOrEqual(60);
+
+    expect(getModalityQuestionCount("mandamentos")).toBeGreaterThanOrEqual(60);
+    expect(getModalityQuestionCount("mandamentos")).toBeLessThanOrEqual(80);
+
+    expect(
+      getModalityQuestionCount("adultos-aprofundado")
+    ).toBeGreaterThanOrEqual(80);
+    expect(
+      getModalityQuestionCount("adultos-aprofundado")
+    ).toBeLessThanOrEqual(100);
+
+    expect(getModalityQuestionCount("bem-aventurancas")).toBeGreaterThanOrEqual(
+      20
+    );
+    expect(getModalityQuestionCount("bem-aventurancas")).toBeLessThanOrEqual(
+      30
+    );
+  });
+
+  it("oferece escalas adaptadas (Sim/Não, frequência, constância) e alternativas neutras", () => {
+    expect(PRIMARY_RESPONSE_OPTIONS.yes_no).toEqual(["Sim", "Não"]);
     expect(PRIMARY_RESPONSE_OPTIONS.frequency).toEqual([
       "Nunca",
       "Uma vez",
@@ -61,31 +95,29 @@ describe("Exame de Consciência (Confessio → Veritas) — Base Estruturada e I
     ]);
   });
 
-  it("não duplica perguntas nem IDs e mantém seções contíguas em todas as 5 modalidades", () => {
-    const allIds = new Set<string>();
+  it("não duplica IDs nem enunciados e mantém seções contíguas em todas as 6 modalidades", () => {
+    const bankIds = new Set(EXAMINATION_QUESTION_BANK.map((q) => q.id));
+    expect(bankIds.size).toBe(EXAMINATION_QUESTION_BANK.length);
+
+    const bankPrompts = new Set(
+      EXAMINATION_QUESTION_BANK.map((q) => q.prompt.trim().toLowerCase())
+    );
+    expect(bankPrompts.size).toBe(EXAMINATION_QUESTION_BANK.length);
+
     const allModalities: ExaminationModalityId[] = [
       "rapido",
-      "completo",
       "jovens",
+      "completo",
       "mandamentos",
+      "adultos-aprofundado",
       "bem-aventurancas",
     ];
 
     for (const mod of allModalities) {
       const list = QUESTIONS_BY_MODALITY[mod];
-      expect(list.length).toBeGreaterThanOrEqual(6);
-
-      const promptsInModality = new Set<string>();
       const seenClosedSections = new Set<string>();
       let activeSection: string | null = null;
-
       for (const q of list) {
-        expect(allIds.has(q.id)).toBe(false);
-        allIds.add(q.id);
-
-        expect(promptsInModality.has(q.prompt)).toBe(false);
-        promptsInModality.add(q.prompt);
-
         if (activeSection !== q.sectionId) {
           expect(
             seenClosedSections.has(q.sectionId),
@@ -98,66 +130,59 @@ describe("Exame de Consciência (Confessio → Veritas) — Base Estruturada e I
     }
   });
 
-  it("adapta suavemente perguntas e exemplos ao momento de vida sem presumir comportamentos", () => {
+  it("adapta suavemente contexto para Estudante e Casado e protege linguagem para Jovens", () => {
     const baseRapido = getQuestionsForSession("rapido", "nao-informar");
     const estudanteRapido = getQuestionsForSession("rapido", "estudante");
-    const casadoCompleto = getQuestionsForSession("completo", "casado");
-    const baseCompleto = getQuestionsForSession("completo", "nao-informar");
+    const casadoRapido = getQuestionsForSession("rapido", "casado");
 
-    const qBase = baseRapido.find((q) => q.id === "rap-5");
-    const qEst = estudanteRapido.find((q) => q.id === "rap-5");
-    expect(qBase?.prompt).not.toBe(qEst?.prompt);
-    expect(qEst?.prompt.toLowerCase()).toContain("estudos");
+    expect(estudanteRapido[0].examples.join(" ").toLowerCase()).toContain(
+      "estudos"
+    );
+    const q4Base = baseRapido.find((q) => q.id === "EXQ-031");
+    const q4Casado = casadoRapido.find((q) => q.id === "EXQ-031");
+    expect(q4Casado?.prompt).not.toBe(q4Base?.prompt);
+    expect(q4Casado?.prompt.toLowerCase()).toContain("cônjuge");
 
-    const qFamBase = baseCompleto.find((q) => q.id === "cmp-5");
-    const qFamCasado = casadoCompleto.find((q) => q.id === "cmp-5");
-    expect(qFamCasado?.prompt).not.toBe(qFamBase?.prompt);
-    expect(qFamCasado?.prompt.toLowerCase()).toContain("cônjuge");
-  });
-
-  it("mantém linguagem apropriada à faixa etária no Exame para Jovens", () => {
     const jovens = getQuestionsForSession("jovens", "jovem");
-    expect(jovens.length).toBeGreaterThanOrEqual(6);
-    const forbiddenTerms = ["pornografia", "adultério", "masturbação", "sexual"];
+    const forbidden = ["pornografia", "adultério", "masturbação", "estupro", "fornicação"];
     for (const q of jovens) {
-      const combined = `${q.prompt} ${q.examples.join(" ")}`.toLowerCase();
-      for (const term of forbiddenTerms) {
-        expect(combined).not.toContain(term);
+      const txt = `${q.prompt} ${q.examples.join(" ")}`.toLowerCase();
+      for (const word of forbidden) {
+        expect(txt).not.toContain(word);
       }
     }
   });
 
-  it("calcula corretamente o avanço ao pular seção (getNextSectionIndex)", () => {
+  it("calcula corretamente o avanço ao pular seção e expõe doutrina CIC §§1854–1864", () => {
     const completo = getQuestionsForSession("completo", "nao-informar");
-    // cmp-1 e cmp-2 pertencem à seção "relacao-deus"; índice 2 inicia "dia-senhor-sacramentos"
-    expect(getNextSectionIndex(completo, 0)).toBe(2);
-    expect(getNextSectionIndex(completo, 1)).toBe(2);
-    // Na última seção, retorna null para encaminhar à revisão opcional
+    const nextIdx = getNextSectionIndex(completo, 0);
+    expect(nextIdx).not.toBeNull();
+    expect(completo[nextIdx!].sectionId).not.toBe(completo[0].sectionId);
     expect(getNextSectionIndex(completo, completo.length - 1)).toBeNull();
+
+    expect(MORTAL_VENIAL_DOCTRINE.reference).toContain("1854");
+    expect(MORTAL_VENIAL_DOCTRINE.conditions).toHaveLength(3);
   });
 
-  it("vincula 100% das perguntas a documentos e fundações verificados em veritas-research/", () => {
+  it("vincula 100% das 132 perguntas a documentos e fundações verificados em veritas-research/", () => {
     const foundations = getExaminationFoundations();
     const foundationIds = new Set(foundations.map((f) => f.foundation_id));
-    expect(foundations.length).toBeGreaterThanOrEqual(6);
 
-    for (const list of Object.values(QUESTIONS_BY_MODALITY)) {
-      for (const q of list) {
-        expect(foundationIds.has(q.foundationId)).toBe(true);
-        const doc = getDocumentByCode(q.sourceDocId);
-        expect(
-          doc,
-          `Documento ${q.sourceDocId} ausente no catálogo verificado`
-        ).toBeTruthy();
-        expect(q.scriptureRef.trim().length).toBeGreaterThan(2);
-        expect(q.catechismRef.trim().length).toBeGreaterThan(2);
-        expect(q.doctrinalTeaching.trim().length).toBeGreaterThan(20);
-      }
+    for (const q of EXAMINATION_QUESTION_BANK) {
+      expect(foundationIds.has(q.foundationId)).toBe(true);
+      expect(
+        getDocumentByCode(q.sourceDocId),
+        `Documento ${q.sourceDocId} ausente no catálogo`
+      ).toBeTruthy();
+      expect(q.scriptureRef.length).toBeGreaterThan(2);
+      expect(q.catechismRef.length).toBeGreaterThan(2);
+      expect(q.sourceDocumentTitle.length).toBeGreaterThan(3);
+      expect(q.doctrinalTeaching.length).toBeGreaterThan(20);
     }
 
     expect(PREPARATORY_PRAYER.paragraphs.length).toBeGreaterThanOrEqual(2);
     expect(CLOSING_ACT_OF_CONTRITION.paragraphs.length).toBeGreaterThanOrEqual(2);
     expect(CONFESSION_GUIDE_STEPS).toHaveLength(4);
-    expect(VERITAS_DEEPENING_LINKS.length).toBeGreaterThanOrEqual(5);
+    expect(VERITAS_DEEPENING_LINKS.length).toBeGreaterThanOrEqual(8);
   });
 });

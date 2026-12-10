@@ -442,23 +442,26 @@ export function PrayersHubClient({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 text-xs">
+          <div className="flex flex-wrap items-center gap-2.5">
             <Link
               href="/rosario"
-              className="veritas-editorial-link inline-flex items-center gap-1.5 font-medium"
-              style={{
-                color: "var(--color-liturgical)",
-                borderColor: "var(--color-liturgical)",
-              }}
+              className="veritas-btn-primary inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-xs font-medium"
             >
-              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <Sparkles className="h-4 w-4" strokeWidth={1.75} />
               <span>Abrir Santo Rosário Interativo</span>
             </Link>
             <Link
-              href="/exame-de-consciencia"
-              className="veritas-editorial-link inline-flex items-center gap-1.5"
+              href="/liturgia"
+              className="veritas-btn-secondary inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-xs font-medium"
             >
-              <HeartHandshake className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <CalendarDays className="h-4 w-4" strokeWidth={1.75} />
+              <span>Leituras da Missa</span>
+            </Link>
+            <Link
+              href="/exame-de-consciencia"
+              className="veritas-btn-secondary inline-flex min-h-[44px] items-center gap-2 px-4 py-2 text-xs font-medium"
+            >
+              <HeartHandshake className="h-4 w-4" strokeWidth={1.75} />
               <span>Exame de Consciência</span>
             </Link>
           </div>

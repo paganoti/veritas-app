@@ -9,12 +9,16 @@ import {
   ChevronRight,
 } from "lucide-react";
 import type { DailyTriadBundle } from "@/types/veritas";
+import type { DailyLiturgyBundle } from "@/services/daily-liturgy";
+import type { MonthlySacredArtInfo } from "@/services/monthly-sacred-art";
 import { useVeritas } from "@/components/providers/veritas-provider";
 import {
   CompletionToggleButton,
   FavoriteButton,
 } from "@/components/ui/favorite-button";
 import { BibliographicReferences } from "@/components/ui/bibliographic-references";
+import { DailyLiturgySummary } from "@/components/liturgy/daily-liturgy-summary";
+import { MonthlyDevotionCard } from "@/components/sacred-art/monthly-devotion-card";
 import { shiftIsoDate } from "@/lib/utils";
 
 interface HistoryEntry {
@@ -51,10 +55,14 @@ export function DailyFormationView({
   bundle,
   history,
   isToday,
+  dailyLiturgy,
+  monthlyArt,
 }: {
   bundle: DailyTriadBundle;
   history: HistoryEntry[];
   isToday: boolean;
+  dailyLiturgy: DailyLiturgyBundle;
+  monthlyArt: MonthlySacredArtInfo;
 }) {
   const {
     preferences,
@@ -275,32 +283,18 @@ export function DailyFormationView({
       </section>
 
       {/* ===================================================================
-          2. ACESSOS RÁPIDOS — ÍNDICE ARQUITETÔNICO (SEM BOTÕES DE PAINEL)
+          2. ACESSOS RÁPIDOS — BOTÕES DE CAMINHO CONTEMPLATIVO
          =================================================================== */}
-      <section
-        aria-label="Caminhos contemplativos"
-        className="border-y py-2"
-        style={{ borderColor: "var(--color-hairline)" }}
-      >
-        <div
-          className="grid divide-y md:grid-cols-3 md:divide-x md:divide-y-0"
-          style={{ borderColor: "var(--color-hairline)" }}
-        >
-          {QUICK_ROOMS.map((room, idx) => (
+      <section aria-label="Caminhos contemplativos">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+          {QUICK_ROOMS.map((room) => (
             <Link
               key={room.href}
               href={room.href}
-              className={`group flex items-baseline justify-between gap-4 py-5 transition-colors ${
-                idx === 0
-                  ? "md:pr-7"
-                  : idx === 1
-                    ? "md:px-7"
-                    : "md:pl-7"
-              }`}
-              style={{ borderColor: "var(--color-hairline)" }}
+              className="veritas-option-btn group flex items-center justify-between gap-4 px-5 py-4"
             >
               <div className="min-w-0">
-                <div className="flex items-baseline gap-2.5">
+                <div className="flex items-baseline gap-2">
                   <span
                     className="font-editorial text-xs italic"
                     style={{ color: "var(--color-liturgical)" }}
@@ -312,15 +306,15 @@ export function DailyFormationView({
                   </span>
                 </div>
                 <p
-                  className="mt-1 pl-5 text-xs leading-relaxed"
+                  className="mt-1 text-xs leading-relaxed"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   {room.subtitle}
                 </p>
               </div>
               <ArrowRight
-                className="h-3.5 w-3.5 shrink-0 opacity-35 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                strokeWidth={1.5}
+                className="h-4 w-4 shrink-0 opacity-50 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                strokeWidth={1.75}
                 style={{ color: "var(--color-liturgical)" }}
               />
             </Link>
@@ -441,7 +435,7 @@ export function DailyFormationView({
                       expandedPillar === "curiosity" ? null : "curiosity"
                     )
                   }
-                  className="veritas-editorial-link inline-flex items-center gap-1 text-xs font-medium"
+                  className="veritas-btn-secondary inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium"
                 >
                   <span>
                     {expandedPillar === "curiosity"
@@ -568,11 +562,7 @@ export function DailyFormationView({
                       expandedPillar === "study" ? null : "study"
                     )
                   }
-                  className="veritas-editorial-link inline-flex items-center gap-1 text-xs font-medium"
-                  style={{
-                    color: "var(--color-liturgical)",
-                    borderColor: "var(--color-liturgical)",
-                  }}
+                  className="veritas-btn-primary inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium"
                 >
                   <span>
                     {expandedPillar === "study"
@@ -693,7 +683,7 @@ export function DailyFormationView({
                       expandedPillar === "prayer" ? null : "prayer"
                     )
                   }
-                  className="veritas-editorial-link inline-flex items-center gap-1 text-xs font-medium"
+                  className="veritas-btn-secondary inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium"
                 >
                   <span>
                     {expandedPillar === "prayer"
@@ -720,6 +710,24 @@ export function DailyFormationView({
           </article>
         </div>
       </section>
+
+      {/* ===================================================================
+          3B. LITURGIA DO DIA (COMPACTA) E ARTE SACRA MENSAL
+          Posicionada abaixo dos Três Pilares, preservando a Formação Diária
+          como funcionalidade principal do Veritas.
+         =================================================================== */}
+      <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
+        <div className="lg:col-span-7">
+          <DailyLiturgySummary dailyLiturgy={dailyLiturgy} />
+        </div>
+        <div className="lg:col-span-5">
+          <MonthlyDevotionCard
+            monthly={monthlyArt}
+            seasonName={bundle.liturgy.seasonName}
+            compact
+          />
+        </div>
+      </div>
 
       {/* ===================================================================
           4. CONTEÚDO SECUNDÁRIO — CONTINUIDADE, SANTO DO DIA E FONTES

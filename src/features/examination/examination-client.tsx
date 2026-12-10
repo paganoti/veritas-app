@@ -7,20 +7,36 @@ import {
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  Check,
   ChevronDown,
   ChevronUp,
+  Compass,
   Eraser,
   Eye,
   EyeOff,
+  Flame,
+  GraduationCap,
+  Heart,
+  HeartHandshake,
+  Info,
+  Layers,
+  ListChecks,
   Lock,
   Maximize2,
   Minimize2,
   RotateCcw,
+  ScrollText,
+  ShieldCheck,
   SkipForward,
+  Sparkles,
+  User,
+  Users,
 } from "lucide-react";
 import type { ExaminationFoundation } from "@/types/veritas";
 import { useVeritas } from "@/components/providers/veritas-provider";
+import {
+  VeritasButton,
+  VeritasOptionButton,
+} from "@/components/ui/veritas-controls";
 import {
   BibliographicReferences,
   type ReferenceItemProps,
@@ -31,10 +47,12 @@ import {
   INTENTION_OPTIONS,
   LIFE_STAGE_OPTIONS,
   MODALITY_OPTIONS,
+  MORTAL_VENIAL_DOCTRINE,
   NEUTRAL_RESPONSE_OPTIONS,
   PREPARATORY_PRAYER,
   PRIMARY_RESPONSE_OPTIONS,
   VERITAS_DEEPENING_LINKS,
+  getModalityQuestionCount,
   getNextSectionIndex,
   getQuestionsForSession,
   type ExaminationIntentionId,
@@ -42,7 +60,6 @@ import {
   type LifeStageId,
   type ResolvedExaminationQuestion,
 } from "@/features/examination/examination-data";
-import { cn } from "@/lib/utils";
 
 type ExamStage =
   | "intencao"
@@ -57,6 +74,55 @@ type ExamStage =
 interface ExaminationClientProps {
   foundations: ExaminationFoundation[];
   references: ReferenceItemProps[];
+}
+
+function getIntentionIcon(id: ExaminationIntentionId) {
+  switch (id) {
+    case "aproximar-deus":
+      return <Flame className="h-4 w-4" strokeWidth={1.75} />;
+    case "perdoar":
+      return <Heart className="h-4 w-4" strokeWidth={1.75} />;
+    case "relacionamentos":
+      return <Users className="h-4 w-4" strokeWidth={1.75} />;
+    case "exame-completo":
+      return <Layers className="h-4 w-4" strokeWidth={1.75} />;
+    case "preparar-confissao":
+      return <HeartHandshake className="h-4 w-4" strokeWidth={1.75} />;
+    case "apenas-modalidade":
+    default:
+      return <Compass className="h-4 w-4" strokeWidth={1.75} />;
+  }
+}
+
+function getModalityIcon(id: ExaminationModalityId) {
+  switch (id) {
+    case "rapido":
+      return <Sparkles className="h-4 w-4" strokeWidth={1.75} />;
+    case "jovens":
+      return <GraduationCap className="h-4 w-4" strokeWidth={1.75} />;
+    case "completo":
+      return <ListChecks className="h-4 w-4" strokeWidth={1.75} />;
+    case "mandamentos":
+      return <ScrollText className="h-4 w-4" strokeWidth={1.75} />;
+    case "adultos-aprofundado":
+      return <Layers className="h-4 w-4" strokeWidth={1.75} />;
+    case "bem-aventurancas":
+    default:
+      return <Heart className="h-4 w-4" strokeWidth={1.75} />;
+  }
+}
+
+function getLifeStageIcon(id: LifeStageId) {
+  switch (id) {
+    case "estudante":
+      return <GraduationCap className="h-4 w-4" strokeWidth={1.75} />;
+    case "casado":
+      return <Users className="h-4 w-4" strokeWidth={1.75} />;
+    case "nao-informar":
+      return <ShieldCheck className="h-4 w-4" strokeWidth={1.75} />;
+    default:
+      return <User className="h-4 w-4" strokeWidth={1.75} />;
+  }
 }
 
 export function ExaminationClient({
@@ -75,6 +141,7 @@ export function ExaminationClient({
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showFoundation, setShowFoundation] = useState(false);
+  const [showMortalVenialInfo, setShowMortalVenialInfo] = useState(false);
   const [showReviewEntries, setShowReviewEntries] = useState(false);
   const [clearedNotice, setClearedNotice] = useState<string | null>(null);
   const [manualFocusOverride, setManualFocusOverride] = useState<boolean | null>(
@@ -82,7 +149,6 @@ export function ExaminationClient({
   );
 
   // Ativa o Modo de Concentração automaticamente ao iniciar o exame guiado
-  // e garante limpeza ao sair da etapa ou desmontar a página
   useEffect(() => {
     if (stage === "exame") {
       setFocusMode(manualFocusOverride ?? true);
@@ -98,7 +164,7 @@ export function ExaminationClient({
     };
   }, [setFocusMode]);
 
-  // Recolhe o bloco de fundamentação ao trocar de pergunta para preservar o silêncio visual
+  // Recolhe o bloco de fundamentação ao trocar de pergunta
   useEffect(() => {
     setShowFoundation(false);
   }, [currentIndex, modalityId]);
@@ -137,11 +203,15 @@ export function ExaminationClient({
         index,
         response: answers[q.id],
       }))
-      .filter((entry): entry is {
-        question: ResolvedExaminationQuestion;
-        index: number;
-        response: string;
-      } => Boolean(entry.response));
+      .filter(
+        (
+          entry
+        ): entry is {
+          question: ResolvedExaminationQuestion;
+          index: number;
+          response: string;
+        } => Boolean(entry.response)
+      );
   }, [questions, answers]);
 
   const groupedReviewSections = useMemo(() => {
@@ -176,7 +246,7 @@ export function ExaminationClient({
 
   const nextSectionTitle =
     nextSectionIndex !== null
-      ? questions[nextSectionIndex]?.sectionTitle ?? null
+      ? (questions[nextSectionIndex]?.sectionTitle ?? null)
       : null;
 
   const scrollToTopQuietly = useCallback(() => {
@@ -301,7 +371,6 @@ export function ExaminationClient({
   };
 
   const handleProceedToClosing = () => {
-    // Ao encerrar, apaga automaticamente as respostas da memória volátil
     setAnswers({});
     setShowReviewEntries(false);
     setClearedNotice(null);
@@ -315,14 +384,14 @@ export function ExaminationClient({
       : 0;
 
   return (
-    <div className="mx-auto w-full max-w-[720px] space-y-10 pb-8">
+    <div className="mx-auto w-full max-w-[720px] space-y-8 pb-10">
       {/* ====================================================================
           ETAPA 1 — ESCOLHA DA INTENÇÃO
          ==================================================================== */}
       {stage === "intencao" && (
-        <section aria-label="Escolha da intenção" className="space-y-10">
+        <section aria-label="Escolha da intenção" className="space-y-8">
           <header
-            className="space-y-4 border-b pb-8"
+            className="space-y-3 border-b pb-6"
             style={{ borderColor: "var(--color-hairline)" }}
           >
             <p
@@ -338,19 +407,19 @@ export function ExaminationClient({
               className="font-reading text-[15px] leading-relaxed"
               style={{ color: "var(--color-text-muted)" }}
             >
-              Um espaço silencioso de reflexão pessoal à luz da Sagrada
-              Escritura, do Catecismo da Igreja Católica e da tradição pastoral.
-              Nenhuma resposta é salva em banco de dados, enviada pela rede ou
-              associada ao seu perfil.
+              Reflexão pessoal silenciosa à luz da Sagrada Escritura, do
+              Catecismo da Igreja Católica e da tradição pastoral. Nenhuma
+              resposta é salva em banco de dados, enviada pela rede ou associada
+              ao seu perfil.
             </p>
           </header>
 
           {clearedNotice && (
             <div
               role="status"
-              className="border-l-2 py-2 pl-4 text-xs"
+              className="veritas-card px-4 py-3 text-xs"
               style={{
-                borderColor: "var(--color-liturgical)",
+                borderColor: "var(--color-liturgical-border)",
                 color: "var(--color-text-muted)",
               }}
             >
@@ -358,8 +427,8 @@ export function ExaminationClient({
             </div>
           )}
 
-          <div className="space-y-6">
-            <div className="space-y-2">
+          <div className="space-y-4">
+            <div className="space-y-1.5">
               <p className="veritas-eyebrow">Etapa 1 de 8 · Intenção</p>
               <h2 className="font-editorial text-2xl font-normal sm:text-3xl">
                 O que você gostaria de refletir hoje?
@@ -368,120 +437,148 @@ export function ExaminationClient({
                 className="text-xs leading-relaxed"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                Sua escolha serve apenas para sugerir um caminho inicial — nunca
-                como diagnóstico espiritual. Você poderá selecionar qualquer
-                modalidade na etapa seguinte.
+                Sua escolha serve apenas para sugerir uma modalidade inicial —
+                nunca como diagnóstico espiritual.
               </p>
             </div>
 
-            <div
-              className="divide-y border-y"
-              style={{ borderColor: "var(--color-hairline)" }}
-            >
-              {INTENTION_OPTIONS.map((option) => {
-                const isSelected = intentionId === option.id;
-                return (
-                  <button
-                    key={option.id}
-                    type="button"
-                    onClick={() => handleSelectIntention(option.id)}
-                    className={cn(
-                      "group flex w-full items-center justify-between gap-4 py-4 text-left transition-colors sm:py-5"
-                    )}
-                    style={{
-                      borderColor: "var(--color-hairline)",
-                      backgroundColor: isSelected
-                        ? "var(--color-liturgical-soft)"
-                        : "transparent",
-                    }}
-                  >
-                    <div className="min-w-0 space-y-1">
-                      <p className="font-editorial text-xl font-normal leading-snug transition-colors group-hover:text-[var(--color-liturgical)] sm:text-2xl">
-                        {option.label}
-                      </p>
-                      <p
-                        className="text-xs leading-relaxed"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        {option.caption}
-                      </p>
-                    </div>
-                    <ArrowRight
-                      className="h-4 w-4 shrink-0 opacity-45 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                      style={{ color: "var(--color-liturgical)" }}
-                      strokeWidth={1.5}
-                    />
-                  </button>
-                );
-              })}
+            <div className="space-y-2.5" role="group" aria-label="Intenções para o exame">
+              {INTENTION_OPTIONS.map((option) => (
+                <VeritasOptionButton
+                  key={option.id}
+                  title={option.label}
+                  description={option.caption}
+                  icon={getIntentionIcon(option.id)}
+                  selected={intentionId === option.id}
+                  indicator="chevron"
+                  onClick={() => handleSelectIntention(option.id)}
+                />
+              ))}
             </div>
           </div>
 
-          {/* Rodapé discreto de privacidade e acesso rápido às orientações */}
+          {/* Nota doutrinária expansível sobre Pecado Mortal e Venial (CIC §§1854–1864) */}
+          <div className="veritas-card p-4 sm:p-5">
+            <button
+              type="button"
+              aria-expanded={showMortalVenialInfo}
+              onClick={() => setShowMortalVenialInfo((v) => !v)}
+              className="flex min-h-[40px] w-full items-center justify-between gap-3 text-left text-sm font-medium"
+            >
+              <span className="inline-flex items-center gap-2.5">
+                <Info
+                  className="h-4 w-4 shrink-0"
+                  style={{ color: "var(--color-liturgical)" }}
+                  strokeWidth={1.75}
+                />
+                <span>
+                  {MORTAL_VENIAL_DOCTRINE.title} ({MORTAL_VENIAL_DOCTRINE.reference})
+                </span>
+              </span>
+              {showMortalVenialInfo ? (
+                <ChevronUp className="h-4 w-4 shrink-0 opacity-60" />
+              ) : (
+                <ChevronDown className="h-4 w-4 shrink-0 opacity-60" />
+              )}
+            </button>
+
+            {showMortalVenialInfo && (
+              <div
+                className="mt-4 space-y-3 border-t pt-4 text-xs leading-relaxed sm:text-[13px]"
+                style={{
+                  borderColor: "var(--color-hairline)",
+                  color: "var(--color-text-muted)",
+                }}
+              >
+                <p>{MORTAL_VENIAL_DOCTRINE.intro}</p>
+                <p className="font-medium text-[var(--color-text)]">
+                  {MORTAL_VENIAL_DOCTRINE.conditionsHeading}
+                </p>
+                <ul className="space-y-2 pl-1">
+                  {MORTAL_VENIAL_DOCTRINE.conditions.map((cond) => (
+                    <li key={cond.label} className="flex items-start gap-2">
+                      <span
+                        className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full"
+                        style={{ backgroundColor: "var(--color-liturgical)" }}
+                      />
+                      <span>
+                        <strong className="text-[var(--color-text)]">
+                          {cond.label}:
+                        </strong>{" "}
+                        {cond.detail}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+                <p>{MORTAL_VENIAL_DOCTRINE.venialNote}</p>
+                <p className="italic">{MORTAL_VENIAL_DOCTRINE.pastoralDisclaimer}</p>
+              </div>
+            )}
+          </div>
+
+          {/* Rodapé de privacidade e controles rápidos */}
           <footer
-            className="flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between"
             style={{ borderColor: "var(--color-hairline)" }}
           >
             <div
-              className="flex items-start gap-2.5 text-xs"
+              className="flex items-center gap-2 text-xs"
               style={{ color: "var(--color-text-muted)" }}
             >
               <Lock
-                className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                className="h-3.5 w-3.5 shrink-0"
                 style={{ color: "var(--color-liturgical)" }}
-                strokeWidth={1.5}
+                strokeWidth={1.75}
               />
               <span>
                 100% em memória temporária no navegador · zero envio à rede.
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs">
-              <button
-                type="button"
+            <div className="flex flex-wrap items-center gap-2.5">
+              <VeritasButton
+                variant="secondary"
+                size="sm"
                 onClick={() => {
                   setStage("orientacoes");
                   scrollToTopQuietly();
                 }}
-                className="veritas-editorial-link"
               >
                 Orientações para a Confissão
-              </button>
-              <button
-                type="button"
+              </VeritasButton>
+              <VeritasButton
+                variant="ghost"
+                size="sm"
+                leftIcon={<Eraser className="h-3.5 w-3.5" strokeWidth={1.75} />}
                 onClick={clearAllResponses}
-                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
-                style={{ color: "var(--color-text-muted)" }}
               >
-                <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Limpar todas as respostas</span>
-              </button>
+                Limpar todas as respostas
+              </VeritasButton>
             </div>
           </footer>
         </section>
       )}
 
       {/* ====================================================================
-          ETAPA 2 — ESCOLHA DA MODALIDADE (5 MODALIDADES DO CONFESSIO)
+          ETAPA 2 — ESCOLHA DA MODALIDADE (6 MODALIDADES)
          ==================================================================== */}
       {stage === "modalidade" && (
-        <section aria-label="Escolha da modalidade" className="space-y-8">
+        <section aria-label="Escolha da modalidade" className="space-y-6">
           <div className="space-y-3">
-            <button
-              type="button"
+            <VeritasButton
+              variant="ghost"
+              size="sm"
+              leftIcon={<ArrowLeft className="h-4 w-4" strokeWidth={1.75} />}
               onClick={() => {
                 setStage("intencao");
                 scrollToTopQuietly();
               }}
-              className="inline-flex items-center gap-1.5 text-xs transition-opacity hover:opacity-80"
-              style={{ color: "var(--color-text-muted)" }}
             >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Voltar à intenção</span>
-            </button>
+              Voltar à intenção
+            </VeritasButton>
 
             <p
-              className="veritas-eyebrow pt-2"
+              className="veritas-eyebrow pt-1"
               style={{ color: "var(--color-liturgical)" }}
             >
               Etapa 2 de 8 · Modalidade do Exame
@@ -492,89 +589,43 @@ export function ExaminationClient({
 
             {selectedIntention && (
               <p
-                className="border-l-2 py-1 pl-4 text-xs leading-relaxed"
-                style={{
-                  borderColor: "var(--color-liturgical-border)",
-                  color: "var(--color-text-muted)",
-                }}
+                className="veritas-card px-4 py-3 text-xs leading-relaxed"
+                style={{ color: "var(--color-text-muted)" }}
               >
                 {selectedIntention.guidanceNote}
               </p>
             )}
           </div>
 
-          {/* Modalidades sempre em coluna única serena (responsiva no celular e desktop) */}
+          {/* 6 Modalidades como botões claramente clicáveis em coluna única */}
           <div
-            className="divide-y border-y"
-            style={{ borderColor: "var(--color-hairline)" }}
+            className="space-y-3"
+            role="group"
+            aria-label="Modalidades do Exame de Consciência"
           >
             {MODALITY_OPTIONS.map((mod) => {
+              const count = getModalityQuestionCount(mod.id);
               const isRecommended =
                 selectedIntention?.recommendedModality === mod.id;
               const isCurrent = modalityId === mod.id;
+              const badge = isRecommended
+                ? "Sugerida"
+                : mod.isExtended
+                  ? "Opcional aprofundado"
+                  : undefined;
+
               return (
-                <button
+                <VeritasOptionButton
                   key={mod.id}
-                  type="button"
+                  title={mod.title}
+                  description={mod.description}
+                  meta={`${count} perguntas · ${mod.estimatedMinutes} · ${mod.foundationNote}`}
+                  badge={badge}
+                  icon={getModalityIcon(mod.id)}
+                  selected={isCurrent && intentionId !== null ? false : isRecommended}
+                  indicator="chevron"
                   onClick={() => handleSelectModality(mod.id)}
-                  className="group flex w-full items-start justify-between gap-4 py-5 text-left transition-colors"
-                  style={{
-                    borderColor: "var(--color-hairline)",
-                    backgroundColor: isRecommended
-                      ? "var(--color-liturgical-soft)"
-                      : "transparent",
-                  }}
-                >
-                  <div className="min-w-0 space-y-1.5 px-1">
-                    <div className="flex flex-wrap items-baseline gap-2.5">
-                      <span
-                        className="font-editorial text-sm italic"
-                        style={{ color: "var(--color-liturgical)" }}
-                      >
-                        {mod.numeral}.
-                      </span>
-                      <h2 className="font-editorial text-2xl font-normal leading-snug transition-colors group-hover:text-[var(--color-liturgical)]">
-                        {mod.title}
-                      </h2>
-                      {isRecommended && (
-                        <span
-                          className="text-[11px] font-medium tracking-[0.08em] uppercase"
-                          style={{ color: "var(--color-liturgical)" }}
-                        >
-                          · Sugerida
-                        </span>
-                      )}
-                      {isCurrent && !isRecommended && (
-                        <span
-                          className="text-[11px]"
-                          style={{ color: "var(--color-text-muted)" }}
-                        >
-                          · Atual
-                        </span>
-                      )}
-                    </div>
-
-                    <p
-                      className="text-sm leading-relaxed"
-                      style={{ color: "var(--color-text)" }}
-                    >
-                      {mod.description}
-                    </p>
-
-                    <p
-                      className="text-xs leading-relaxed"
-                      style={{ color: "var(--color-text-muted)" }}
-                    >
-                      {mod.estimatedMinutes} · {mod.foundationNote}
-                    </p>
-                  </div>
-
-                  <ArrowRight
-                    className="mt-2 h-4 w-4 shrink-0 opacity-45 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
-                    style={{ color: "var(--color-liturgical)" }}
-                    strokeWidth={1.5}
-                  />
-                </button>
+                />
               );
             })}
           </div>
@@ -585,23 +636,22 @@ export function ExaminationClient({
           ETAPA 3 — MOMENTO DE VIDA (OPCIONAL)
          ==================================================================== */}
       {stage === "perfil" && (
-        <section aria-label="Momento de vida" className="space-y-8">
+        <section aria-label="Momento de vida" className="space-y-6">
           <div className="space-y-3">
-            <button
-              type="button"
+            <VeritasButton
+              variant="ghost"
+              size="sm"
+              leftIcon={<ArrowLeft className="h-4 w-4" strokeWidth={1.75} />}
               onClick={() => {
                 setStage("modalidade");
                 scrollToTopQuietly();
               }}
-              className="inline-flex items-center gap-1.5 text-xs transition-opacity hover:opacity-80"
-              style={{ color: "var(--color-text-muted)" }}
             >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Voltar às modalidades</span>
-            </button>
+              Voltar às modalidades
+            </VeritasButton>
 
             <p
-              className="veritas-eyebrow pt-2"
+              className="veritas-eyebrow pt-1"
               style={{ color: "var(--color-liturgical)" }}
             >
               Etapa 3 de 8 · Contexto Opcional · {selectedModality.title}
@@ -613,65 +663,47 @@ export function ExaminationClient({
               className="text-sm leading-relaxed"
               style={{ color: "var(--color-text-muted)" }}
             >
-              Esta informação é opcional e utilizada apenas para adaptar o
-              contexto cotidiano das perguntas e exemplos. Nada é salvo nem
-              utilizado para presumir comportamentos ou condições espirituais.
+              Esta escolha é opcional e serve apenas para adaptar o contexto
+              cotidiano de exemplos e perguntas. Nada é salvo nem usado para
+              presumir comportamentos ou condições espirituais.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            {LIFE_STAGE_OPTIONS.map((option) => {
-              const isSelected = lifeStage === option.id;
-              return (
-                <button
-                  key={option.id}
-                  type="button"
-                  onClick={() => handleSelectLifeStage(option.id)}
-                  className="group flex min-h-[76px] flex-col justify-between border px-5 py-4 text-left transition-colors"
-                  style={{
-                    borderColor: isSelected
-                      ? "var(--color-liturgical)"
-                      : "var(--color-hairline)",
-                    backgroundColor: isSelected
-                      ? "var(--color-liturgical-soft)"
-                      : "var(--color-surface)",
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-editorial text-xl font-normal group-hover:text-[var(--color-liturgical)]">
-                      {option.label}
-                    </span>
-                    <ArrowRight
-                      className="h-3.5 w-3.5 shrink-0 opacity-45 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
-                      style={{ color: "var(--color-liturgical)" }}
-                      strokeWidth={1.5}
-                    />
-                  </div>
-                  <p
-                    className="mt-1.5 text-xs leading-relaxed"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    {option.description}
-                  </p>
-                </button>
-              );
-            })}
+          <div
+            className="grid grid-cols-1 gap-3 sm:grid-cols-2"
+            role="group"
+            aria-label="Momento de vida"
+          >
+            {LIFE_STAGE_OPTIONS.map((option) => (
+              <VeritasOptionButton
+                key={option.id}
+                title={option.label}
+                description={option.description}
+                icon={getLifeStageIcon(option.id)}
+                selected={lifeStage === option.id}
+                indicator="chevron"
+                onClick={() => handleSelectLifeStage(option.id)}
+              />
+            ))}
           </div>
 
           <div
-            className="flex items-center justify-between border-t pt-5 text-xs"
+            className="flex flex-col gap-3 border-t pt-5 sm:flex-row sm:items-center sm:justify-between"
             style={{ borderColor: "var(--color-hairline)" }}
           >
-            <span style={{ color: "var(--color-text-muted)" }}>
-              Você pode avançar sem informar nenhum contexto.
+            <span
+              className="text-xs"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Você pode seguir sem informar nenhum contexto.
             </span>
-            <button
-              type="button"
+            <VeritasButton
+              variant="secondary"
+              size="sm"
               onClick={() => handleSelectLifeStage("nao-informar")}
-              className="veritas-editorial-link"
             >
               Pular esta etapa
-            </button>
+            </VeritasButton>
           </div>
         </section>
       )}
@@ -680,23 +712,22 @@ export function ExaminationClient({
           ETAPA 4 — ORAÇÃO PREPARATÓRIA OPCIONAL
          ==================================================================== */}
       {stage === "oracao" && (
-        <section aria-label="Oração preparatória" className="space-y-9">
+        <section aria-label="Oração preparatória" className="space-y-7">
           <div className="space-y-3">
-            <button
-              type="button"
+            <VeritasButton
+              variant="ghost"
+              size="sm"
+              leftIcon={<ArrowLeft className="h-4 w-4" strokeWidth={1.75} />}
               onClick={() => {
                 setStage("perfil");
                 scrollToTopQuietly();
               }}
-              className="inline-flex items-center gap-1.5 text-xs transition-opacity hover:opacity-80"
-              style={{ color: "var(--color-text-muted)" }}
             >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Voltar ao momento de vida</span>
-            </button>
+              Voltar ao momento de vida
+            </VeritasButton>
 
             <p
-              className="veritas-eyebrow pt-2"
+              className="veritas-eyebrow pt-1"
               style={{ color: "var(--color-liturgical)" }}
             >
               Etapa 4 de 8 · Oração Preparatória (Opcional)
@@ -718,8 +749,8 @@ export function ExaminationClient({
           </div>
 
           <blockquote
-            className="space-y-5 border-l-2 py-2 pl-6 sm:pl-8"
-            style={{ borderColor: "var(--color-liturgical-border)" }}
+            className="veritas-card space-y-4 border-l-2 p-6 sm:p-7"
+            style={{ borderLeftColor: "var(--color-liturgical)" }}
           >
             {PREPARATORY_PRAYER.paragraphs.map((paragraph, idx) => (
               <p key={idx} className="font-reading text-base sm:text-[17px]">
@@ -733,7 +764,7 @@ export function ExaminationClient({
             style={{ color: "var(--color-text-muted)" }}
           >
             Coloque-se diante de Deus com serenidade e confiança em sua
-            misericórdia, sem pressa nem ansiedade. Ao iniciar, o Veritas entrará
+            misericórdia, sem pressa nem ansiedade. Ao iniciar, o Veritas entra
             no Modo de Concentração para reduzir distrações.
           </p>
 
@@ -741,22 +772,22 @@ export function ExaminationClient({
             className="flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
             style={{ borderColor: "var(--color-hairline)" }}
           >
-            <button
-              type="button"
+            <VeritasButton
+              variant="primary"
+              size="lg"
+              rightIcon={<ArrowRight className="h-4 w-4" strokeWidth={1.75} />}
               onClick={handleStartExam}
-              className="veritas-btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium"
             >
-              <span>Iniciar exame</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </button>
+              Iniciar exame
+            </VeritasButton>
 
-            <button
-              type="button"
+            <VeritasButton
+              variant="secondary"
+              size="md"
               onClick={handleStartExam}
-              className="veritas-editorial-link self-start text-xs sm:self-auto"
             >
               Pular oração e iniciar exame
-            </button>
+            </VeritasButton>
           </div>
         </section>
       )}
@@ -765,15 +796,15 @@ export function ExaminationClient({
           ETAPA 5 — EXAME GUIADO (UMA PERGUNTA POR VEZ + MODO DE CONCENTRAÇÃO)
          ==================================================================== */}
       {stage === "exame" && currentQuestion && (
-        <section aria-label="Exame guiado" className="space-y-8">
-          {/* Barra superior discreta de contexto e controles essenciais */}
+        <section aria-label="Exame guiado" className="space-y-6">
+          {/* Barra superior de contexto e controles essenciais */}
           <div
-            className="flex flex-wrap items-center justify-between gap-3 border-b pb-4 text-xs"
+            className="flex flex-wrap items-center justify-between gap-2 border-b pb-4"
             style={{ borderColor: "var(--color-hairline)" }}
           >
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 text-xs">
               <span
-                className="font-medium"
+                className="font-semibold"
                 style={{ color: "var(--color-liturgical)" }}
               >
                 {selectedModality.title}
@@ -785,66 +816,55 @@ export function ExaminationClient({
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5">
-              <button
-                type="button"
-                onClick={() => setManualFocusOverride(!focusMode)}
-                className="inline-flex items-center gap-1 transition-opacity hover:opacity-80"
-                style={{ color: "var(--color-text-muted)" }}
-                title={
-                  focusMode
-                    ? "Mostrar barra lateral e navegação"
-                    : "Ativar modo de concentração"
+            <div className="flex flex-wrap items-center gap-1.5">
+              <VeritasButton
+                variant="ghost"
+                size="sm"
+                leftIcon={
+                  focusMode ? (
+                    <Minimize2 className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  ) : (
+                    <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  )
                 }
+                onClick={() => setManualFocusOverride(!focusMode)}
               >
-                {focusMode ? (
-                  <>
-                    <Minimize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>Mostrar menu</span>
-                  </>
-                ) : (
-                  <>
-                    <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>Modo foco</span>
-                  </>
-                )}
-              </button>
+                {focusMode ? "Mostrar menu" : "Modo foco"}
+              </VeritasButton>
 
-              <button
-                type="button"
+              <VeritasButton
+                variant="ghost"
+                size="sm"
                 onClick={handleChangeModalityDuringExam}
-                className="transition-opacity hover:opacity-80"
-                style={{ color: "var(--color-text-muted)" }}
               >
                 Alterar modalidade
-              </button>
+              </VeritasButton>
 
-              <button
-                type="button"
+              <VeritasButton
+                variant="ghost"
+                size="sm"
+                leftIcon={<RotateCcw className="h-3.5 w-3.5" strokeWidth={1.75} />}
                 onClick={resetFullExamination}
-                className="inline-flex items-center gap-1 transition-opacity hover:opacity-80"
-                style={{ color: "var(--color-text-muted)" }}
               >
-                <RotateCcw className="h-3 w-3" strokeWidth={1.5} />
-                <span>Reiniciar</span>
-              </button>
+                Reiniciar
+              </VeritasButton>
 
-              <button
-                type="button"
+              <VeritasButton
+                variant="secondary"
+                size="sm"
                 onClick={() => {
                   setShowReviewEntries(false);
                   setStage("revisao");
                   scrollToTopQuietly();
                 }}
-                className="veritas-editorial-link"
               >
                 Encerrar exame
-              </button>
+              </VeritasButton>
             </div>
           </div>
 
-          {/* Barra de progresso fina e minimalista (mede apenas avanço da navegação) */}
-          <div className="space-y-2.5">
+          {/* Barra de progresso limpa e minimalista */}
+          <div className="space-y-2">
             <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
               <span
                 className="veritas-eyebrow"
@@ -852,7 +872,10 @@ export function ExaminationClient({
               >
                 {currentQuestion.sectionTitle}
               </span>
-              <span style={{ color: "var(--color-text-muted)" }}>
+              <span
+                className="font-medium"
+                style={{ color: "var(--color-text-muted)" }}
+              >
                 Pergunta {safeIndex + 1} de {questions.length} ·{" "}
                 {progressPercent}%
               </span>
@@ -864,11 +887,11 @@ export function ExaminationClient({
               aria-valuemin={1}
               aria-valuemax={questions.length}
               aria-valuenow={safeIndex + 1}
-              className="h-[2px] w-full overflow-hidden"
-              style={{ backgroundColor: "var(--color-hairline)" }}
+              className="h-1.5 w-full overflow-hidden rounded-full"
+              style={{ backgroundColor: "var(--color-surface-elevated)" }}
             >
               <div
-                className="h-full transition-all duration-300"
+                className="h-full rounded-full transition-all duration-300"
                 style={{
                   width: `${progressPercent}%`,
                   backgroundColor: "var(--color-liturgical)",
@@ -877,44 +900,59 @@ export function ExaminationClient({
             </div>
           </div>
 
-          {/* Corpo da Pergunta — Coluna central contemplativa */}
-          <article className="space-y-6 pt-2">
-            {/* Referência bíblica e doutrinária discreta */}
-            <p
-              className="text-xs tracking-wide"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              {currentQuestion.scriptureRef} · {currentQuestion.catechismRef}
-            </p>
+          {/* Corpo da Pergunta */}
+          <article className="veritas-card space-y-6 p-5 sm:p-8">
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span style={{ color: "var(--color-text-muted)" }}>
+                  {currentQuestion.scriptureRef} ·{" "}
+                  {currentQuestion.catechismRef}
+                </span>
+                <span
+                  className="text-[11px] font-medium"
+                  style={{ color: "var(--color-liturgical)" }}
+                >
+                  {currentQuestion.relatedCommandment}
+                </span>
+              </div>
 
-            {/* Pergunta principal em Cormorant Garamond */}
-            <h1 className="font-editorial text-[26px] font-normal leading-[1.3] sm:text-[32px]">
-              {currentQuestion.prompt}
-            </h1>
+              <h1 className="font-editorial text-[26px] font-normal leading-[1.28] sm:text-[32px]">
+                {currentQuestion.prompt}
+              </h1>
 
-            {/* Área discreta de exemplos cotidianos (explicitamente editorial) */}
+              {currentQuestion.contextNote && (
+                <p
+                  className="text-xs leading-relaxed sm:text-[13px]"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  {currentQuestion.contextNote}
+                </p>
+              )}
+            </div>
+
+            {/* Área discreta de exemplos editoriais */}
             {currentQuestion.examples.length > 0 && (
               <div
-                className="space-y-2 border-l px-5 py-4"
+                className="space-y-2 rounded-xl border px-4 py-3.5"
                 style={{
-                  backgroundColor: "var(--color-surface)",
-                  borderColor: "var(--color-liturgical-border)",
+                  backgroundColor: "var(--color-surface-elevated)",
+                  borderColor: "var(--color-hairline)",
                 }}
               >
                 <p
-                  className="text-[11px] font-medium tracking-[0.12em] uppercase"
+                  className="text-[11px] font-semibold tracking-[0.1em] uppercase"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   Exemplos cotidianos · contextualização editorial
                 </p>
                 <ul
-                  className="space-y-1.5 text-sm leading-relaxed"
+                  className="space-y-1.5 text-xs leading-relaxed sm:text-[13px]"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   {currentQuestion.examples.map((ex, i) => (
                     <li key={i} className="flex items-start gap-2.5">
                       <span
-                        className="mt-2 h-1 w-1 shrink-0 rounded-full"
+                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
                         style={{ backgroundColor: "var(--color-liturgical)" }}
                         aria-hidden="true"
                       />
@@ -925,84 +963,51 @@ export function ExaminationClient({
               </div>
             )}
 
-            {/* Sistema de respostas (estilo Confessio, sem obrigação nem pontuação) */}
-            <div className="space-y-4 pt-2">
-              <div className="flex items-center justify-between gap-2">
+            {/* Alternativas de resposta como botões reais e acessíveis */}
+            <div className="space-y-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <p
-                  className="text-xs"
+                  className="text-xs font-medium"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   Selecione livremente se desejar (auxílio pessoal à reflexão):
                 </p>
                 {answers[currentQuestion.id] && (
-                  <button
-                    type="button"
+                  <VeritasButton
+                    variant="ghost"
+                    size="sm"
+                    leftIcon={<Eraser className="h-3.5 w-3.5" strokeWidth={1.75} />}
                     onClick={handleClearCurrentAnswer}
-                    className="inline-flex items-center gap-1 text-xs transition-opacity hover:opacity-80"
-                    style={{ color: "var(--color-liturgical)" }}
                   >
-                    <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
-                    <span>Limpar resposta</span>
-                  </button>
+                    Limpar resposta
+                  </VeritasButton>
                 )}
               </div>
 
-              {/* Alternativas principais */}
               <div
                 role="radiogroup"
                 aria-label="Alternativas de reflexão"
-                className="space-y-2"
+                className={
+                  currentQuestion.scaleKind === "yes_no"
+                    ? "grid grid-cols-1 gap-2.5 sm:grid-cols-2"
+                    : "space-y-2"
+                }
               >
                 {PRIMARY_RESPONSE_OPTIONS[currentQuestion.scaleKind].map(
-                  (option) => {
-                    const selected = answers[currentQuestion.id] === option;
-                    return (
-                      <button
-                        key={option}
-                        type="button"
-                        role="radio"
-                        aria-checked={selected}
-                        onClick={() => handleAnswerSelect(option)}
-                        className="flex min-h-[48px] w-full items-center justify-between border px-4 py-3 text-left text-sm transition-colors"
-                        style={{
-                          borderColor: selected
-                            ? "var(--color-liturgical)"
-                            : "var(--color-hairline)",
-                          backgroundColor: selected
-                            ? "var(--color-liturgical-soft)"
-                            : "var(--color-surface)",
-                          color: selected
-                            ? "var(--color-liturgical)"
-                            : "var(--color-text)",
-                        }}
-                      >
-                        <span className={cn(selected && "font-medium")}>
-                          {option}
-                        </span>
-                        <span
-                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border"
-                          style={{
-                            borderColor: selected
-                              ? "var(--color-liturgical)"
-                              : "var(--color-border)",
-                            backgroundColor: selected
-                              ? "var(--color-liturgical)"
-                              : "transparent",
-                            color: "var(--color-liturgical-on)",
-                          }}
-                          aria-hidden="true"
-                        >
-                          {selected && (
-                            <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
-                          )}
-                        </span>
-                      </button>
-                    );
-                  }
+                  (option) => (
+                    <VeritasOptionButton
+                      key={option}
+                      title={option}
+                      role="radio"
+                      selected={answers[currentQuestion.id] === option}
+                      indicator="check"
+                      onClick={() => handleAnswerSelect(option)}
+                    />
+                  )
                 )}
               </div>
 
-              {/* Alternativas neutras / opt-out */}
+              {/* Alternativas neutras */}
               <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-3">
                 {NEUTRAL_RESPONSE_OPTIONS.map((option) => {
                   const selected = answers[currentQuestion.id] === option;
@@ -1011,15 +1016,10 @@ export function ExaminationClient({
                       key={option}
                       type="button"
                       aria-pressed={selected}
+                      data-selected={selected ? "true" : "false"}
                       onClick={() => handleAnswerSelect(option)}
-                      className="min-h-[44px] border px-3 py-2.5 text-center text-xs transition-colors"
+                      className="veritas-option-btn min-h-[44px] px-3 py-2 text-center text-xs font-medium"
                       style={{
-                        borderColor: selected
-                          ? "var(--color-liturgical)"
-                          : "var(--color-hairline)",
-                        backgroundColor: selected
-                          ? "var(--color-liturgical-soft)"
-                          : "transparent",
                         color: selected
                           ? "var(--color-liturgical)"
                           : "var(--color-text-muted)",
@@ -1032,7 +1032,7 @@ export function ExaminationClient({
               </div>
             </div>
 
-            {/* Fundamentação doutrinária expansível (recolhida por padrão) */}
+            {/* Fundamentação doutrinária expansível */}
             <div
               className="border-t pt-4"
               style={{ borderColor: "var(--color-hairline)" }}
@@ -1041,32 +1041,32 @@ export function ExaminationClient({
                 type="button"
                 aria-expanded={showFoundation}
                 onClick={() => setShowFoundation((prev) => !prev)}
-                className="flex w-full items-center justify-between py-1 text-left text-xs transition-opacity hover:opacity-80"
+                className="flex min-h-[42px] w-full items-center justify-between gap-2 rounded-lg px-2 py-1 text-left text-xs font-medium transition-colors hover:bg-[var(--color-surface-elevated)]"
                 style={{ color: "var(--color-text-muted)" }}
               >
                 <span className="inline-flex items-center gap-2">
                   <BookOpen
-                    className="h-3.5 w-3.5"
+                    className="h-4 w-4"
                     style={{ color: "var(--color-liturgical)" }}
-                    strokeWidth={1.5}
+                    strokeWidth={1.75}
                   />
                   <span>Fundamentação doutrinária e aprofundamento</span>
                 </span>
                 {showFoundation ? (
-                  <ChevronUp className="h-4 w-4" strokeWidth={1.5} />
+                  <ChevronUp className="h-4 w-4" strokeWidth={1.75} />
                 ) : (
-                  <ChevronDown className="h-4 w-4" strokeWidth={1.5} />
+                  <ChevronDown className="h-4 w-4" strokeWidth={1.75} />
                 )}
               </button>
 
               {showFoundation && (
                 <div
-                  className="mt-4 space-y-4 border-l-2 py-1 pl-5"
-                  style={{ borderColor: "var(--color-hairline)" }}
+                  className="mt-4 space-y-4 border-l-2 py-1 pl-4 sm:pl-5"
+                  style={{ borderColor: "var(--color-liturgical-border)" }}
                 >
                   <div className="space-y-1.5">
                     <p
-                      className="text-[11px] font-medium tracking-[0.12em] uppercase"
+                      className="text-[11px] font-semibold tracking-[0.12em] uppercase"
                       style={{ color: "var(--color-liturgical)" }}
                     >
                       Ensinamento oficial da Igreja
@@ -1088,7 +1088,7 @@ export function ExaminationClient({
                       <strong>Catecismo:</strong> {currentQuestion.catechismRef}
                     </p>
                     <p>
-                      <strong>Fonte no acervo Veritas:</strong>{" "}
+                      <strong>Fonte consultada:</strong>{" "}
                       <Link
                         href={`/biblioteca/${currentQuestion.sourceDocId}`}
                         target="_blank"
@@ -1096,8 +1096,11 @@ export function ExaminationClient({
                         className="veritas-editorial-link inline-flex items-center gap-1"
                       >
                         <span>{currentQuestion.sourceLabel}</span>
-                        <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
+                        <ArrowUpRight className="h-3 w-3" strokeWidth={1.75} />
                       </Link>
+                      {currentQuestion.sourcePages
+                        ? ` (${currentQuestion.sourcePages})`
+                        : ""}
                     </p>
                   </div>
 
@@ -1105,10 +1108,7 @@ export function ExaminationClient({
                     className="text-xs italic leading-relaxed"
                     style={{ color: "var(--color-text-muted)" }}
                   >
-                    O discernimento cristão considera liberdade, intenção,
-                    circunstâncias e limitações pessoais. Evite revisões
-                    ansiosas ou escrúpulos; em caso de dúvida, converse com um
-                    sacerdote.
+                    {MORTAL_VENIAL_DOCTRINE.pastoralDisclaimer}
                   </p>
 
                   {currentQuestion.veritasLinks.length > 0 && (
@@ -1130,7 +1130,7 @@ export function ExaminationClient({
                             </span>
                             <ArrowUpRight
                               className="h-3 w-3"
-                              strokeWidth={1.5}
+                              strokeWidth={1.75}
                             />
                           </Link>
                         ))}
@@ -1142,66 +1142,56 @@ export function ExaminationClient({
             </div>
           </article>
 
-          {/* Navegação da pergunta — acessível e confortável ao toque */}
+          {/* Controles de navegação */}
           <nav
             aria-label="Navegação entre perguntas do exame"
-            className="space-y-4 border-t pt-6"
-            style={{ borderColor: "var(--color-hairline)" }}
+            className="space-y-3"
           >
             <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <button
-                type="button"
+              <VeritasButton
+                variant="secondary"
+                size="lg"
+                leftIcon={<ArrowLeft className="h-4 w-4" strokeWidth={1.75} />}
                 onClick={handlePrevQuestion}
-                className="veritas-btn-secondary inline-flex min-h-[46px] items-center justify-center gap-2 px-5 py-2.5 text-sm"
               >
-                <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
-                <span>Voltar</span>
-              </button>
+                Voltar
+              </VeritasButton>
 
-              <button
-                type="button"
+              <VeritasButton
+                variant="primary"
+                size="lg"
+                rightIcon={<ArrowRight className="h-4 w-4" strokeWidth={1.75} />}
                 onClick={handleNextQuestion}
-                className="veritas-btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium"
               >
-                <span>
-                  {safeIndex < questions.length - 1
-                    ? "Próxima pergunta"
-                    : "Concluir perguntas"}
-                </span>
-                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-              </button>
+                {safeIndex < questions.length - 1
+                  ? "Próxima pergunta"
+                  : "Concluir perguntas"}
+              </VeritasButton>
             </div>
 
-            <div
-              className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              <button
-                type="button"
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <VeritasButton
+                variant="ghost"
+                size="sm"
+                leftIcon={<SkipForward className="h-3.5 w-3.5" strokeWidth={1.75} />}
                 onClick={handleNextQuestion}
-                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
               >
-                <SkipForward className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Pular pergunta</span>
-              </button>
+                Pular pergunta
+              </VeritasButton>
 
-              <button
-                type="button"
+              <VeritasButton
+                variant="ghost"
+                size="sm"
+                leftIcon={<SkipForward className="h-3.5 w-3.5" strokeWidth={1.75} />}
                 onClick={handleSkipSection}
-                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
                 title={
                   nextSectionTitle
                     ? `Ir para: ${nextSectionTitle}`
                     : "Concluir perguntas"
                 }
               >
-                <SkipForward className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>
-                  {nextSectionTitle
-                    ? `Pular seção`
-                    : "Pular última seção"}
-                </span>
-              </button>
+                {nextSectionTitle ? "Pular seção" : "Pular última seção"}
+              </VeritasButton>
             </div>
           </nav>
         </section>
@@ -1211,9 +1201,12 @@ export function ExaminationClient({
           ETAPA 6 — REVISÃO OPCIONAL DAS REFLEXÕES
          ==================================================================== */}
       {stage === "revisao" && (
-        <section aria-label="Revisão opcional das reflexões" className="space-y-8">
+        <section
+          aria-label="Revisão opcional das reflexões"
+          className="space-y-7"
+        >
           <header
-            className="space-y-3 border-b pb-7"
+            className="space-y-3 border-b pb-6"
             style={{ borderColor: "var(--color-hairline)" }}
           >
             <p
@@ -1231,7 +1224,7 @@ export function ExaminationClient({
             >
               Esta revisão é totalmente opcional e existe apenas na memória
               temporária desta sessão. O Veritas não gera listas automáticas de
-              pecados, pontuações morais, classificações de gravidade nem
+              pecados, pontuações morais, contadores de gravidade nem
               diagnósticos espirituais — o discernimento pertence à sua
               consciência diante de Deus e ao diálogo com o sacerdote.
             </p>
@@ -1240,9 +1233,9 @@ export function ExaminationClient({
           {clearedNotice && (
             <div
               role="status"
-              className="border-l-2 py-2 pl-4 text-xs"
+              className="veritas-card px-4 py-3 text-xs"
               style={{
-                borderColor: "var(--color-liturgical)",
+                borderColor: "var(--color-liturgical-border)",
                 color: "var(--color-text-muted)",
               }}
             >
@@ -1250,47 +1243,40 @@ export function ExaminationClient({
             </div>
           )}
 
-          {/* Controles de revisão opcional */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <button
-              type="button"
+            <VeritasButton
+              variant="secondary"
+              size="lg"
+              leftIcon={
+                showReviewEntries ? (
+                  <EyeOff className="h-4 w-4" strokeWidth={1.75} />
+                ) : (
+                  <Eye className="h-4 w-4" strokeWidth={1.75} />
+                )
+              }
               onClick={() => setShowReviewEntries((prev) => !prev)}
-              className="veritas-btn-secondary inline-flex min-h-[46px] items-center justify-center gap-2 px-5 py-2.5 text-sm"
             >
-              {showReviewEntries ? (
-                <>
-                  <EyeOff className="h-4 w-4" strokeWidth={1.5} />
-                  <span>Ocultar reflexões desta sessão</span>
-                </>
-              ) : (
-                <>
-                  <Eye className="h-4 w-4" strokeWidth={1.5} />
-                  <span>
-                    Ver minhas reflexões desta sessão ({answeredEntries.length})
-                  </span>
-                </>
-              )}
-            </button>
+              {showReviewEntries
+                ? "Ocultar reflexões desta sessão"
+                : `Ver minhas reflexões desta sessão (${answeredEntries.length})`}
+            </VeritasButton>
 
-            <button
-              type="button"
+            <VeritasButton
+              variant="primary"
+              size="lg"
+              rightIcon={<ArrowRight className="h-4 w-4" strokeWidth={1.75} />}
               onClick={handleProceedToClosing}
-              className="veritas-btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium"
             >
-              <span>Seguir para o encerramento</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </button>
+              Seguir para o encerramento
+            </VeritasButton>
           </div>
 
           {showReviewEntries && (
-            <div className="space-y-8 pt-2">
+            <div className="space-y-6 pt-1">
               {groupedReviewSections.length === 0 ? (
                 <p
-                  className="border-l-2 py-3 pl-5 text-sm leading-relaxed"
-                  style={{
-                    borderColor: "var(--color-hairline)",
-                    color: "var(--color-text-muted)",
-                  }}
+                  className="veritas-card p-5 text-sm leading-relaxed"
+                  style={{ color: "var(--color-text-muted)" }}
                 >
                   Nenhuma resposta foi marcada nesta sessão. Você pode encerrar
                   em paz ou retornar às perguntas se desejar refletir mais um
@@ -1298,7 +1284,7 @@ export function ExaminationClient({
                 </p>
               ) : (
                 groupedReviewSections.map((group) => (
-                  <div key={group.sectionId} className="space-y-4">
+                  <div key={group.sectionId} className="veritas-card p-5 space-y-4">
                     <h2
                       className="veritas-eyebrow border-b pb-2"
                       style={{
@@ -1316,35 +1302,33 @@ export function ExaminationClient({
                       {group.entries.map(({ question, index, response }) => (
                         <li
                           key={question.id}
-                          className="space-y-2 py-4 first:pt-0"
+                          className="space-y-2.5 py-4 first:pt-0 last:pb-0"
                           style={{ borderColor: "var(--color-hairline)" }}
                         >
                           <p className="font-editorial text-xl font-normal leading-snug">
                             {question.prompt}
                           </p>
                           <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span
-                              style={{ color: "var(--color-text-muted)" }}
-                            >
+                            <span style={{ color: "var(--color-text-muted)" }}>
                               Reflexão marcada:{" "}
                               <strong
-                                className="font-medium"
+                                className="font-semibold"
                                 style={{ color: "var(--color-text)" }}
                               >
                                 {response}
                               </strong>
                             </span>
-                            <button
-                              type="button"
+                            <VeritasButton
+                              variant="secondary"
+                              size="sm"
                               onClick={() => {
                                 setCurrentIndex(index);
                                 setStage("exame");
                                 scrollToTopQuietly();
                               }}
-                              className="veritas-editorial-link"
                             >
                               Rever pergunta
-                            </button>
+                            </VeritasButton>
                           </div>
                         </li>
                       ))}
@@ -1356,31 +1340,29 @@ export function ExaminationClient({
           )}
 
           <footer
-            className="flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs"
+            className="flex flex-wrap items-center justify-between gap-3 border-t pt-5"
             style={{ borderColor: "var(--color-hairline)" }}
           >
-            <button
-              type="button"
+            <VeritasButton
+              variant="ghost"
+              size="sm"
+              leftIcon={<ArrowLeft className="h-4 w-4" strokeWidth={1.75} />}
               onClick={() => {
                 setStage("exame");
                 scrollToTopQuietly();
               }}
-              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
-              style={{ color: "var(--color-text-muted)" }}
             >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Voltar às perguntas</span>
-            </button>
+              Voltar às perguntas
+            </VeritasButton>
 
-            <button
-              type="button"
+            <VeritasButton
+              variant="secondary"
+              size="sm"
+              leftIcon={<Eraser className="h-3.5 w-3.5" strokeWidth={1.75} />}
               onClick={clearAllResponses}
-              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
-              style={{ color: "var(--color-liturgical)" }}
             >
-              <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Apagar todas as respostas</span>
-            </button>
+              Apagar todas as respostas
+            </VeritasButton>
           </footer>
         </section>
       )}
@@ -1389,9 +1371,9 @@ export function ExaminationClient({
           ETAPA 7 — ENCERRAMENTO
          ==================================================================== */}
       {stage === "encerramento" && (
-        <section aria-label="Encerramento do exame" className="space-y-10">
+        <section aria-label="Encerramento do exame" className="space-y-8">
           <header
-            className="space-y-4 border-b pb-8"
+            className="space-y-3 border-b pb-6"
             style={{ borderColor: "var(--color-hairline)" }}
           >
             <p
@@ -1417,9 +1399,9 @@ export function ExaminationClient({
           {clearedNotice && (
             <div
               role="status"
-              className="border-l-2 py-2 pl-4 text-xs"
+              className="veritas-card px-4 py-3 text-xs"
               style={{
-                borderColor: "var(--color-liturgical)",
+                borderColor: "var(--color-liturgical-border)",
                 color: "var(--color-text-muted)",
               }}
             >
@@ -1428,7 +1410,7 @@ export function ExaminationClient({
           )}
 
           {/* Oração de Encerramento — Ato de Contrição */}
-          <div className="space-y-4">
+          <div className="veritas-card space-y-4 p-6 sm:p-7">
             <div className="space-y-1">
               <p className="veritas-eyebrow">Oração de Encerramento</p>
               <h2 className="font-editorial text-2xl font-normal sm:text-3xl">
@@ -1443,8 +1425,8 @@ export function ExaminationClient({
             </div>
 
             <blockquote
-              className="space-y-4 border-l-2 py-2 pl-6 sm:pl-8"
-              style={{ borderColor: "var(--color-liturgical-border)" }}
+              className="space-y-3.5 border-l-2 py-1 pl-5"
+              style={{ borderColor: "var(--color-liturgical)" }}
             >
               {CLOSING_ACT_OF_CONTRITION.paragraphs.map((paragraph, idx) => (
                 <p key={idx} className="font-reading text-base sm:text-[17px]">
@@ -1455,52 +1437,48 @@ export function ExaminationClient({
           </div>
 
           {/* Ações de encerramento */}
-          <div
-            className="flex flex-col gap-3 border-y py-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
-            style={{ borderColor: "var(--color-hairline)" }}
-          >
-            <button
-              type="button"
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <VeritasButton
+              variant="primary"
+              size="lg"
+              rightIcon={<ArrowRight className="h-4 w-4" strokeWidth={1.75} />}
               onClick={() => {
                 setStage("orientacoes");
                 scrollToTopQuietly();
               }}
-              className="veritas-btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium"
             >
-              <span>Orientações para a Confissão</span>
-              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
-            </button>
+              Orientações para a Confissão
+            </VeritasButton>
 
-            <div className="flex flex-wrap items-center gap-4 text-xs">
-              <button
-                type="button"
+            <div className="flex flex-wrap items-center gap-2.5">
+              <VeritasButton
+                variant="secondary"
+                size="md"
+                leftIcon={<Eraser className="h-4 w-4" strokeWidth={1.75} />}
                 onClick={clearAllResponses}
-                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
-                style={{ color: "var(--color-liturgical)" }}
               >
-                <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
-                <span>Apagar todas as respostas</span>
-              </button>
+                Apagar todas as respostas
+              </VeritasButton>
 
-              <button
-                type="button"
+              <VeritasButton
+                variant="ghost"
+                size="md"
                 onClick={resetFullExamination}
-                className="veritas-editorial-link"
               >
                 Retornar ao início do exame
-              </button>
+              </VeritasButton>
 
               <Link
                 href="/inicio"
                 onClick={clearAllResponses}
-                className="veritas-editorial-link"
+                className="veritas-btn-secondary inline-flex items-center justify-center px-4 py-2 text-sm"
               >
                 Voltar ao Início
               </Link>
             </div>
           </div>
 
-          {/* Integração com o Veritas (baseada apenas nos conteúdos públicos) */}
+          {/* Integração com o Veritas */}
           <div className="space-y-4">
             <div className="space-y-1">
               <p className="veritas-eyebrow">Aprofundamento no Veritas</p>
@@ -1509,33 +1487,29 @@ export function ExaminationClient({
               </h2>
             </div>
 
-            <div
-              className="grid grid-cols-1 divide-y border-y sm:grid-cols-2 sm:divide-y-0"
-              style={{ borderColor: "var(--color-hairline)" }}
-            >
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
               {VERITAS_DEEPENING_LINKS.map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={clearAllResponses}
-                  className="group flex items-center justify-between gap-3 border-b py-3.5 pr-4 text-sm transition-colors"
-                  style={{ borderColor: "var(--color-hairline)" }}
+                  className="veritas-option-btn group flex items-center justify-between gap-3 px-4 py-3 text-sm"
                 >
                   <div className="min-w-0">
                     <span
-                      className="block text-[10px] tracking-[0.14em] uppercase"
+                      className="block text-[10px] font-semibold tracking-[0.12em] uppercase"
                       style={{ color: "var(--color-text-muted)" }}
                     >
                       {item.area}
                     </span>
-                    <span className="group-hover:text-[var(--color-liturgical)]">
+                    <span className="font-medium group-hover:text-[var(--color-liturgical)]">
                       {item.label}
                     </span>
                   </div>
                   <ArrowUpRight
-                    className="h-3.5 w-3.5 shrink-0 opacity-45 group-hover:opacity-100"
+                    className="h-4 w-4 shrink-0 opacity-50 group-hover:opacity-100"
                     style={{ color: "var(--color-liturgical)" }}
-                    strokeWidth={1.5}
+                    strokeWidth={1.75}
                   />
                 </Link>
               ))}
@@ -1556,27 +1530,26 @@ export function ExaminationClient({
       {stage === "orientacoes" && (
         <section
           aria-label="Orientações para a Confissão"
-          className="space-y-10"
+          className="space-y-8"
         >
           <header
-            className="space-y-4 border-b pb-8"
+            className="space-y-3 border-b pb-6"
             style={{ borderColor: "var(--color-hairline)" }}
           >
-            <button
-              type="button"
+            <VeritasButton
+              variant="ghost"
+              size="sm"
+              leftIcon={<ArrowLeft className="h-4 w-4" strokeWidth={1.75} />}
               onClick={() => {
                 setStage("encerramento");
                 scrollToTopQuietly();
               }}
-              className="inline-flex items-center gap-1.5 text-xs transition-opacity hover:opacity-80"
-              style={{ color: "var(--color-text-muted)" }}
             >
-              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Voltar ao encerramento</span>
-            </button>
+              Voltar ao encerramento
+            </VeritasButton>
 
             <p
-              className="veritas-eyebrow pt-2"
+              className="veritas-eyebrow pt-1"
               style={{ color: "var(--color-liturgical)" }}
             >
               Etapa 8 de 8 · Sacramento da Reconciliação
@@ -1598,9 +1571,9 @@ export function ExaminationClient({
           {clearedNotice && (
             <div
               role="status"
-              className="border-l-2 py-2 pl-4 text-xs"
+              className="veritas-card px-4 py-3 text-xs"
               style={{
-                borderColor: "var(--color-liturgical)",
+                borderColor: "var(--color-liturgical-border)",
                 color: "var(--color-text-muted)",
               }}
             >
@@ -1609,15 +1582,11 @@ export function ExaminationClient({
           )}
 
           {/* Passos práticos da Confissão */}
-          <div
-            className="divide-y border-y"
-            style={{ borderColor: "var(--color-hairline)" }}
-          >
+          <div className="space-y-3">
             {CONFESSION_GUIDE_STEPS.map((step) => (
               <div
                 key={step.numeral}
-                className="grid gap-3 py-6 sm:grid-cols-12"
-                style={{ borderColor: "var(--color-hairline)" }}
+                className="veritas-card grid gap-2 p-5 sm:grid-cols-12 sm:gap-4"
               >
                 <div className="sm:col-span-2">
                   <span
@@ -1627,7 +1596,7 @@ export function ExaminationClient({
                     {step.numeral}.
                   </span>
                 </div>
-                <div className="space-y-2 sm:col-span-10">
+                <div className="space-y-1.5 sm:col-span-10">
                   <h2 className="font-editorial text-2xl font-normal">
                     {step.title}
                   </h2>
@@ -1645,9 +1614,47 @@ export function ExaminationClient({
             ))}
           </div>
 
-          {/* Fundamentos Doutrinários do acervo veritas-research/examination/foundations.jsonl */}
+          {/* Distinção entre pecado mortal e venial (CIC §§1854–1864) */}
+          <div className="veritas-card space-y-3 p-6">
+            <p
+              className="veritas-eyebrow"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              {MORTAL_VENIAL_DOCTRINE.reference}
+            </p>
+            <h2 className="font-editorial text-2xl font-normal">
+              {MORTAL_VENIAL_DOCTRINE.title}
+            </h2>
+            <p
+              className="font-reading text-[15px] leading-relaxed"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              {MORTAL_VENIAL_DOCTRINE.intro}
+            </p>
+            <ul className="space-y-2 text-sm">
+              {MORTAL_VENIAL_DOCTRINE.conditions.map((c) => (
+                <li key={c.label} className="flex items-start gap-2.5">
+                  <span
+                    className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                    style={{ backgroundColor: "var(--color-liturgical)" }}
+                  />
+                  <span>
+                    <strong>{c.label}:</strong> {c.detail}
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <p
+              className="text-xs leading-relaxed"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              {MORTAL_VENIAL_DOCTRINE.venialNote}
+            </p>
+          </div>
+
+          {/* Fundamentos Doutrinários do acervo foundations.jsonl */}
           {foundations.length > 0 && (
-            <div className="space-y-5">
+            <div className="space-y-4">
               <div className="space-y-1">
                 <p className="veritas-eyebrow">Base Documental Veritas</p>
                 <h2 className="font-editorial text-2xl font-normal sm:text-3xl">
@@ -1655,18 +1662,11 @@ export function ExaminationClient({
                 </h2>
               </div>
 
-              <div
-                className="divide-y border-y"
-                style={{ borderColor: "var(--color-hairline)" }}
-              >
+              <div className="space-y-3">
                 {foundations.map((f) => (
-                  <article
-                    key={f.foundation_id}
-                    className="space-y-2 py-5"
-                    style={{ borderColor: "var(--color-hairline)" }}
-                  >
+                  <article key={f.foundation_id} className="veritas-card space-y-2 p-5">
                     <p
-                      className="text-[11px] font-medium tracking-[0.12em] uppercase"
+                      className="text-[11px] font-semibold tracking-[0.12em] uppercase"
                       style={{ color: "var(--color-liturgical)" }}
                     >
                       {f.doctrinal_pillar}
@@ -1694,43 +1694,40 @@ export function ExaminationClient({
             </div>
           )}
 
-          {/* Referências Bibliográficas */}
           <BibliographicReferences
             heading="Referências Bibliográficas e Rastreabilidade"
             references={references}
           />
 
-          {/* Ações finais */}
           <footer
-            className="flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs"
+            className="flex flex-wrap items-center justify-between gap-3 border-t pt-6"
             style={{ borderColor: "var(--color-hairline)" }}
           >
-            <div className="flex flex-wrap items-center gap-4">
-              <button
-                type="button"
+            <div className="flex flex-wrap items-center gap-2.5">
+              <VeritasButton
+                variant="secondary"
+                size="md"
                 onClick={resetFullExamination}
-                className="veritas-editorial-link"
               >
                 Retornar ao início do exame
-              </button>
+              </VeritasButton>
               <Link
                 href="/inicio"
                 onClick={clearAllResponses}
-                className="veritas-editorial-link"
+                className="veritas-btn-ghost inline-flex items-center px-4 py-2 text-sm"
               >
                 Voltar ao Início do Veritas
               </Link>
             </div>
 
-            <button
-              type="button"
+            <VeritasButton
+              variant="secondary"
+              size="md"
+              leftIcon={<Eraser className="h-4 w-4" strokeWidth={1.75} />}
               onClick={clearAllResponses}
-              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
-              style={{ color: "var(--color-liturgical)" }}
             >
-              <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span>Apagar todas as respostas</span>
-            </button>
+              Apagar todas as respostas
+            </VeritasButton>
           </footer>
         </section>
       )}

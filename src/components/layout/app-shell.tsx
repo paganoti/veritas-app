@@ -461,19 +461,21 @@ export function AppShell({
           <div className="flex items-center gap-4">
             {!focusMode && (
               <>
-                {/* Busca silenciosa sem caixa pesada */}
+                {/* Botão de busca claramente identificável */}
                 <button
                   type="button"
                   onClick={() => setSearchOpen(true)}
-                  className="flex items-center gap-2 text-xs transition-opacity hover:opacity-100"
-                  style={{ color: "var(--color-text-muted)" }}
+                  className="veritas-btn-secondary flex min-h-[38px] items-center gap-2 rounded-lg px-3 py-1.5 text-xs"
                   aria-label="Abrir busca global"
                 >
-                  <Search className="h-3.5 w-3.5" strokeWidth={1.5} />
-                  <span className="hidden md:inline">Pesquisar no acervo</span>
+                  <Search className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  <span className="hidden md:inline">Pesquisar</span>
                   <kbd
-                    className="hidden text-[10px] tracking-wider opacity-60 md:inline"
-                    style={{ color: "var(--color-text-muted)" }}
+                    className="hidden rounded border px-1.5 py-0.5 text-[10px] tracking-wider opacity-75 md:inline"
+                    style={{
+                      borderColor: "var(--color-hairline)",
+                      color: "var(--color-text-muted)",
+                    }}
                   >
                     Ctrl K
                   </kbd>
@@ -487,7 +489,7 @@ export function AppShell({
               </>
             )}
 
-            {/* Alternância silenciosa Claro/Escuro */}
+            {/* Alternância Claro/Escuro com alvo de toque confortável */}
             <button
               type="button"
               onClick={() =>
@@ -495,7 +497,7 @@ export function AppShell({
                   themeMode: resolvedTheme === "dark" ? "light" : "dark",
                 })
               }
-              className="p-1 opacity-65 transition-opacity hover:opacity-100"
+              className="veritas-btn-ghost flex h-10 w-10 items-center justify-center p-0"
               aria-label={
                 resolvedTheme === "dark"
                   ? "Mudar para tema claro (Museu de Arte Sacra)"
@@ -508,9 +510,9 @@ export function AppShell({
               }
             >
               {resolvedTheme === "dark" ? (
-                <Sun className="h-4 w-4" strokeWidth={1.5} />
+                <Sun className="h-4 w-4" strokeWidth={1.75} />
               ) : (
-                <Moon className="h-4 w-4" strokeWidth={1.5} />
+                <Moon className="h-4 w-4" strokeWidth={1.75} />
               )}
             </button>
 
@@ -518,7 +520,7 @@ export function AppShell({
               <Link
                 href="/inicio"
                 onClick={() => setFocusMode(false)}
-                className="veritas-editorial-link text-xs"
+                className="veritas-btn-secondary inline-flex min-h-[38px] items-center px-3.5 py-1.5 text-xs font-medium"
               >
                 Sair do exame
               </Link>
