@@ -25,10 +25,11 @@
 
   --reading-scale: 1;
 
-  --font-cormorant: "Cormorant Garamond", Georgia, serif;
-  --font-cinzel: "Cinzel", Georgia, serif;
-  --font-source-serif: "Source Serif 4", Georgia, serif;
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+  --font-instrument-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
+  --font-cormorant: var(--font-instrument-sans);
+  --font-cinzel: var(--font-instrument-sans);
+  --font-source-serif: var(--font-instrument-sans);
+  --font-inter: var(--font-instrument-sans);
 }
 
 :root[data-theme="dark"] {
@@ -154,21 +155,21 @@ html,
 body {
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-instrument-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
 .font-editorial {
-  font-family: var(--font-cormorant), Georgia, serif;
+  font-family: var(--font-instrument-sans);
 }
 
 .font-ceremonial {
-  font-family: var(--font-cinzel), Georgia, serif;
+  font-family: var(--font-instrument-sans);
 }
 
 .font-reading {
-  font-family: var(--font-source-serif), Georgia, serif;
+  font-family: var(--font-instrument-sans);
   font-size: calc(1.03rem * var(--reading-scale));
   line-height: 1.78;
 }

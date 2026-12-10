@@ -6,7 +6,7 @@ import { VeritasProvider } from "@/components/providers/veritas-provider";
 import { AppShell } from "@/components/layout/app-shell";
 
 const GOOGLE_FONTS_HREF =
-  "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&display=swap";
+  "https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap";
 
 export const metadata: Metadata = {
   title: {
