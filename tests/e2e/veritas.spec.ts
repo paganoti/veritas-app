@@ -6,7 +6,14 @@ test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () =
   }) => {
     await page.goto("/inicio?data=2026-12-10");
     const main = page.getByRole("main");
-    await expect(main.getByRole("heading", { level: 1 })).toContainText("Os Três Pilares");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+      /^(Bom dia|Boa tarde|Boa noite), Peregrino\.$/
+    );
+    await expect(main.getByRole("heading", { level: 2, name: /Os Três Pilares/ })).toBeVisible();
+    const painting = main.getByRole("img", { name: /anjo Gabriel/ });
+    await expect(painting).toBeVisible();
+    await expect.poll(() => painting.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
     const curiosity = main.getByRole("button", { name: "Curiosidade Católica" });
     const study = main.getByRole("button", { name: "Estudo e Meditação" });
     const prayer = main.getByRole("button", { name: "Oração do Dia" });
@@ -17,7 +24,7 @@ test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () =
     await expect(main.getByRole("link", { name: "Santo Rosário" })).toHaveCount(0);
 
     await study.click();
-    await expect(main.getByRole("article").getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(main.getByRole("article").getByRole("heading", { level: 3 })).toBeVisible();
     await expect(main.getByRole("heading", { name: "Meditação", exact: true })).toHaveCount(0);
     await main.getByRole("button", { name: "Saber mais" }).click();
     await expect(main.getByRole("heading", { name: "Meditação", exact: true })).toBeVisible();

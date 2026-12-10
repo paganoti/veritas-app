@@ -20,6 +20,7 @@ describe("Calendário Litúrgico Inteligente", () => {
     const advent = resolveLiturgicalDay("2026-12-09");
     expect(advent.seasonKey).toBe("advento");
     expect(advent.colorKey).toBe("roxo");
+    expect(advent.heroArtwork.title).toBe("A Anunciação");
 
     const gaudete = resolveLiturgicalDay("2026-12-13");
     expect(gaudete.seasonKey).toBe("advento");
@@ -29,26 +30,31 @@ describe("Calendário Litúrgico Inteligente", () => {
     expect(christmas.seasonKey).toBe("natal");
     expect(christmas.colorKey).toBe("branco");
     expect(christmas.celebrationName).toContain("Natal");
+    expect(christmas.heroArtwork.title).toBe("Adoração dos Pastores");
   });
 
   it("identifica Quaresma, Sexta-feira Santa, Páscoa e Pentecostes como Solenidade (não período separado)", () => {
     const ashWed = resolveLiturgicalDay("2026-02-18");
     expect(ashWed.seasonKey).toBe("quaresma");
     expect(ashWed.colorKey).toBe("roxo");
+    expect(ashWed.heroArtwork.title).toBe("Cristo no deserto");
 
     const goodFriday = resolveLiturgicalDay("2026-04-03");
     expect(goodFriday.seasonKey).toBe("triduo-pascal");
     expect(goodFriday.colorKey).toBe("vermelho");
+    expect(goodFriday.heroArtwork.title).toBe("Cristo Crucificado");
 
     const easter = resolveLiturgicalDay("2026-04-05");
     expect(easter.seasonKey).toBe("tempo-pascal");
     expect(easter.colorKey).toBe("branco");
+    expect(easter.heroArtwork.title).toBe("A Ressurreição");
 
     const pentecost = resolveLiturgicalDay("2026-05-24");
     expect(pentecost.seasonKey).toBe("tempo-pascal");
     expect(pentecost.isPentecost).toBe(true);
     expect(pentecost.colorKey).toBe("vermelho");
     expect(pentecost.celebrationRank).toBe("Solenidade");
+    expect(pentecost.heroArtwork.title).toBe("Pentecostes");
   });
 
   it("reconhece solenidades do Calendário Próprio do Brasil (CNBB) e Tempo Comum", () => {

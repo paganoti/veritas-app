@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BookOpen, ChevronDown, HeartHandshake, Sparkles } from "lucide-react";
 import { DailyLiturgySummary } from "@/components/liturgy/daily-liturgy-summary";
@@ -31,6 +32,7 @@ export function DailyFormationView({
   feastSaint,
   catalogPrayer,
   initialPillar,
+  initialHour,
   isToday,
 }: {
   bundle: DailyTriadBundle;
@@ -38,13 +40,22 @@ export function DailyFormationView({
   feastSaint: SaintItem | null;
   catalogPrayer?: PrayerCatalogItem;
   initialPillar?: string;
+  initialHour: number;
   isToday: boolean;
 }) {
   const linkedPillar = PILLARS.find((pillar) => pillar.id === initialPillar)?.id;
   const [activePillar, setActivePillar] = useState<Pillar | null>(linkedPillar ?? null);
   const [showDetails, setShowDetails] = useState(Boolean(linkedPillar));
-  const { recordFormationVisit } = useVeritas();
-  const { curiosity, study, dailyPrayer, dateIso } = bundle;
+  const [hour, setHour] = useState(initialHour);
+  const { preferences, recordFormationVisit } = useVeritas();
+  const { curiosity, study, dailyPrayer, dateIso, liturgy } = bundle;
+
+  useEffect(() => {
+    const syncHour = () => setHour(new Date().getHours());
+    syncHour();
+    const interval = window.setInterval(syncHour, 60_000);
+    return () => window.clearInterval(interval);
+  }, []);
 
   useEffect(() => {
     recordFormationVisit(dateIso);
@@ -93,16 +104,16 @@ export function DailyFormationView({
       details: (
         <>
           <div>
-            <h3 className="font-semibold">Meditação</h3>
+            <h4 className="font-semibold">Meditação</h4>
             <p className="mt-1">{study.original_meditation}</p>
           </div>
           <div>
-            <h3 className="font-semibold">Aplicação prática</h3>
+            <h4 className="font-semibold">Aplicação prática</h4>
             <p className="mt-1">{study.practical_application}</p>
           </div>
           {study.reflection_questions.length > 0 && (
             <div>
-              <h3 className="font-semibold">Perguntas para reflexão</h3>
+              <h4 className="font-semibold">Perguntas para reflexão</h4>
               <ul className="mt-1 list-disc space-y-1 pl-5">
                 {study.reflection_questions.map((question, index) => (
                   <li key={index}>{question}</li>
@@ -166,21 +177,59 @@ export function DailyFormationView({
   const saintName = saint?.primary_name ?? memory?.name;
   const saintSummary = saint?.biography_summary ?? memory?.subtitle;
   const saintHref = saint ? `/santos/${saint.saint_id}` : memory?.href ?? "/santos";
+  const greeting = hour < 12 ? "Bom dia" : hour < 18 ? "Boa tarde" : "Boa noite";
+  const { heroArtwork } = liturgy;
 
   return (
     <div className="space-y-9 sm:space-y-12">
-      <section aria-labelledby="daily-pillars-title" className="space-y-5">
-        <header className="flex flex-wrap items-end justify-between gap-3 border-b border-[var(--color-hairline)] pb-5">
-          <div>
-            <p className="mb-2 text-sm capitalize text-[var(--color-text-muted)]">
-              <time dateTime={dateIso}>{bundle.liturgy.formattedDate}</time>
-            </p>
-            <h1 id="daily-pillars-title" className="font-editorial text-4xl leading-tight sm:text-5xl">
-              {isToday ? "Os Três Pilares de Hoje" : "Os Três Pilares"}
-            </h1>
-          </div>
-          {!isToday && <Link href="/inicio" className="veritas-editorial-link text-sm">Ver hoje</Link>}
+      <section aria-labelledby="daily-greeting" className="space-y-5 sm:space-y-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[var(--color-hairline)] pb-3 text-sm">
+          <p className="flex flex-wrap items-center gap-x-2 text-[var(--color-text-muted)]">
+            <span className="font-medium text-[var(--color-liturgical)]">{liturgy.seasonName}</span>
+            <span aria-hidden="true">·</span>
+            <time dateTime={dateIso} className="capitalize">{liturgy.formattedDate}</time>
+          </p>
+          {!isToday && <Link href="/inicio" className="veritas-editorial-link">Ver hoje</Link>}
+        </div>
+
+        <header className="max-w-3xl space-y-2">
+          <h1 id="daily-greeting" className="font-editorial break-words text-4xl font-normal leading-tight sm:text-5xl lg:text-6xl">
+            {greeting}, {preferences.displayName}.
+          </h1>
+          <p className="font-reading text-base leading-relaxed text-[var(--color-text-muted)] sm:text-lg">
+            {liturgy.celebrationName ?? liturgy.liturgicalNote}
+          </p>
         </header>
+
+        <figure className="space-y-2.5">
+          <div className="relative isolate aspect-[16/13] overflow-hidden rounded-sm border border-[var(--color-hairline)] bg-[#231d18] sm:aspect-[2/1]">
+            <div
+              aria-hidden="true"
+              className="absolute -inset-10 bg-cover bg-center opacity-45 blur-2xl"
+              style={{ backgroundImage: `url("${heroArtwork.src}")` }}
+            />
+            <Image
+              src={heroArtwork.src}
+              alt={heroArtwork.alt}
+              fill
+              priority
+              unoptimized
+              className="sacred-artwork-img object-contain"
+            />
+          </div>
+          <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-[var(--color-text-muted)]">
+            <span className="font-editorial text-lg italic">{heroArtwork.title}</span>
+            <a href={heroArtwork.sourceUrl} className="veritas-editorial-link text-xs">
+              {heroArtwork.credit} · Domínio público
+            </a>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section aria-labelledby="daily-pillars-title" className="space-y-5">
+        <h2 id="daily-pillars-title" className="font-editorial border-b border-[var(--color-hairline)] pb-4 text-3xl leading-tight sm:text-4xl">
+          {isToday ? "Os Três Pilares de Hoje" : "Os Três Pilares"}
+        </h2>
 
         <div className="grid gap-3 sm:grid-cols-3">
           {PILLARS.map(({ id, label, icon: Icon }) => (
@@ -211,7 +260,7 @@ export function DailyFormationView({
             <article key={id} id={`daily-pillar-${id}`} hidden={!selected}>
               {selected && (
                 <div className="veritas-card max-w-3xl space-y-4 p-5 sm:p-7">
-                  <h2 className="font-editorial text-3xl leading-tight">{entry.title}</h2>
+                  <h3 className="font-editorial text-3xl leading-tight">{entry.title}</h3>
                   <p className="font-reading leading-relaxed">
                     {showDetails ? entry.description : briefDescription(entry.description)}
                   </p>

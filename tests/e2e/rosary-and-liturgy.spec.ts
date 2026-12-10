@@ -80,7 +80,7 @@ test.describe("Santo Rosário, Arte Sacra Mensal e Liturgia Diária — E2E Real
     const main = page.getByRole("main");
 
     // 3 Pilares continuam preservados como funcionalidade principal
-    await expect(main.getByRole("heading", { level: 1 })).toContainText("Os Três Pilares");
+    await expect(main.getByRole("heading", { level: 2, name: /Os Três Pilares/ })).toBeVisible();
     // Bloco compacto de Liturgia do Dia presente
     await expect(main.getByText("Liturgia do dia")).toBeVisible();
     await expect(main.getByText("Is 41,13-20")).toBeVisible();

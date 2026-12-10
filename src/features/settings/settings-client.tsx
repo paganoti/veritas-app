@@ -1241,7 +1241,13 @@ export function SettingsClient() {
                   backgroundColor: "var(--color-background)",
                 }}
               >
-                <p className="font-medium">{art.title}</p>
+                <p className="font-medium">
+                  {art.sourceUrl ? (
+                    <a href={art.sourceUrl} className="veritas-editorial-link">
+                      {art.title}
+                    </a>
+                  ) : art.title}
+                </p>
                 <p
                   className="mt-0.5"
                   style={{ color: "var(--color-liturgical)" }}

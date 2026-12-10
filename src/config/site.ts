@@ -1,4 +1,5 @@
 import type { AvatarDefinition } from "@/types/veritas";
+import { LITURGICAL_ARTWORK } from "@/config/liturgical-artwork";
 
 export interface NavItemConfig {
   label: string;
@@ -214,31 +215,20 @@ export const CATHOLIC_AVATARS: AvatarDefinition[] = [
   },
 ];
 
-export const ARTWORK_CREDITS = [
-  {
-    file: "/images/hero-ordinary.jpg",
-    title: "Scriptorium Monástico e Claustro sob Luz Dourada",
-    usage: "Cabeçalho editorial — Tempo Comum",
-    credit: "Pintura digital autoral em estilo barroco criada exclusivamente para o Projeto Veritas",
-  },
-  {
-    file: "/images/hero-advent-lent.jpg",
-    title: "Altar de Pedra, Códice das Escrituras e Cera Acesa",
-    usage: "Cabeçalho editorial — Advento e Quaresma",
-    credit: "Pintura digital autoral em estilo renascentista criada exclusivamente para o Projeto Veritas",
-  },
-  {
-    file: "/images/hero-christmas-easter.jpg",
-    title: "Luz Pascal na Cúpula da Basílica com Lírios Brancos",
-    usage: "Cabeçalho editorial — Tempo do Natal e Tempo Pascal",
-    credit: "Pintura digital autoral em estilo renascentista criada exclusivamente para o Projeto Veritas",
-  },
-  {
-    file: "/images/hero-pentecost.jpg",
-    title: "Descida do Espírito Santo no Cenáculo",
-    usage: "Cabeçalho editorial — Solenidade de Pentecostes e festas vermelhas",
-    credit: "Pintura digital autoral em estilo barroco criada exclusivamente para o Projeto Veritas",
-  },
+export const ARTWORK_CREDITS: Array<{
+  file: string;
+  title: string;
+  usage: string;
+  credit: string;
+  sourceUrl?: string;
+}> = [
+  ...Object.values(LITURGICAL_ARTWORK).map(({ src, title, usage, credit, sourceUrl }) => ({
+    file: src,
+    title,
+    usage,
+    credit: `${credit} · Domínio público`,
+    sourceUrl,
+  })),
   {
     file: "/images/rosary-banner.jpg",
     title: "Santo Rosário, Manuscrito Iluminado e Rosas Brancas",

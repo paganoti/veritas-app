@@ -17,7 +17,15 @@ export default async function InicioPage({
 }) {
   const params = await searchParams;
   const tz = process.env.APP_TIMEZONE || "America/Fortaleza";
-  const todayIso = getDatePartsInTimezone(new Date(), tz).iso;
+  const now = new Date();
+  const todayIso = getDatePartsInTimezone(now, tz).iso;
+  const initialHour = Number(
+    new Intl.DateTimeFormat("en-GB", {
+      timeZone: tz,
+      hour: "2-digit",
+      hourCycle: "h23",
+    }).format(now)
+  );
   const targetDate = params.data ?? params.date;
   const bundle = resolveDailyFormation(
     typeof targetDate === "string" ? targetDate : todayIso,
@@ -37,6 +45,7 @@ export default async function InicioPage({
     <DailyFormationView
       key={`${bundle.dateIso}:${pillar ?? ""}`}
       bundle={bundle}
+      initialHour={initialHour}
       isToday={bundle.dateIso === todayIso}
       dailyLiturgy={dailyLiturgy}
       feastSaint={feastSaint}

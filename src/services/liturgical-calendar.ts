@@ -3,6 +3,7 @@ import type {
   LiturgicalDayInfo,
   LiturgicalSeasonKey,
 } from "@/types/veritas";
+import { LITURGICAL_ARTWORK } from "@/config/liturgical-artwork";
 import {
   formatPortugueseDate,
   getDatePartsInTimezone,
@@ -126,42 +127,14 @@ const COLOR_LABELS: Record<LiturgicalColorKey, string> = {
   rosa: "Rosa",
 };
 
-function selectHeroArtwork(
-  seasonKey: LiturgicalSeasonKey,
-  colorKey: LiturgicalColorKey,
-  isPentecost: boolean
-): LiturgicalDayInfo["heroArtwork"] {
-  if (isPentecost || colorKey === "vermelho") {
-    return {
-      src: "/images/hero-pentecost.jpg",
-      title: "Descida do Espírito Santo no Cenáculo",
-      credit: "Pintura digital barroca — Acervo Visual Veritas",
-      alt: "Pintura sacra barroca representando o Cenáculo banhado por luz carmesim e dourada",
-    };
-  }
-  if (seasonKey === "advento" || seasonKey === "quaresma") {
-    return {
-      src: "/images/hero-advent-lent.jpg",
-      title: "Altar de Pedra, Escrituras e Luz de Vigília",
-      credit: "Pintura digital renascentista — Acervo Visual Veritas",
-      alt: "Pintura sacra renascentista de um altar de pedra com vela acesa, códice das Escrituras e paramento roxo",
-    };
-  }
-  if (seasonKey === "natal" || seasonKey === "tempo-pascal" || seasonKey === "triduo-pascal") {
-    return {
-      src: "/images/hero-christmas-easter.jpg",
-      title: "Luz Pascal na Basílica com Lírios Brancos",
-      credit: "Pintura digital renascentista — Acervo Visual Veritas",
-      alt: "Pintura sacra renascentista de raios dourados descendo sobre altar de mármore branco com lírios",
-    };
-  }
-  return {
-    src: "/images/hero-ordinary.jpg",
-    title: "Scriptorium Monástico e Claustro sob Luz Dourada",
-    credit: "Pintura digital barroca — Acervo Visual Veritas",
-    alt: "Pintura sacra barroca de um scriptorium monástico iluminado por luz dourada com manuscritos e ramos de oliveira",
-  };
-}
+const SEASON_ARTWORK = {
+  "tempo-comum": LITURGICAL_ARTWORK.comum,
+  advento: LITURGICAL_ARTWORK.advento,
+  natal: LITURGICAL_ARTWORK.natal,
+  quaresma: LITURGICAL_ARTWORK.quaresma,
+  "triduo-pascal": LITURGICAL_ARTWORK.pascoa,
+  "tempo-pascal": LITURGICAL_ARTWORK.pascoa,
+};
 
 export function resolveLiturgicalDay(
   input?: Date | string,
@@ -214,6 +187,7 @@ export function resolveLiturgicalDay(
   let celebrationName: string | null = null;
   let celebrationRank: LiturgicalDayInfo["celebrationRank"] = "Tempo Litúrgico";
   let isPentecost = false;
+  let celebrationArtwork: LiturgicalDayInfo["heroArtwork"] | undefined;
   let liturgicalNote =
     "Tempo de crescimento sereno no seguimento cotidiano de Cristo (IGMR, n. 346).";
 
@@ -259,10 +233,12 @@ export function resolveLiturgicalDay(
     seasonKey = "triduo-pascal";
     seasonName = "Tríduo Pascal";
     if (sameUtcDay(currentUtc, holyThursday)) {
+      celebrationArtwork = LITURGICAL_ARTWORK.ceia;
       colorKey = "branco";
       celebrationName = "Quinta-feira Santa — Missa da Ceia do Senhor";
       celebrationRank = "Solenidade";
     } else if (sameUtcDay(currentUtc, goodFriday)) {
+      celebrationArtwork = LITURGICAL_ARTWORK.crucificacao;
       colorKey = "vermelho";
       celebrationName = "Sexta-feira da Paixão do Senhor";
       celebrationRank = "Solenidade";
@@ -288,6 +264,7 @@ export function resolveLiturgicalDay(
       celebrationRank = "Solenidade";
     } else if (sameUtcDay(currentUtc, pentecost)) {
       isPentecost = true;
+      celebrationArtwork = LITURGICAL_ARTWORK.pentecostes;
       colorKey = "vermelho";
       celebrationName = "Solenidade de Pentecostes";
       celebrationRank = "Solenidade";
@@ -353,7 +330,7 @@ export function resolveLiturgicalDay(
     celebrationName,
     celebrationRank,
     isPentecost,
-    heroArtwork: selectHeroArtwork(seasonKey, colorKey, isPentecost),
+    heroArtwork: celebrationArtwork ?? SEASON_ARTWORK[seasonKey],
     liturgicalNote,
   };
 }
