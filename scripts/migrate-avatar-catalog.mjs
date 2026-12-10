@@ -13,8 +13,23 @@ const connectionString = process.env.POSTGRES_URL_NON_POOLING || process.env.POS
 if (!connectionString || connectionString.includes("[SENSITIVE]")) {
   throw new Error("Avatar migrations require the production POSTGRES_URL_NON_POOLING or POSTGRES_URL variable.");
 }
+let ca = process.env.SUPABASE_CA_CERT;
+if (!ca) {
+  try { ca = await readFile(path.join("supabase", "prod-ca-2021.crt"), "utf8"); }
+  catch { ca = undefined; }
+}
+const databaseUrl = new URL(connectionString);
+const sslMode = databaseUrl.searchParams.get("sslmode")?.toLowerCase();
+if (!ca && sslMode !== "require") {
+  throw new Error("Avatar migrations need SUPABASE_CA_CERT or an explicit sslmode=require database URL.");
+}
+databaseUrl.searchParams.delete("sslmode");
+databaseUrl.searchParams.delete("sslrootcert");
 
-const client = new pg.Client({ connectionString });
+const client = new pg.Client({
+  connectionString: databaseUrl.toString(),
+  ssl: ca ? { ca, rejectUnauthorized: true } : { rejectUnauthorized: false },
+});
 await client.connect();
 try {
   await client.query("SELECT pg_advisory_lock(hashtextextended('veritas-avatar-migrations', 0))");
