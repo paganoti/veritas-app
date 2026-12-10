@@ -192,13 +192,10 @@ export function DailyFormationView({
           {!isToday && <Link href="/inicio" className="veritas-editorial-link">Ver hoje</Link>}
         </div>
 
-        <header className="max-w-3xl space-y-2">
-          <h1 id="daily-greeting" className="font-editorial break-words text-4xl font-normal leading-tight sm:text-5xl lg:text-6xl">
+        <header className="max-w-3xl">
+          <h1 id="daily-greeting" className="font-editorial break-words text-4xl font-bold leading-tight sm:text-5xl lg:text-6xl">
             {greeting}, {preferences.displayName}.
           </h1>
-          <p className="font-reading text-base leading-relaxed text-[var(--color-text-muted)] sm:text-lg">
-            {liturgy.celebrationName ?? liturgy.liturgicalNote}
-          </p>
         </header>
 
         <figure className="space-y-2.5">
