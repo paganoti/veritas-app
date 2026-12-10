@@ -1,127 +1,137 @@
 @import "tailwindcss";
 
 /* ============================================================================
-   VERITAS — Design System (75% Museu de Arte Sacra · 25% Biblioteca Sacra Dark)
-   Paleta base + Tokens Litúrgicos Dinâmicos com contraste WCAG 2.2 AA
+   VERITAS — Sistema Visual Editorial & Museu de Arte Sacra
+   75% Museu de Arte Sacra (Marfim, Pergaminho, Ouro Envelhecido, Vinho, Carvão)
+   25% Biblioteca Sacra Dark (Preto Amarronzado, Ameixa Escura, Ouro Fosco, Bege)
    ============================================================================ */
 
 :root {
-  --color-background: #f2ebdd;
-  --color-surface: #faf6ee;
-  --color-surface-elevated: #e8dec8;
-  --color-primary: #502d39;
-  --color-secondary: #6c5442;
-  --color-accent: #8c6730;
-  --color-accent-decor: #ac8549;
-  --color-text: #201d26;
-  --color-text-muted: #524b59;
-  --color-border: #d7c7a9;
+  /* Tema Claro — Galeria de Arte Sacra & Catálogo de Exposição */
+  --color-background: #f7f3ec;
+  --color-surface: #fbf8f3;
+  --color-surface-elevated: #efe8dc;
+  --color-primary: #592430;
+  --color-secondary: #6d5b49;
+  --color-accent: #8e6c34;
+  --color-accent-decor: #b6955a;
+  --color-text: #1f1c19;
+  --color-text-muted: #61584d;
+  --color-border: rgba(94, 78, 59, 0.16);
+  --color-hairline: rgba(94, 78, 59, 0.12);
 
-  /* Padrão litúrgico (sobrescrito dinamicamente por data-liturgical-color) */
-  --color-liturgical: #502d39;
-  --color-liturgical-soft: rgba(80, 45, 57, 0.08);
-  --color-liturgical-border: rgba(80, 45, 57, 0.24);
-  --color-liturgical-on: #faf6ee;
+  /* Padrão litúrgico sóbrio (sobrescrito discretamente por data-liturgical-color) */
+  --color-liturgical: #592430;
+  --color-liturgical-soft: rgba(89, 36, 48, 0.055);
+  --color-liturgical-border: rgba(89, 36, 48, 0.22);
+  --color-liturgical-on: #faf7f1;
 
   --reading-scale: 1;
 
-  --font-instrument-sans: "Instrument Sans", system-ui, -apple-system, sans-serif;
-  --font-cormorant: var(--font-instrument-sans);
-  --font-cinzel: var(--font-instrument-sans);
-  --font-source-serif: var(--font-instrument-sans);
-  --font-inter: var(--font-instrument-sans);
+  /* Tipografia Editorial de Museu */
+  --font-cormorant: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-cinzel: "Cormorant Garamond", Georgia, serif;
+  --font-source-serif: "Source Serif 4", Georgia, serif;
+  --font-inter: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 }
 
 :root[data-theme="dark"] {
-  --color-background: #1c1920;
-  --color-surface: #252029;
-  --color-surface-elevated: #302a32;
-  --color-primary: #c2a467;
-  --color-secondary: #a89682;
-  --color-accent: #c2a467;
-  --color-accent-decor: #c2a467;
-  --color-text: #eee9dc;
-  --color-text-muted: #bfb5a7;
-  --color-border: #514438;
+  /* Tema Escuro — Biblioteca Sacra Dark (quente, histórica e silenciosa) */
+  --color-background: #14100e;
+  --color-surface: #1b1614;
+  --color-surface-elevated: #251e1a;
+  --color-primary: #c6a569;
+  --color-secondary: #aa9680;
+  --color-accent: #c6a569;
+  --color-accent-decor: #9d7f4b;
+  --color-text: #efe8db;
+  --color-text-muted: #afa393;
+  --color-border: rgba(214, 192, 152, 0.15);
+  --color-hairline: rgba(214, 192, 152, 0.1);
 
-  --color-liturgical: #c2a467;
-  --color-liturgical-soft: rgba(194, 164, 103, 0.13);
-  --color-liturgical-border: rgba(194, 164, 103, 0.34);
-  --color-liturgical-on: #1c1920;
+  --color-liturgical: #c6a569;
+  --color-liturgical-soft: rgba(198, 165, 105, 0.085);
+  --color-liturgical-border: rgba(198, 165, 105, 0.28);
+  --color-liturgical-on: #14100e;
 }
 
-/* Adaptação Litúrgica — Tema Claro */
+/* ============================================================================
+   ADAPTAÇÃO LITÚRGICA DISCRETA — Tema Claro
+   Tons museológicos desaturados (nunca roxo/cores vibrantes de SaaS)
+   ============================================================================ */
+
 :root[data-liturgical-adapt="true"][data-liturgical-color="roxo"] {
-  --color-liturgical: #532c6b;
-  --color-liturgical-soft: rgba(83, 44, 107, 0.09);
-  --color-liturgical-border: rgba(83, 44, 107, 0.28);
-  --color-liturgical-on: #faf6ee;
+  --color-liturgical: #5c3a4c;
+  --color-liturgical-soft: rgba(92, 58, 76, 0.055);
+  --color-liturgical-border: rgba(92, 58, 76, 0.22);
+  --color-liturgical-on: #faf7f1;
 }
 
 :root[data-liturgical-adapt="true"][data-liturgical-color="branco"] {
-  --color-liturgical: #8a6427;
-  --color-liturgical-soft: rgba(172, 133, 73, 0.12);
-  --color-liturgical-border: rgba(172, 133, 73, 0.36);
-  --color-liturgical-on: #faf6ee;
+  --color-liturgical: #8a672e;
+  --color-liturgical-soft: rgba(138, 103, 46, 0.065);
+  --color-liturgical-border: rgba(138, 103, 46, 0.25);
+  --color-liturgical-on: #faf7f1;
 }
 
 :root[data-liturgical-adapt="true"][data-liturgical-color="verde"] {
-  --color-liturgical: #24573a;
-  --color-liturgical-soft: rgba(36, 87, 58, 0.09);
-  --color-liturgical-border: rgba(36, 87, 58, 0.28);
-  --color-liturgical-on: #faf6ee;
+  --color-liturgical: #2d513d;
+  --color-liturgical-soft: rgba(45, 81, 61, 0.055);
+  --color-liturgical-border: rgba(45, 81, 61, 0.22);
+  --color-liturgical-on: #faf7f1;
 }
 
 :root[data-liturgical-adapt="true"][data-liturgical-color="vermelho"] {
-  --color-liturgical: #7c222b;
-  --color-liturgical-soft: rgba(124, 34, 43, 0.09);
-  --color-liturgical-border: rgba(124, 34, 43, 0.3);
-  --color-liturgical-on: #faf6ee;
+  --color-liturgical: #78252f;
+  --color-liturgical-soft: rgba(120, 37, 47, 0.055);
+  --color-liturgical-border: rgba(120, 37, 47, 0.22);
+  --color-liturgical-on: #faf7f1;
 }
 
 :root[data-liturgical-adapt="true"][data-liturgical-color="rosa"] {
-  --color-liturgical: #873e5c;
-  --color-liturgical-soft: rgba(135, 62, 92, 0.09);
-  --color-liturgical-border: rgba(135, 62, 92, 0.28);
-  --color-liturgical-on: #faf6ee;
+  --color-liturgical: #7e4656;
+  --color-liturgical-soft: rgba(126, 70, 86, 0.055);
+  --color-liturgical-border: rgba(126, 70, 86, 0.22);
+  --color-liturgical-on: #faf7f1;
 }
 
-/* Adaptação Litúrgica — Tema Escuro (Biblioteca Sacra Dark) */
+/* Adaptação Litúrgica Discreta — Tema Escuro */
 :root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="roxo"] {
-  --color-liturgical: #bfa0df;
-  --color-liturgical-soft: rgba(191, 160, 223, 0.14);
-  --color-liturgical-border: rgba(191, 160, 223, 0.34);
-  --color-liturgical-on: #1c1920;
+  --color-liturgical: #c4a3b5;
+  --color-liturgical-soft: rgba(196, 163, 181, 0.09);
+  --color-liturgical-border: rgba(196, 163, 181, 0.26);
+  --color-liturgical-on: #14100e;
 }
 
 :root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="branco"] {
-  --color-liturgical: #d7b878;
-  --color-liturgical-soft: rgba(215, 184, 120, 0.14);
-  --color-liturgical-border: rgba(215, 184, 120, 0.36);
-  --color-liturgical-on: #1c1920;
+  --color-liturgical: #d2b274;
+  --color-liturgical-soft: rgba(210, 178, 116, 0.09);
+  --color-liturgical-border: rgba(210, 178, 116, 0.28);
+  --color-liturgical-on: #14100e;
 }
 
 :root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="verde"] {
-  --color-liturgical: #82ba96;
-  --color-liturgical-soft: rgba(130, 186, 150, 0.14);
-  --color-liturgical-border: rgba(130, 186, 150, 0.34);
-  --color-liturgical-on: #1c1920;
+  --color-liturgical: #8cb59a;
+  --color-liturgical-soft: rgba(140, 181, 154, 0.09);
+  --color-liturgical-border: rgba(140, 181, 154, 0.26);
+  --color-liturgical-on: #14100e;
 }
 
 :root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="vermelho"] {
-  --color-liturgical: #e38e96;
-  --color-liturgical-soft: rgba(227, 142, 150, 0.14);
-  --color-liturgical-border: rgba(227, 142, 150, 0.34);
-  --color-liturgical-on: #1c1920;
+  --color-liturgical: #d98e95;
+  --color-liturgical-soft: rgba(217, 142, 149, 0.09);
+  --color-liturgical-border: rgba(217, 142, 149, 0.26);
+  --color-liturgical-on: #14100e;
 }
 
 :root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="rosa"] {
-  --color-liturgical: #e1a0bb;
-  --color-liturgical-soft: rgba(225, 160, 187, 0.14);
-  --color-liturgical-border: rgba(225, 160, 187, 0.34);
-  --color-liturgical-on: #1c1920;
+  --color-liturgical: #d49fae;
+  --color-liturgical-soft: rgba(212, 159, 174, 0.09);
+  --color-liturgical-border: rgba(212, 159, 174, 0.26);
+  --color-liturgical-on: #14100e;
 }
 
+/* Escala de leitura */
 :root[data-font-scale="small"] {
   --reading-scale: 0.92;
 }
@@ -151,65 +161,104 @@
   scroll-behavior: auto !important;
 }
 
+/* ============================================================================
+   BASE & TIPOGRAFIA EDITORIAL
+   ============================================================================ */
+
 html,
 body {
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: var(--font-instrument-sans);
+  font-family: var(--font-inter);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 .font-editorial {
-  font-family: var(--font-instrument-sans);
+  font-family: var(--font-cormorant);
+  letter-spacing: -0.015em;
 }
 
 .font-ceremonial {
-  font-family: var(--font-instrument-sans);
+  font-family: var(--font-cormorant);
+  letter-spacing: 0.16em;
 }
 
 .font-reading {
-  font-family: var(--font-instrument-sans);
-  font-size: calc(1.03rem * var(--reading-scale));
-  line-height: 1.78;
+  font-family: var(--font-source-serif);
+  font-size: calc(1.02rem * var(--reading-scale));
+  line-height: 1.82;
 }
+
+/* ============================================================================
+   SUPERFÍCIES, RÓTULOS E CONTROLES DE GALERIA (SILENCIOSOS E ARQUITETÔNICOS)
+   ============================================================================ */
 
 .veritas-surface {
   background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-hairline);
 }
 
 .veritas-elevated {
   background-color: var(--color-surface-elevated);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-hairline);
+}
+
+.veritas-hairline {
+  border-color: var(--color-hairline);
+}
+
+.veritas-eyebrow {
+  font-family: var(--font-inter);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
 }
 
 .veritas-liturgical-badge {
   background-color: var(--color-liturgical-soft);
   color: var(--color-liturgical);
   border: 1px solid var(--color-liturgical-border);
+  letter-spacing: 0.04em;
 }
 
 .veritas-btn-primary {
   background-color: var(--color-liturgical);
   color: var(--color-liturgical-on);
-  transition: opacity 160ms ease, transform 160ms ease;
+  border: 1px solid var(--color-liturgical);
+  transition: opacity 180ms ease, background-color 180ms ease;
 }
 
 .veritas-btn-primary:hover {
-  opacity: 0.92;
+  opacity: 0.9;
 }
 
 .veritas-btn-secondary {
-  background-color: var(--color-surface);
+  background-color: transparent;
   color: var(--color-text);
   border: 1px solid var(--color-border);
-  transition: border-color 160ms ease, background-color 160ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
 }
 
 .veritas-btn-secondary:hover {
-  border-color: var(--color-liturgical);
+  border-color: var(--color-liturgical-border);
   background-color: var(--color-liturgical-soft);
+}
+
+.veritas-editorial-link {
+  color: var(--color-text);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 2px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.veritas-editorial-link:hover {
+  color: var(--color-liturgical);
+  border-color: var(--color-liturgical);
 }
 
 a:focus-visible,
@@ -217,11 +266,11 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid var(--color-liturgical);
+  outline: 1.5px solid var(--color-liturgical);
   outline-offset: 2px;
 }
 
-/* Imagens sacras nunca têm sua coloração alterada pelo tema */
+/* Obras de arte sacra preservam fidelidade cromática absoluta em qualquer tema */
 .sacred-artwork-img {
   filter: none !important;
 }

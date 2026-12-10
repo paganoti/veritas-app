@@ -416,72 +416,86 @@ export function PrayersHubClient({
   return (
     <div className="space-y-8">
       {/* Cabeçalho Contemplativo com /images/rosary-banner.jpg + CTA Santo Rosário */}
-      <section className="veritas-surface overflow-hidden rounded-2xl">
-        <div className="grid gap-0 lg:grid-cols-12">
-          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
-            <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="veritas-liturgical-badge rounded-full px-3 py-1 font-medium">
-                  Vida de Oração · {liturgy.seasonName}
-                </span>
-                <span style={{ color: "var(--color-text-muted)" }}>
-                  {prayers.length} orações catalogadas · {devotions.length}{" "}
-                  devoções
-                </span>
-              </div>
-
-              <h1 className="font-editorial mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Orações e Devoções
-              </h1>
-              <p
-                className="font-reading mt-2 max-w-2xl text-base"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Reze em comunhão com a tradição da Igreja: catálogo verificado
-                em português e latim, novenas, devoções clássicas, orientação
-                para a Palavra do Dia e introdução à Liturgia das Horas.
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <Link
-                href="/rosario"
-                className="veritas-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium"
-              >
-                <Sparkles className="h-4 w-4" />
-                Abrir Santo Rosário Interativo
-              </Link>
-              <Link
-                href="/exame-de-consciencia"
-                className="veritas-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium"
-              >
-                <HeartHandshake className="h-4 w-4" />
-                Exame de Consciência
-              </Link>
-            </div>
+      <section className="space-y-8">
+        <div
+          className="flex flex-col justify-between gap-6 border-b pb-6 lg:flex-row lg:items-end"
+          style={{ borderColor: "var(--color-hairline)" }}
+        >
+          <div className="max-w-2xl">
+            <p
+              className="veritas-eyebrow"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              Vida de Oração · {liturgy.seasonName} · {prayers.length} orações ·{" "}
+              {devotions.length} devoções
+            </p>
+            <h1 className="font-editorial mt-2 text-4xl font-normal tracking-tight sm:text-5xl">
+              Orações e Devoções
+            </h1>
+            <p
+              className="font-reading mt-3 text-[15px]"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Reze em comunhão com a tradição da Igreja: catálogo verificado em
+              português e latim, novenas, devoções clássicas, orientação para a
+              Palavra do Dia e introdução à Liturgia das Horas.
+            </p>
           </div>
 
-          <div className="relative min-h-[220px] lg:col-span-5">
+          <div className="flex flex-wrap items-center gap-5 text-xs">
+            <Link
+              href="/rosario"
+              className="veritas-editorial-link inline-flex items-center gap-1.5 font-medium"
+              style={{
+                color: "var(--color-liturgical)",
+                borderColor: "var(--color-liturgical)",
+              }}
+            >
+              <Sparkles className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Abrir Santo Rosário Interativo</span>
+            </Link>
+            <Link
+              href="/exame-de-consciencia"
+              className="veritas-editorial-link inline-flex items-center gap-1.5"
+            >
+              <HeartHandshake className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Exame de Consciência</span>
+            </Link>
+          </div>
+        </div>
+
+        <figure className="space-y-2.5">
+          <div
+            className="overflow-hidden rounded-[2px] border"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/rosary-banner.jpg"
               alt="Terço sobre madeira antiga iluminado por luz serena de oração"
-              className="sacred-artwork-img h-full w-full object-cover"
+              className="sacred-artwork-img aspect-[21/7] w-full object-cover"
             />
-            <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent px-4 py-3">
-              <p className="text-[11px] text-white/90">
-                Arte Sacra Devocional — Acervo Visual Veritas
-              </p>
-            </div>
           </div>
-        </div>
+          <figcaption
+            className="flex flex-wrap items-baseline justify-between gap-2 text-xs"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            <span className="font-editorial text-sm italic">
+              Arte Sacra Devocional
+            </span>
+            <span className="text-[11px] opacity-80">
+              Acervo Visual Veritas
+            </span>
+          </figcaption>
+        </figure>
       </section>
 
-      {/* Abas limpas da Central de Orações */}
+      {/* Abas editoriais silenciosas da Central de Orações */}
       <div
         role="tablist"
         aria-label="Seções de Orações e Devoções"
-        className="veritas-surface flex flex-wrap gap-2 rounded-2xl p-2"
+        className="flex flex-wrap gap-x-7 gap-y-2 border-b"
+        style={{ borderColor: "var(--color-hairline)" }}
       >
         {(
           [
@@ -517,11 +531,15 @@ export function PrayersHubClient({
               aria-selected={isActive}
               onClick={() => setActiveTab(tab.id)}
               className={cn(
-                "inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-colors",
-                isActive ? "veritas-btn-primary" : "veritas-btn-secondary"
+                "inline-flex items-center gap-2 border-b-2 pb-3 text-xs tracking-wide transition-colors sm:text-sm",
+                isActive ? "font-medium" : "font-normal hover:text-[var(--color-text)]"
               )}
+              style={{
+                borderColor: isActive ? "var(--color-liturgical)" : "transparent",
+                color: isActive ? "var(--color-text)" : "var(--color-text-muted)",
+              }}
             >
-              <Icon className="h-4 w-4" />
+              <Icon className="h-3.5 w-3.5 opacity-75" strokeWidth={1.5} />
               {tab.label}
             </button>
           );

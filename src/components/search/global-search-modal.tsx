@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Loader2, Search, X } from "lucide-react";
+import { ArrowRight, Loader2, Search, X } from "lucide-react";
 import type { SearchResultItem } from "@/types/veritas";
 
 const TYPE_FILTERS = [
@@ -78,7 +78,7 @@ export function GlobalSearchModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/55 px-4 pt-16 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/45 px-4 pt-16 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-label="Busca global no Veritas"
@@ -86,13 +86,20 @@ export function GlobalSearchModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="veritas-surface w-full max-w-2xl overflow-hidden rounded-xl shadow-2xl">
+      <div
+        className="w-full max-w-2xl overflow-hidden rounded-sm border shadow-xl"
+        style={{
+          backgroundColor: "var(--color-surface)",
+          borderColor: "var(--color-border)",
+        }}
+      >
         <div
-          className="flex items-center gap-3 border-b px-4 py-3.5"
-          style={{ borderColor: "var(--color-border)" }}
+          className="flex items-center gap-3 border-b px-5 py-4"
+          style={{ borderColor: "var(--color-hairline)" }}
         >
           <Search
-            className="h-5 w-5 shrink-0"
+            className="h-4 w-4 shrink-0 opacity-70"
+            strokeWidth={1.5}
             style={{ color: "var(--color-liturgical)" }}
           />
           <input
@@ -100,25 +107,26 @@ export function GlobalSearchModal({
             autoFocus
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Buscar em 655 obras, 365 estudos, 365 curiosidades, santos, orações e catecismos..."
-            className="w-full bg-transparent text-sm outline-none sm:text-base"
+            placeholder="Pesquisar obras, santos, estudos, curiosidades, orações e catecismos..."
+            className="w-full bg-transparent text-sm outline-none sm:text-[15px]"
             style={{ color: "var(--color-text)" }}
             aria-label="Termo de busca global"
           />
-          {loading && <Loader2 className="h-4 w-4 animate-spin opacity-60" />}
+          {loading && <Loader2 className="h-4 w-4 animate-spin opacity-50" />}
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md p-1.5 hover:opacity-75"
+            className="p-1 opacity-60 transition-opacity hover:opacity-100"
             aria-label="Fechar busca"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
 
+        {/* Filtros de catálogo por aba minimalista (sem pills pesadas) */}
         <div
-          className="flex flex-wrap gap-1.5 border-b px-4 py-2.5"
-          style={{ borderColor: "var(--color-border)" }}
+          className="flex flex-wrap gap-x-4 gap-y-1 border-b px-5 py-2.5"
+          style={{ borderColor: "var(--color-hairline)" }}
         >
           {TYPE_FILTERS.map((f) => {
             const active = type === f.key;
@@ -127,14 +135,15 @@ export function GlobalSearchModal({
                 key={f.key}
                 type="button"
                 onClick={() => setType(f.key)}
-                className="rounded-full px-2.5 py-1 text-xs font-medium transition-colors"
+                className="border-b py-1 text-xs transition-colors"
                 style={{
-                  backgroundColor: active
+                  borderColor: active
                     ? "var(--color-liturgical)"
-                    : "var(--color-surface-elevated)",
+                    : "transparent",
                   color: active
-                    ? "var(--color-liturgical-on)"
+                    ? "var(--color-liturgical)"
                     : "var(--color-text-muted)",
+                  fontWeight: active ? 500 : 400,
                 }}
               >
                 {f.label}
@@ -143,87 +152,108 @@ export function GlobalSearchModal({
           })}
         </div>
 
-        <div className="max-h-[60vh] overflow-y-auto p-3">
+        <div className="max-h-[60vh] overflow-y-auto px-5 py-3">
           {!query.trim() ? (
             <div
-              className="px-4 py-8 text-center text-sm"
+              className="py-10 text-center text-xs"
               style={{ color: "var(--color-text-muted)" }}
             >
-              <p className="font-editorial text-lg" style={{ color: "var(--color-text)" }}>
-                Pesquise por doutrina, santos, livros, orações ou citações
+              <p
+                className="font-editorial text-2xl font-normal"
+                style={{ color: "var(--color-text)" }}
+              >
+                Índice Geral do Acervo
               </p>
-              <p className="mt-1">
-                Exemplos: &ldquo;Eucaristia&rdquo;, &ldquo;Santo Agostinho&rdquo;, &ldquo;Rosário&rdquo;, &ldquo;Catecismo Romano&rdquo;, &ldquo;Anchieta&rdquo;.
+              <p className="mt-2 leading-relaxed">
+                Experimente pesquisar por &ldquo;Eucaristia&rdquo;, &ldquo;Santo
+                Agostinho&rdquo;, &ldquo;Rosário&rdquo;, &ldquo;Catecismo
+                Romano&rdquo; ou &ldquo;Anchieta&rdquo;.
               </p>
             </div>
           ) : loading && results.length === 0 ? (
             <div
-              className="flex items-center justify-center gap-2 py-10 text-sm"
+              className="py-10 text-center text-xs"
               style={{ color: "var(--color-text-muted)" }}
             >
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Consultando a base de conhecimento...
+              Consultando catálogo...
             </div>
           ) : results.length === 0 ? (
             <div
-              className="px-4 py-10 text-center text-sm"
+              className="py-10 text-center text-xs"
               style={{ color: "var(--color-text-muted)" }}
             >
-              Nenhum resultado encontrado para &ldquo;{query}&rdquo;. Tente outro termo ou remova o filtro de categoria.
+              Nenhum registro encontrado para &ldquo;{query}&rdquo;.
             </div>
           ) : (
-            <div className="space-y-1.5">
-              <div
-                className="flex items-center justify-between px-2 pb-1 text-xs"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                <span>{total} resultado(s) encontrado(s)</span>
-                <button
-                  type="button"
-                  onClick={() => {
-                    onClose();
-                    router.push(
-                      `/busca?q=${encodeURIComponent(query.trim())}&type=${encodeURIComponent(type)}`
-                    );
-                  }}
-                  className="underline hover:opacity-80"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  Ver todos os resultados
-                </button>
-              </div>
+            <ul
+              className="divide-y"
+              style={{ borderColor: "var(--color-hairline)" }}
+            >
               {results.map((item) => (
-                <Link
+                <li
                   key={`${item.type}-${item.id}`}
-                  href={item.href}
-                  onClick={onClose}
-                  className="block rounded-lg border border-transparent px-3 py-2.5 transition-colors hover:border-[var(--color-liturgical-border)] hover:bg-[var(--color-liturgical-soft)]"
+                  style={{ borderColor: "var(--color-hairline)" }}
                 >
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="veritas-liturgical-badge rounded px-1.5 py-0.5 text-[11px] font-medium">
-                      {item.typeLabel}
-                    </span>
-                    {item.badge && (
+                  <Link
+                    href={item.href}
+                    onClick={onClose}
+                    className="group flex items-baseline justify-between gap-4 py-3 transition-colors"
+                  >
+                    <div className="min-w-0 flex-1">
                       <span
-                        className="text-[11px]"
-                        style={{ color: "var(--color-text-muted)" }}
+                        className="text-[10px] tracking-[0.14em] uppercase"
+                        style={{ color: "var(--color-liturgical)" }}
                       >
                         {item.badge}
                       </span>
-                    )}
-                  </div>
-                  <p className="mt-1 text-sm font-medium">{item.title}</p>
-                  <p
-                    className="mt-0.5 line-clamp-2 text-xs"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    {item.excerpt}
-                  </p>
-                </Link>
+                      <p className="font-editorial mt-0.5 text-lg font-medium leading-snug transition-colors group-hover:text-[var(--color-liturgical)]">
+                        {item.title}
+                      </p>
+                      {item.excerpt && (
+                        <p
+                          className="mt-0.5 line-clamp-1 text-xs"
+                          style={{ color: "var(--color-text-muted)" }}
+                        >
+                          {item.excerpt}
+                        </p>
+                      )}
+                    </div>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 opacity-0 transition-opacity group-hover:opacity-70"
+                      strokeWidth={1.5}
+                    />
+                  </Link>
+                </li>
               ))}
-            </div>
+            </ul>
           )}
         </div>
+
+        {query.trim() && (
+          <div
+            className="flex items-center justify-between border-t px-5 py-3 text-xs"
+            style={{
+              borderColor: "var(--color-hairline)",
+              color: "var(--color-text-muted)",
+            }}
+          >
+            <span>
+              {total} {total === 1 ? "registro encontrado" : "registros encontrados"}
+            </span>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                router.push(
+                  `/busca?q=${encodeURIComponent(query.trim())}&type=${encodeURIComponent(type)}`
+                );
+              }}
+              className="veritas-editorial-link text-xs"
+            >
+              Ver catálogo completo →
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

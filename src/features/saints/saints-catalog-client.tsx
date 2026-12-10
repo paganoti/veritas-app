@@ -282,80 +282,95 @@ export function SaintsCatalogClient({
     : null;
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {/* Cabeçalho Editorial da Enciclopédia */}
-      <section className="veritas-surface rounded-2xl p-6 sm:p-8">
+      <section
+        className="border-b pb-8"
+        style={{ borderColor: "var(--color-hairline)" }}
+      >
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-3xl">
+          <div className="max-w-2xl">
             <p
-              className="font-ceremonial text-xs tracking-[0.2em] uppercase"
+              className="veritas-eyebrow"
               style={{ color: "var(--color-liturgical)" }}
             >
               Enciclopédia Hagiográfica e Histórica
             </p>
-            <h1 className="font-editorial mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+            <h1 className="font-editorial mt-2 text-4xl font-normal tracking-tight sm:text-5xl">
               Santos da Igreja
             </h1>
             <p
-              className="mt-2.5 text-sm leading-relaxed"
+              className="font-reading mt-3 text-[15px]"
               style={{ color: "var(--color-text-muted)" }}
             >
               Perfis verificados de Santos Canonizados, Doutores e Padres da
               Igreja, distinguindo com rigor canônico Beatos, Veneráveis, Servos
-              de Deus e escritores eclesiásticos antigos não canonizados, com
-              vínculo direto às obras da Biblioteca e à Árvore do Conhecimento.
+              de Deus e escritores eclesiásticos antigos não canonizados.
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-2 text-xs">
-            <span className="veritas-liturgical-badge rounded-full px-3 py-1 font-medium">
-              {saints.length} figuras catalogadas
-            </span>
-            <span
-              className="rounded-full border px-3 py-1"
-              style={{
-                borderColor: "var(--color-border)",
-                color: "var(--color-text-muted)",
-              }}
+          <div
+            className="flex flex-wrap gap-6 text-xs"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            <div>
+              <p className="font-editorial text-2xl font-normal text-[var(--color-text)]">
+                {saints.length}
+              </p>
+              <p className="text-[11px]">figuras catalogadas</p>
+            </div>
+            <div
+              className="border-l pl-6"
+              style={{ borderColor: "var(--color-hairline)" }}
             >
-              {bucketCounts.canonizado ?? 0} santos canonizados
-            </span>
+              <p className="font-editorial text-2xl font-normal text-[var(--color-text)]">
+                {bucketCounts.canonizado ?? 0}
+              </p>
+              <p className="text-[11px]">santos canonizados</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Destaque Discreto: Santo em Foco / Santo do Dia */}
+      {/* Destaque Editorial: Santo em Foco */}
       {saintOfTheDay && focusMeta && (
         <section
           aria-label="Santo em Foco"
-          className="veritas-surface overflow-hidden rounded-2xl border-l-4 p-5 sm:p-6"
+          className="border-l-2 pl-6 py-1"
           style={{ borderLeftColor: "var(--color-liturgical)" }}
         >
           <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
             <div className="space-y-2">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="veritas-liturgical-badge inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-medium">
-                  <Sparkles className="h-3 w-3" />
+              <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                <span
+                  className="veritas-eyebrow inline-flex items-center gap-1.5"
+                  style={{ color: "var(--color-liturgical)" }}
+                >
+                  <Sparkles className="h-3 w-3" strokeWidth={1.5} />
                   Santo em Foco · {todayFormatted}
                 </span>
+                <span className="opacity-30">·</span>
                 <span
-                  className="rounded border px-2 py-0.5 text-[11px] font-semibold"
-                  style={focusMeta.badgeStyle}
+                  className="text-[11px]"
+                  style={{ color: "var(--color-text-muted)" }}
                 >
                   {focusMeta.shortLabel}
                 </span>
                 {saintOfTheDay.feast_day !== "Não aplicável" && (
-                  <span
-                    className="inline-flex items-center gap-1"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    <Calendar className="h-3 w-3" />
-                    Memória: {saintOfTheDay.feast_day}
-                  </span>
+                  <>
+                    <span className="opacity-30">·</span>
+                    <span
+                      className="inline-flex items-center gap-1 text-[11px]"
+                      style={{ color: "var(--color-text-muted)" }}
+                    >
+                      <Calendar className="h-3 w-3" strokeWidth={1.5} />
+                      Memória: {saintOfTheDay.feast_day}
+                    </span>
+                  </>
                 )}
               </div>
 
-              <h2 className="font-editorial text-2xl font-semibold">
+              <h2 className="font-editorial text-3xl font-normal">
                 {saintOfTheDay.primary_name}
               </h2>
 

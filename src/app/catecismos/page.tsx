@@ -4,7 +4,6 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
-  BookOpen,
   CalendarDays,
   FileText,
   Filter,
@@ -118,97 +117,95 @@ export default async function CatecismosPage({
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {/* Cabeçalho Editorial da Central de Catecismos */}
-      <section className="veritas-surface rounded-2xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="max-w-3xl">
-            <span className="veritas-liturgical-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium">
-              <BookOpen className="h-3.5 w-3.5" />
-              Central de Catecismos e Compêndios da Fé
-            </span>
-            <h1 className="font-editorial mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">
-              Catecismos da Igreja Católica
-            </h1>
-            <p
-              className="font-reading mt-2 text-sm sm:text-base"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              Consulte as {catechisms.length} obras catequéticas e compêndios
-              catalogados no acervo — do Catecismo da Igreja Católica e do
-              Catecismo Romano de Trento a São Pio X, Didaqué, Denzinger e
-              catequeses patrísticas — com selo de autoridade, estrutura de
-              capítulos e continuidade doutrinária.
-            </p>
-          </div>
+      <section className="space-y-8">
+        <div className="max-w-3xl">
+          <p
+            className="veritas-eyebrow"
+            style={{ color: "var(--color-liturgical)" }}
+          >
+            Central de Catecismos e Compêndios da Fé
+          </p>
+          <h1 className="font-editorial mt-2 text-4xl font-normal tracking-tight sm:text-5xl">
+            Catecismos da Igreja Católica
+          </h1>
+          <p
+            className="font-reading mt-3 text-[15px]"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            Consulte as {catechisms.length} obras catequéticas e compêndios
+            catalogados no acervo — do Catecismo da Igreja Católica e do
+            Catecismo Romano de Trento a São Pio X, Didaqué, Denzinger e
+            catequeses patrísticas — com selo de autoridade, estrutura de
+            capítulos e continuidade doutrinária.
+          </p>
         </div>
 
-        {/* Atalhos Principais: Comparar Catecismos & Catecismo em 365 Dias */}
-        <div className="mt-6 grid gap-4 md:grid-cols-2">
+        {/* Atalhos Arquitetônicos: Comparar Catecismos & Catecismo em 365 Dias */}
+        <div
+          className="grid divide-y border-y md:grid-cols-2 md:divide-x md:divide-y-0"
+          style={{ borderColor: "var(--color-hairline)" }}
+        >
           <Link
             href="/catecismos/comparar"
-            className="group flex items-start justify-between gap-4 rounded-2xl border p-5 transition-colors hover:border-[var(--color-liturgical)]"
-            style={{
-              borderColor: "var(--color-liturgical-border)",
-              backgroundColor: "var(--color-liturgical-soft)",
-            }}
+            className="group flex items-start justify-between gap-4 py-6 transition-colors md:pr-8"
+            style={{ borderColor: "var(--color-hairline)" }}
           >
             <div>
               <span
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide"
+                className="veritas-eyebrow inline-flex items-center gap-1.5"
                 style={{ color: "var(--color-liturgical)" }}
               >
-                <GitCompare className="h-4 w-4" />
+                <GitCompare className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Estudo Comparado · {comparisons.length} tópicos
               </span>
-              <h2 className="font-editorial mt-1.5 text-xl font-semibold">
+              <h2 className="font-editorial mt-2 text-2xl font-normal transition-colors group-hover:text-[var(--color-liturgical)]">
                 Comparar Catecismos Lado a Lado
               </h2>
               <p
-                className="mt-1 text-xs leading-relaxed sm:text-sm"
+                className="mt-1.5 text-xs leading-relaxed sm:text-sm"
                 style={{ color: "var(--color-text-muted)" }}
               >
                 Compare CIC, Compêndio do CIC, Catecismo Maior de São Pio X,
-                Catecismo Romano e Denzinger sobre o mesmo tema, com nota de
-                continuidade doutrinária.
+                Catecismo Romano e Denzinger sobre o mesmo tema.
               </p>
             </div>
             <ArrowRight
-              className="mt-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5"
+              className="mt-2 h-4 w-4 shrink-0 opacity-45 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+              strokeWidth={1.5}
               style={{ color: "var(--color-liturgical)" }}
             />
           </Link>
 
           <Link
             href="/catecismos/365-dias"
-            className="group flex items-start justify-between gap-4 rounded-2xl border p-5 transition-colors hover:border-[var(--color-liturgical)]"
-            style={{
-              borderColor: "var(--color-border)",
-              backgroundColor: "var(--color-background)",
-            }}
+            className="group flex items-start justify-between gap-4 py-6 transition-colors md:pl-8"
+            style={{ borderColor: "var(--color-hairline)" }}
           >
             <div>
               <span
-                className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide"
+                className="veritas-eyebrow inline-flex items-center gap-1.5"
                 style={{ color: "var(--color-liturgical)" }}
               >
-                <CalendarDays className="h-4 w-4" />
+                <CalendarDays className="h-3.5 w-3.5" strokeWidth={1.5} />
                 Leitura Guiada · {plans.length} planos reais
               </span>
-              <h2 className="font-editorial mt-1.5 text-xl font-semibold">
+              <h2 className="font-editorial mt-2 text-2xl font-normal transition-colors group-hover:text-[var(--color-liturgical)]">
                 Catecismo em 365 Dias
               </h2>
               <p
-                className="mt-1 text-xs leading-relaxed sm:text-sm"
+                className="mt-1.5 text-xs leading-relaxed sm:text-sm"
                 style={{ color: "var(--color-text-muted)" }}
               >
                 Siga planos diários estruturados para o CIC (365 dias),
                 Catecismo Romano (365 dias), São Pio X (164 dias) ou Compêndio
-                de Teologia de São Tomás (130 dias) no seu ritmo.
+                de Teologia no seu ritmo.
               </p>
             </div>
             <ArrowRight
-              className="mt-1 h-5 w-5 shrink-0 transition-transform group-hover:translate-x-0.5"
+              className="mt-2 h-4 w-4 shrink-0 opacity-45 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+              strokeWidth={1.5}
               style={{ color: "var(--color-liturgical)" }}
             />
           </Link>

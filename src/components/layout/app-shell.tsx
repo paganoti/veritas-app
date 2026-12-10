@@ -22,7 +22,11 @@ import {
   Sun,
   X,
 } from "lucide-react";
-import { CATHOLIC_AVATARS, NAVIGATION_GROUPS, type NavItemConfig } from "@/config/site";
+import {
+  CATHOLIC_AVATARS,
+  NAVIGATION_GROUPS,
+  type NavItemConfig,
+} from "@/config/site";
 import type { LiturgicalDayInfo } from "@/types/veritas";
 import { useVeritas } from "@/components/providers/veritas-provider";
 import { GlobalSearchModal } from "@/components/search/global-search-modal";
@@ -35,27 +39,28 @@ function NavIcon({
   name: NavItemConfig["icon"];
   className?: string;
 }) {
+  const props = { className, strokeWidth: 1.5 };
   switch (name) {
     case "home":
-      return <Home className={className} />;
+      return <Home {...props} />;
     case "heart-handshake":
-      return <HeartHandshake className={className} />;
+      return <HeartHandshake {...props} />;
     case "sparkles":
-      return <Sparkles className={className} />;
+      return <Sparkles {...props} />;
     case "network":
-      return <Network className={className} />;
+      return <Network {...props} />;
     case "book-open":
-      return <BookOpen className={className} />;
+      return <BookOpen {...props} />;
     case "shield":
-      return <Shield className={className} />;
+      return <Shield {...props} />;
     case "library":
-      return <Library className={className} />;
+      return <Library {...props} />;
     case "crown":
-      return <Crown className={className} />;
+      return <Crown {...props} />;
     case "bookmark":
-      return <Bookmark className={className} />;
+      return <Bookmark {...props} />;
     case "settings":
-      return <Settings className={className} />;
+      return <Settings {...props} />;
   }
 }
 
@@ -67,12 +72,8 @@ export function AppShell({
   liturgy: LiturgicalDayInfo;
 }) {
   const pathname = usePathname();
-  const {
-    preferences,
-    resolvedTheme,
-    updatePreferences,
-    authUser,
-  } = useVeritas();
+  const { preferences, resolvedTheme, updatePreferences, authUser } =
+    useVeritas();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -105,74 +106,97 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen w-full overflow-x-clip">
-      {/* Sidebar Desktop recolhível */}
+      {/* Sidebar Desktop silenciosa, fina e integrada ao plano editorial */}
       <aside
         aria-label="Navegação principal"
         className={cn(
-          "hidden shrink-0 flex-col border-r transition-[width] duration-200 lg:flex",
-          collapsed ? "w-[74px]" : "w-[264px]"
+          "sticky top-0 hidden h-screen shrink-0 flex-col border-r transition-[width] duration-200 lg:flex",
+          collapsed ? "w-[58px]" : "w-[216px]"
         )}
         style={{
-          backgroundColor: "var(--color-surface)",
-          borderColor: "var(--color-border)",
+          backgroundColor: "var(--color-background)",
+          borderColor: "var(--color-hairline)",
         }}
       >
-        {/* Identidade Veritas */}
+        {/* Marca editorial VERITAS */}
         <div
-          className="flex h-16 items-center justify-between border-b px-4"
-          style={{ borderColor: "var(--color-border)" }}
+          className={cn(
+            "flex h-16 items-center border-b",
+            collapsed ? "justify-center px-2" : "justify-between px-5"
+          )}
+          style={{ borderColor: "var(--color-hairline)" }}
         >
           <Link
             href="/inicio"
-            className="flex items-center gap-2.5 overflow-hidden"
+            className="flex min-w-0 items-center gap-2.5 overflow-hidden"
             aria-label="Veritas — Página inicial"
           >
-            <span
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border font-ceremonial text-sm font-semibold"
-              style={{
-                borderColor: "var(--color-liturgical)",
-                color: "var(--color-liturgical)",
-                backgroundColor: "var(--color-liturgical-soft)",
-              }}
-            >
-              V
-            </span>
-            {!collapsed && (
+            {collapsed ? (
+              <span
+                className="font-editorial text-lg font-medium tracking-[0.14em]"
+                style={{ color: "var(--color-liturgical)" }}
+              >
+                V
+              </span>
+            ) : (
               <div className="min-w-0">
-                <span className="font-ceremonial block text-base font-semibold tracking-[0.18em]">
+                <span className="font-editorial block text-[1.15rem] font-medium tracking-[0.26em]">
                   VERITAS
                 </span>
                 <span
-                  className="block truncate text-[10px] tracking-wider uppercase"
+                  className="mt-0.5 flex items-center gap-1.5 truncate text-[10px] tracking-[0.14em] uppercase"
                   style={{ color: "var(--color-text-muted)" }}
                 >
-                  {liturgy.seasonName}
+                  <span
+                    className="h-1 w-1 shrink-0 rounded-full"
+                    style={{ backgroundColor: "var(--color-liturgical)" }}
+                  />
+                  <span className="truncate">{liturgy.seasonName}</span>
                 </span>
               </div>
             )}
           </Link>
-          <button
-            type="button"
-            onClick={() => setCollapsed((c) => !c)}
-            className="rounded-md p-1.5 hover:bg-[var(--color-liturgical-soft)]"
-            aria-label={collapsed ? "Expandir barra lateral" : "Recolher barra lateral"}
-            title={collapsed ? "Expandir menu" : "Recolher menu"}
-          >
-            {collapsed ? (
-              <ChevronRight className="h-4 w-4" />
-            ) : (
-              <ChevronLeft className="h-4 w-4" />
-            )}
-          </button>
+
+          {!collapsed && (
+            <button
+              type="button"
+              onClick={() => setCollapsed(true)}
+              className="p-1 opacity-45 transition-opacity hover:opacity-100"
+              aria-label="Recolher barra lateral"
+              title="Recolher menu"
+            >
+              <ChevronLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </button>
+          )}
         </div>
 
-        {/* Grupos de navegação */}
-        <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+        {/* Botão discreto de expansão quando recolhida */}
+        {collapsed && (
+          <div className="flex justify-center pt-3">
+            <button
+              type="button"
+              onClick={() => setCollapsed(false)}
+              className="p-1.5 opacity-45 transition-opacity hover:opacity-100"
+              aria-label="Expandir barra lateral"
+              title="Expandir menu"
+            >
+              <ChevronRight className="h-3.5 w-3.5" strokeWidth={1.5} />
+            </button>
+          </div>
+        )}
+
+        {/* Índice de salas / navegação silenciosa */}
+        <nav
+          className={cn(
+            "flex-1 space-y-6 overflow-y-auto py-6",
+            collapsed ? "px-1.5" : "px-4"
+          )}
+        >
           {NAVIGATION_GROUPS.map((group) => (
             <div key={group.title}>
               {!collapsed && (
                 <p
-                  className="mb-1.5 px-2.5 text-[11px] font-medium tracking-[0.12em] uppercase"
+                  className="mb-2 px-2 text-[10px] font-medium tracking-[0.2em] uppercase opacity-70"
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   {group.title}
@@ -187,26 +211,37 @@ export function AppShell({
                         href={item.href}
                         title={collapsed ? item.label : undefined}
                         className={cn(
-                          "flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm transition-colors",
-                          collapsed && "justify-center px-0",
-                          active
-                            ? "font-medium"
-                            : "hover:bg-[var(--color-liturgical-soft)]"
+                          "group relative flex items-center gap-2.5 py-1.5 text-[13px] transition-colors",
+                          collapsed ? "justify-center px-0" : "px-2",
+                          active ? "font-medium" : "font-normal"
                         )}
-                        style={
-                          active
-                            ? {
-                                backgroundColor: "var(--color-liturgical-soft)",
-                                color: "var(--color-liturgical)",
-                                borderLeft: collapsed
-                                  ? undefined
-                                  : "2px solid var(--color-liturgical)",
-                              }
-                            : { color: "var(--color-text)" }
-                        }
+                        style={{
+                          color: active
+                            ? "var(--color-text)"
+                            : "var(--color-text-muted)",
+                        }}
                       >
-                        <NavIcon name={item.icon} className="h-4 w-4 shrink-0" />
-                        {!collapsed && <span className="truncate">{item.label}</span>}
+                        {active && !collapsed && (
+                          <span
+                            aria-hidden="true"
+                            className="absolute top-1/2 -left-4 h-4 w-[1.5px] -translate-y-1/2"
+                            style={{ backgroundColor: "var(--color-liturgical)" }}
+                          />
+                        )}
+                        <NavIcon
+                          name={item.icon}
+                          className={cn(
+                            "h-[15px] w-[15px] shrink-0 transition-opacity",
+                            active
+                              ? "opacity-100"
+                              : "opacity-55 group-hover:opacity-95"
+                          )}
+                        />
+                        {!collapsed && (
+                          <span className="truncate transition-colors group-hover:text-[var(--color-text)]">
+                            {item.label}
+                          </span>
+                        )}
                       </Link>
                     </li>
                   );
@@ -215,29 +250,35 @@ export function AppShell({
             </div>
           ))}
 
-          {/* Link discreto para Admin apenas se usuário for admin */}
           {authUser?.role === "admin" && (
-            <div className="border-t pt-4" style={{ borderColor: "var(--color-border)" }}>
+            <div
+              className="border-t pt-4"
+              style={{ borderColor: "var(--color-hairline)" }}
+            >
               <Link
                 href="/admin"
-                className="flex items-center gap-3 rounded-lg px-2.5 py-2 text-sm hover:bg-[var(--color-liturgical-soft)]"
+                className={cn(
+                  "flex items-center gap-2.5 py-1.5 text-[13px] transition-colors hover:text-[var(--color-text)]",
+                  collapsed ? "justify-center px-0" : "px-2"
+                )}
+                style={{ color: "var(--color-text-muted)" }}
               >
-                <Shield className="h-4 w-4 shrink-0" />
+                <Shield className="h-[15px] w-[15px] shrink-0 opacity-65" strokeWidth={1.5} />
                 {!collapsed && <span>Administração</span>}
               </Link>
             </div>
           )}
         </nav>
 
-        {/* Rodapé discreto da sidebar com perfil */}
+        {/* Rodapé minimalista da sidebar */}
         <div
-          className="border-t p-3"
-          style={{ borderColor: "var(--color-border)" }}
+          className={cn("border-t py-3.5", collapsed ? "px-2" : "px-4")}
+          style={{ borderColor: "var(--color-hairline)" }}
         >
           <Link
             href="/configuracoes"
             className={cn(
-              "flex items-center gap-2.5 rounded-lg p-1.5 transition-colors hover:bg-[var(--color-liturgical-soft)]",
+              "flex items-center gap-2.5 py-1 transition-opacity hover:opacity-80",
               collapsed && "justify-center"
             )}
           >
@@ -245,7 +286,7 @@ export function AppShell({
             <img
               src={preferences.customAvatarDataUrl || currentAvatar.image_path}
               alt={preferences.displayName}
-              className="h-8 w-8 shrink-0 rounded-full object-cover"
+              className="h-6 w-6 shrink-0 rounded-full object-cover opacity-90"
             />
             {!collapsed && (
               <div className="min-w-0 flex-1">
@@ -253,10 +294,10 @@ export function AppShell({
                   {preferences.displayName}
                 </p>
                 <p
-                  className="truncate text-[11px]"
+                  className="truncate text-[10px]"
                   style={{ color: "var(--color-text-muted)" }}
                 >
-                  {authUser ? authUser.email : "Modo pessoal local"}
+                  {authUser ? authUser.email : "Acervo pessoal"}
                 </p>
               </div>
             )}
@@ -273,37 +314,37 @@ export function AppShell({
           aria-label="Menu de navegação móvel"
         >
           <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/45 backdrop-blur-xs"
             onClick={() => setMobileOpen(false)}
           />
           <div
             className="relative z-10 flex w-72 max-w-[85vw] flex-col border-r"
             style={{
-              backgroundColor: "var(--color-surface)",
-              borderColor: "var(--color-border)",
+              backgroundColor: "var(--color-background)",
+              borderColor: "var(--color-hairline)",
             }}
           >
             <div
-              className="flex h-16 items-center justify-between border-b px-4"
-              style={{ borderColor: "var(--color-border)" }}
+              className="flex h-16 items-center justify-between border-b px-5"
+              style={{ borderColor: "var(--color-hairline)" }}
             >
-              <span className="font-ceremonial text-base font-semibold tracking-[0.18em]">
+              <span className="font-editorial text-lg font-medium tracking-[0.26em]">
                 VERITAS
               </span>
               <button
                 type="button"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-md p-2"
+                className="p-2 opacity-70 hover:opacity-100"
                 aria-label="Fechar menu"
               >
-                <X className="h-5 w-5" />
+                <X className="h-4 w-4" strokeWidth={1.5} />
               </button>
             </div>
-            <nav className="flex-1 space-y-5 overflow-y-auto px-3 py-4">
+            <nav className="flex-1 space-y-6 overflow-y-auto px-5 py-6">
               {NAVIGATION_GROUPS.map((group) => (
                 <div key={group.title}>
                   <p
-                    className="mb-1.5 px-2.5 text-[11px] font-medium tracking-[0.12em] uppercase"
+                    className="mb-2 text-[10px] font-medium tracking-[0.2em] uppercase opacity-70"
                     style={{ color: "var(--color-text-muted)" }}
                   >
                     {group.title}
@@ -316,18 +357,18 @@ export function AppShell({
                           <Link
                             href={item.href}
                             onClick={() => setMobileOpen(false)}
-                            className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm"
-                            style={
-                              active
-                                ? {
-                                    backgroundColor: "var(--color-liturgical-soft)",
-                                    color: "var(--color-liturgical)",
-                                    fontWeight: 500,
-                                  }
-                                : undefined
-                            }
+                            className="flex items-center gap-3 py-2 text-sm transition-colors"
+                            style={{
+                              color: active
+                                ? "var(--color-liturgical)"
+                                : "var(--color-text)",
+                              fontWeight: active ? 500 : 400,
+                            }}
                           >
-                            <NavIcon name={item.icon} className="h-4 w-4 shrink-0" />
+                            <NavIcon
+                              name={item.icon}
+                              className="h-4 w-4 shrink-0 opacity-70"
+                            />
                             <span>{item.label}</span>
                           </Link>
                         </li>
@@ -341,71 +382,82 @@ export function AppShell({
         </div>
       )}
 
-      {/* Área Principal */}
+      {/* Área Principal Editorial */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Cabeçalho elegante */}
+        {/* Cabeçalho silencioso de galeria */}
         <header
-          className="sticky top-0 z-30 flex h-16 items-center justify-between gap-3 border-b px-4 backdrop-blur-md sm:px-6"
+          className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b px-5 backdrop-blur-md sm:px-8 lg:px-12"
           style={{
             backgroundColor:
               resolvedTheme === "dark"
-                ? "rgba(28, 25, 32, 0.88)"
-                : "rgba(242, 235, 221, 0.88)",
-            borderColor: "var(--color-border)",
+                ? "rgba(20, 16, 14, 0.86)"
+                : "rgba(247, 243, 236, 0.88)",
+            borderColor: "var(--color-hairline)",
           }}
         >
           <div className="flex min-w-0 items-center gap-3">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="rounded-md p-2 lg:hidden"
+              className="-ml-1 p-1.5 opacity-80 lg:hidden"
               aria-label="Abrir menu de navegação"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-4 w-4" strokeWidth={1.5} />
             </button>
-            <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2 text-xs">
-                <span className="veritas-liturgical-badge inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-medium">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: "var(--color-liturgical)" }}
-                  />
-                  {liturgy.seasonName}
-                </span>
-                <span
-                  className="hidden capitalize sm:inline"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {liturgy.formattedDate}
-                </span>
-              </div>
+
+            {/* Placa litúrgica discreta — sem pill pesada */}
+            <div className="flex min-w-0 items-center gap-2.5 text-[11px] tracking-[0.06em]">
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full"
+                style={{ backgroundColor: "var(--color-liturgical)" }}
+              />
+              <span
+                className="truncate font-medium tracking-[0.12em] uppercase"
+                style={{ color: "var(--color-liturgical)" }}
+              >
+                {liturgy.seasonName}
+              </span>
+              <span
+                className="hidden opacity-35 sm:inline"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                /
+              </span>
+              <span
+                className="hidden truncate capitalize sm:inline"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                {liturgy.formattedDate}
+              </span>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
-            {/* Busca Global */}
+          <div className="flex items-center gap-4">
+            {/* Busca silenciosa sem caixa pesada */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              className="veritas-btn-secondary flex items-center gap-2 rounded-lg px-3 py-1.5 text-xs sm:text-sm"
+              className="flex items-center gap-2 text-xs transition-opacity hover:opacity-100"
+              style={{ color: "var(--color-text-muted)" }}
               aria-label="Abrir busca global"
             >
-              <Search className="h-4 w-4" />
-              <span className="hidden md:inline" style={{ color: "var(--color-text-muted)" }}>
-                Buscar no Veritas...
-              </span>
+              <Search className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span className="hidden md:inline">Pesquisar no acervo</span>
               <kbd
-                className="hidden rounded border px-1.5 py-0.5 text-[10px] md:inline"
-                style={{
-                  borderColor: "var(--color-border)",
-                  color: "var(--color-text-muted)",
-                }}
+                className="hidden text-[10px] tracking-wider opacity-60 md:inline"
+                style={{ color: "var(--color-text-muted)" }}
               >
                 Ctrl K
               </kbd>
             </button>
 
-            {/* Alternância rápida Claro/Escuro */}
+            <span
+              className="h-3.5 w-px opacity-25"
+              style={{ backgroundColor: "var(--color-text-muted)" }}
+              aria-hidden="true"
+            />
+
+            {/* Alternância silenciosa Claro/Escuro */}
             <button
               type="button"
               onClick={() =>
@@ -413,69 +465,86 @@ export function AppShell({
                   themeMode: resolvedTheme === "dark" ? "light" : "dark",
                 })
               }
-              className="veritas-btn-secondary rounded-lg p-2"
+              className="p-1 opacity-65 transition-opacity hover:opacity-100"
               aria-label={
                 resolvedTheme === "dark"
                   ? "Mudar para tema claro (Museu de Arte Sacra)"
                   : "Mudar para tema escuro (Biblioteca Sacra Dark)"
               }
               title={
-                resolvedTheme === "dark" ? "Tema claro" : "Biblioteca Sacra Dark"
+                resolvedTheme === "dark"
+                  ? "Museu de Arte Sacra (Claro)"
+                  : "Biblioteca Sacra Dark (Escuro)"
               }
             >
               {resolvedTheme === "dark" ? (
-                <Sun className="h-4 w-4" />
+                <Sun className="h-4 w-4" strokeWidth={1.5} />
               ) : (
-                <Moon className="h-4 w-4" />
+                <Moon className="h-4 w-4" strokeWidth={1.5} />
               )}
             </button>
 
-            {/* Acesso à conta / perfil */}
+            {/* Perfil discreto */}
             <Link
               href={authUser ? "/configuracoes" : "/auth/login"}
-              className="flex items-center gap-2 rounded-full border p-0.5 pr-2.5 text-xs transition-colors hover:border-[var(--color-liturgical)]"
-              style={{ borderColor: "var(--color-border)" }}
+              className="flex items-center gap-2 text-xs transition-opacity hover:opacity-80"
               aria-label="Perfil e conta"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={preferences.customAvatarDataUrl || currentAvatar.image_path}
                 alt={preferences.displayName}
-                className="h-7 w-7 rounded-full object-cover"
+                className="h-6 w-6 rounded-full object-cover"
               />
-              <span className="hidden font-medium sm:inline">
+              <span
+                className="hidden sm:inline"
+                style={{ color: "var(--color-text-muted)" }}
+              >
                 {authUser ? preferences.displayName : "Entrar"}
               </span>
             </Link>
           </div>
         </header>
 
-        {/* Conteúdo da página */}
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+        {/* Conteúdo com amplo respiro editorial */}
+        <main className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-9 sm:px-8 lg:px-12 lg:py-14">
           {children}
         </main>
 
-        {/* Rodapé sóbrio e transparente */}
+        {/* Colofão editorial sóbrio */}
         <footer
-          className="border-t px-4 py-5 text-xs sm:px-6"
+          className="border-t px-5 py-8 text-[11px] sm:px-8 lg:px-12"
           style={{
-            borderColor: "var(--color-border)",
+            borderColor: "var(--color-hairline)",
             color: "var(--color-text-muted)",
           }}
         >
-          <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-2 sm:flex-row sm:items-center">
-            <p>
-              <span className="font-ceremonial tracking-widest">VERITAS</span> ·
-              Formação católica fundamentada no Magistério, na Escritura e na Tradição.
+          <div className="mx-auto flex max-w-[1120px] flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <p className="leading-relaxed">
+              <span className="font-editorial text-xs tracking-[0.22em]">
+                VERITAS
+              </span>
+              <span className="mx-2 opacity-40">·</span>
+              Formação católica fundamentada no Magistério, na Escritura e na
+              Tradição.
             </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/configuracoes#sobre" className="hover:underline">
+            <div className="flex flex-wrap gap-5">
+              <Link
+                href="/configuracoes#sobre"
+                className="transition-colors hover:text-[var(--color-text)]"
+              >
                 Fontes e Créditos
               </Link>
-              <Link href="/exame-de-consciencia" className="hover:underline">
+              <Link
+                href="/exame-de-consciencia"
+                className="transition-colors hover:text-[var(--color-text)]"
+              >
                 Privacidade (Confessio)
               </Link>
-              <Link href="/admin" className="hover:underline">
+              <Link
+                href="/admin"
+                className="transition-colors hover:text-[var(--color-text)]"
+              >
                 Qualidade dos Dados
               </Link>
             </div>

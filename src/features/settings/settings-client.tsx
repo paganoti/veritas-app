@@ -39,37 +39,37 @@ const LITURGICAL_COLOR_OPTIONS: Array<{
     key: null,
     label: "Automática do dia",
     meaning: "Segue o calendário litúrgico real",
-    swatch: "linear-gradient(135deg, #532c6b, #8a6427, #24573a, #7c222b)",
+    swatch: "linear-gradient(135deg, #5c3a4c, #8a672e, #2d513d, #78252f)",
   },
   {
     key: "roxo",
     label: "Roxo",
     meaning: "Advento e Quaresma",
-    swatch: "#532c6b",
+    swatch: "#5c3a4c",
   },
   {
     key: "branco",
     label: "Branco",
     meaning: "Natal, Páscoa e Solenidades",
-    swatch: "#ac8549",
+    swatch: "#8a672e",
   },
   {
     key: "verde",
     label: "Verde",
     meaning: "Tempo Comum",
-    swatch: "#24573a",
+    swatch: "#2d513d",
   },
   {
     key: "vermelho",
     label: "Vermelho",
     meaning: "Pentecostes, Paixão e Mártires",
-    swatch: "#7c222b",
+    swatch: "#78252f",
   },
   {
     key: "rosa",
     label: "Rosa",
     meaning: "Domingos Gaudete e Laetare",
-    swatch: "#873e5c",
+    swatch: "#7e4656",
   },
 ];
 

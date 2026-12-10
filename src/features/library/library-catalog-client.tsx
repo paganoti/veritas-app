@@ -251,62 +251,73 @@ export function LibraryCatalogClient({
   const rangeEnd = Math.min(page * pageSize, total);
 
   return (
-    <div className="space-y-8">
-      {/* Banner Editorial — Biblioteca Histórica */}
-      <section className="veritas-surface overflow-hidden rounded-2xl">
-        <div className="grid gap-0 lg:grid-cols-12">
-          <div className="flex flex-col justify-between p-6 sm:p-8 lg:col-span-7">
-            <div>
-              <p
-                className="font-ceremonial text-xs tracking-[0.2em] uppercase"
-                style={{ color: "var(--color-liturgical)" }}
-              >
-                Biblioteca Católica · Acervo Rastreado
-              </p>
-              <h1 className="font-editorial mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Biblioteca Digital Católica
-              </h1>
-              <p
-                className="mt-3 max-w-2xl text-sm leading-relaxed"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Catálogo bibliográfico de obras do Magistério, Padres da Igreja,
-                teologia, história e espiritualidade católica, com classificação
-                clara de autoridade (Categorias A–D), rastreabilidade e leitura
-                sob demanda em modo pessoal local.
-              </p>
-            </div>
-
-            <div
-              className="mt-6 flex flex-wrap items-center gap-3 border-t pt-4 text-xs"
-              style={{ borderColor: "var(--color-border)" }}
+    <div className="space-y-12">
+      {/* Abertura Editorial — Biblioteca Histórica */}
+      <section className="space-y-8">
+        <div
+          className="flex flex-wrap items-end justify-between gap-4 border-b pb-5"
+          style={{ borderColor: "var(--color-hairline)" }}
+        >
+          <div className="max-w-2xl">
+            <p
+              className="veritas-eyebrow"
+              style={{ color: "var(--color-liturgical)" }}
             >
-              <span className="veritas-liturgical-badge rounded-full px-3 py-1 font-medium">
-                {total} {total === 1 ? "obra encontrada" : "obras catalogadas"}
-              </span>
-              <span style={{ color: "var(--color-text-muted)" }}>
-                {facets.categories.length} categorias · Selos de Autoridade A / B / C / D
-              </span>
-            </div>
+              Acervo Rastreado · Categorias A–D
+            </p>
+            <h1 className="font-editorial mt-2 text-4xl font-normal tracking-tight sm:text-5xl">
+              Biblioteca Digital Católica
+            </h1>
+            <p
+              className="font-reading mt-3 text-[15px]"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Catálogo bibliográfico de obras do Magistério, Padres da Igreja,
+              teologia, história e espiritualidade católica, com classificação
+              rigorosa de autoridade e rastreabilidade documental.
+            </p>
           </div>
 
-          <figure className="relative min-h-[200px] lg:col-span-5">
+          <div
+            className="text-right text-xs"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            <p className="font-editorial text-2xl font-normal text-[var(--color-text)]">
+              {total}{" "}
+              <span className="text-base italic opacity-75">
+                {total === 1 ? "obra" : "obras"}
+              </span>
+            </p>
+            <p className="mt-0.5 text-[11px] tracking-wide">
+              {facets.categories.length} ramos catalográficos
+            </p>
+          </div>
+        </div>
+
+        <figure className="space-y-2.5">
+          <div
+            className="overflow-hidden rounded-[2px] border"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/library-banner.jpg"
               alt="Biblioteca histórica monástica iluminada por lanterna, com estantes de madeira e volumes encadernados"
-              className="sacred-artwork-img h-full w-full object-cover"
+              className="sacred-artwork-img aspect-[21/7] w-full object-cover"
             />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent px-4 py-3 text-[11px] text-[#F2EBDD]">
-              <span className="font-medium">
-                Biblioteca Histórica Monástica em Luz de Lanterna
-              </span>
-              <span className="block opacity-80">
-                Pintura digital autoral em estilo barroco criada exclusivamente para o Projeto Veritas
-              </span>
-            </figcaption>
-          </figure>
-        </div>
+          </div>
+          <figcaption
+            className="flex flex-wrap items-baseline justify-between gap-2 text-xs"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            <span className="font-editorial text-sm italic">
+              Biblioteca Histórica Monástica em Luz de Lanterna
+            </span>
+            <span className="text-[11px] opacity-80">
+              Pintura digital autoral criada para o Projeto Veritas
+            </span>
+          </figcaption>
+        </figure>
       </section>
 
       {/* Seção discreta: Continuar leitura (somente quando houver livros iniciados) */}

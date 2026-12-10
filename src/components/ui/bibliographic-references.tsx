@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { BookMarked, ExternalLink, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import type { AuthorityTier } from "@/types/veritas";
 
 export type ContentClassificationBadge =
@@ -28,10 +28,10 @@ export interface ReferenceItemProps {
 }
 
 const TIER_LABELS: Record<AuthorityTier, string> = {
-  A: "Categoria A · Oficial / Normativa",
+  A: "Categoria A · Oficial",
   B: "Categoria B · Teológica / Histórica",
-  C: "Categoria C · Formação / Espiritualidade",
-  D: "Categoria D · Revisão Editorial Obrigatória",
+  C: "Categoria C · Formação",
+  D: "Categoria D · Revisão Editorial",
 };
 
 export function BibliographicReferences({
@@ -46,82 +46,75 @@ export function BibliographicReferences({
   if (references.length === 0) return null;
 
   return (
-    <section
-      aria-label={heading}
-      className="veritas-surface rounded-xl p-5"
-    >
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="font-editorial flex items-center gap-2 text-lg font-semibold">
-          <BookMarked
-            className="h-4 w-4"
-            style={{ color: "var(--color-liturgical)" }}
-          />
-          {heading}
-        </h3>
-        <span
-          className="inline-flex items-center gap-1 text-xs"
-          style={{ color: "var(--color-text-muted)" }}
-        >
-          <ShieldCheck className="h-3.5 w-3.5" />
-          Rastreabilidade verificada
-        </span>
+    <section aria-label={heading} className="space-y-5">
+      <div
+        className="flex flex-wrap items-baseline justify-between gap-2 border-b pb-3"
+        style={{ borderColor: "var(--color-hairline)" }}
+      >
+        <h3 className="font-editorial text-2xl font-normal">{heading}</h3>
+        <span className="veritas-eyebrow">Rastreabilidade verificada</span>
       </div>
 
-      <ul className="mt-4 space-y-3">
+      <ul
+        className="divide-y"
+        style={{ borderColor: "var(--color-hairline)" }}
+      >
         {references.map((ref, idx) => (
           <li
             key={`${ref.docId ?? ref.title}-${idx}`}
-            className="rounded-lg border p-3.5 text-sm"
-            style={{
-              borderColor: "var(--color-border)",
-              backgroundColor: "var(--color-background)",
-            }}
+            className="py-4 first:pt-0"
+            style={{ borderColor: "var(--color-hairline)" }}
           >
-            <div className="flex flex-wrap items-center gap-2">
-              {ref.classification && (
-                <span className="veritas-liturgical-badge rounded px-2 py-0.5 text-[11px] font-medium">
-                  {ref.classification}
-                </span>
-              )}
-              {ref.authorityTier && (
-                <span
-                  className="rounded border px-2 py-0.5 text-[11px]"
-                  style={{
-                    borderColor: "var(--color-border)",
-                    color: "var(--color-text-muted)",
-                  }}
-                >
-                  {TIER_LABELS[ref.authorityTier]}
-                </span>
-              )}
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div className="flex flex-wrap items-center gap-2 text-[11px]">
+                {ref.classification && (
+                  <span
+                    className="tracking-[0.12em] uppercase"
+                    style={{ color: "var(--color-liturgical)" }}
+                  >
+                    {ref.classification}
+                  </span>
+                )}
+                {ref.authorityTier && (
+                  <>
+                    <span className="opacity-35">·</span>
+                    <span style={{ color: "var(--color-text-muted)" }}>
+                      {TIER_LABELS[ref.authorityTier]}
+                    </span>
+                  </>
+                )}
+              </div>
+
               {ref.docId && (
                 <Link
                   href={`/biblioteca/${ref.docId}`}
-                  className="ml-auto text-xs font-medium underline hover:opacity-80"
-                  style={{ color: "var(--color-liturgical)" }}
+                  className="veritas-editorial-link inline-flex items-center gap-1 text-[11px]"
                 >
-                  Ver na Biblioteca ({ref.docId})
+                  <span>Biblioteca ({ref.docId})</span>
+                  <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
                 </Link>
               )}
             </div>
 
-            <p className="mt-1.5 font-medium">{ref.title}</p>
+            <p className="font-editorial mt-1.5 text-lg font-medium leading-snug">
+              {ref.title}
+            </p>
 
             <div
-              className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs"
+              className="mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-xs"
               style={{ color: "var(--color-text-muted)" }}
             >
-              {ref.author && <span>Autor: {ref.author}</span>}
+              {ref.author && <span>{ref.author}</span>}
               {ref.edition && ref.edition !== "Desconhecido" && (
-                <span>Edição: {ref.edition}</span>
+                <span>Ed. {ref.edition}</span>
               )}
               {ref.pages && ref.pages.length > 0 && (
-                <span>Páginas digitais: {ref.pages.join(", ")}</span>
+                <span>pp. digitais {ref.pages.join(", ")}</span>
               )}
               {ref.printedPages && ref.printedPages.length > 0 && (
-                <span>Páginas impressas: {ref.printedPages.join(", ")}</span>
+                <span>pp. impressas {ref.printedPages.join(", ")}</span>
               )}
-              {ref.section && <span>Seção: {ref.section}</span>}
+              {ref.section && <span>{ref.section}</span>}
               {ref.consultationDate && (
                 <span>Consulta: {ref.consultationDate}</span>
               )}
@@ -132,11 +125,10 @@ export function BibliographicReferences({
                 href={ref.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 inline-flex items-center gap-1 text-xs underline"
-                style={{ color: "var(--color-liturgical)" }}
+                className="veritas-editorial-link mt-2 inline-flex items-center gap-1 text-xs"
               >
-                Consultar fonte oficial externa
-                <ExternalLink className="h-3 w-3" />
+                <span>Consultar fonte oficial externa</span>
+                <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
               </a>
             )}
           </li>
@@ -145,7 +137,7 @@ export function BibliographicReferences({
 
       {editorialNote && (
         <p
-          className="mt-3 text-xs leading-relaxed"
+          className="text-xs leading-relaxed opacity-80"
           style={{ color: "var(--color-text-muted)" }}
         >
           {editorialNote}
