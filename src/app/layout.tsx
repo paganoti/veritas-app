@@ -1,43 +1,12 @@
 import type { Metadata } from "next";
-import {
-  Cinzel,
-  Cormorant_Garamond,
-  Inter,
-  Source_Serif_4,
-} from "next/font/google";
 import "./globals.css";
 import { resolveLiturgicalDay } from "@/services/liturgical-calendar";
 import { getCurrentUserContext } from "@/lib/supabase/server";
 import { VeritasProvider } from "@/components/providers/veritas-provider";
 import { AppShell } from "@/components/layout/app-shell";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
-
-const sourceSerif = Source_Serif_4({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-source-serif",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-inter",
-  display: "swap",
-});
+const GOOGLE_FONTS_HREF =
+  "https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Source+Serif+4:wght@400;500;600&display=swap";
 
 export const metadata: Metadata = {
   title: {
@@ -66,9 +35,17 @@ export default async function RootLayout({
       data-liturgical-adapt="true"
       data-liturgical-color={liturgy.colorKey}
       data-font-scale="normal"
-      className={`${cormorant.variable} ${cinzel.variable} ${sourceSerif.variable} ${inter.variable}`}
       suppressHydrationWarning
     >
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="stylesheet" href={GOOGLE_FONTS_HREF} />
+      </head>
       <body className="min-h-screen antialiased">
         <VeritasProvider
           initialLiturgicalColor={liturgy.colorKey}
