@@ -123,7 +123,6 @@ export function MonthlyDevotionCard({
                 textAnchor="middle"
                 fill="var(--color-liturgical)"
                 style={{
-                  fontFamily: "var(--font-cormorant)",
                   fontSize: monthly.medalMonogram.length > 3 ? "22px" : "30px",
                   fontWeight: 600,
                 }}
@@ -137,7 +136,6 @@ export function MonthlyDevotionCard({
                 textAnchor="middle"
                 fill="var(--color-text-muted)"
                 style={{
-                  fontFamily: "var(--font-inter)",
                   fontSize: "6.5px",
                   letterSpacing: "0.14em",
                 }}

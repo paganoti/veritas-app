@@ -1,5 +1,47 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/instrument-sans/latin-ext-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/instrument-sans/latin-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/instrument-sans/latin-ext-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/instrument-sans/latin-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme inline {
+  --font-sans: var(--font-instrument-sans);
+  --font-serif: var(--font-instrument-sans);
+  --font-mono: var(--font-instrument-sans);
+}
+
 /* ============================================================================
    VERITAS — Sistema Visual Editorial & Museu de Arte Sacra
    75% Museu de Arte Sacra (Marfim, Pergaminho, Ouro Envelhecido, Vinho, Carvão)
@@ -28,11 +70,7 @@
 
   --reading-scale: 1;
 
-  /* Tipografia Editorial de Museu */
-  --font-cormorant: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-  --font-cinzel: "Cormorant Garamond", Georgia, serif;
-  --font-source-serif: "Source Serif 4", Georgia, serif;
-  --font-inter: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-instrument-sans: "Instrument Sans", system-ui, sans-serif;
 }
 
 :root[data-theme="dark"] {
@@ -169,25 +207,21 @@ html,
 body {
   background-color: var(--color-background);
   color: var(--color-text);
-  font-family: var(--font-inter);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  font-family: var(--font-instrument-sans);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
 .font-editorial {
-  font-family: var(--font-cormorant);
   letter-spacing: -0.015em;
 }
 
 .font-ceremonial {
-  font-family: var(--font-cormorant);
   letter-spacing: 0.16em;
 }
 
 .font-reading {
-  font-family: var(--font-source-serif);
   font-size: calc(1.02rem * var(--reading-scale));
   line-height: 1.82;
 }
@@ -222,7 +256,6 @@ body {
 }
 
 .veritas-eyebrow {
-  font-family: var(--font-inter);
   font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.14em;
@@ -242,7 +275,6 @@ body {
   color: var(--color-liturgical-on);
   border: 1px solid var(--color-liturgical);
   border-radius: 0.75rem;
-  font-family: var(--font-inter);
   font-weight: 500;
   min-height: 44px;
   cursor: pointer;
@@ -270,7 +302,6 @@ body {
   color: var(--color-text);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
-  font-family: var(--font-inter);
   font-weight: 500;
   min-height: 44px;
   cursor: pointer;
@@ -297,7 +328,6 @@ body {
   color: var(--color-text-muted);
   border: 1px solid transparent;
   border-radius: 0.625rem;
-  font-family: var(--font-inter);
   font-weight: 500;
   min-height: 40px;
   cursor: pointer;
@@ -320,7 +350,6 @@ body {
   color: var(--color-text);
   border: 1px solid var(--color-border);
   border-radius: 0.875rem;
-  font-family: var(--font-inter);
   min-height: 48px;
   cursor: pointer;
   box-shadow: 0 1px 2px rgba(31, 28, 25, 0.025);
