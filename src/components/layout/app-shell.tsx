@@ -72,11 +72,18 @@ export function AppShell({
   liturgy: LiturgicalDayInfo;
 }) {
   const pathname = usePathname();
-  const { preferences, resolvedTheme, updatePreferences, authUser } =
+  const { preferences, resolvedTheme, updatePreferences, authUser, focusMode, setFocusMode } =
     useVeritas();
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+
+  // Garante saída automática do modo de concentração ao trocar de rota
+  useEffect(() => {
+    if (!pathname.startsWith("/exame-de-consciencia") && focusMode) {
+      setFocusMode(false);
+    }
+  }, [pathname, focusMode, setFocusMode]);
 
   // Atalho Ctrl+K / Cmd+K para busca global
   useEffect(() => {
@@ -106,7 +113,8 @@ export function AppShell({
 
   return (
     <div className="flex min-h-screen w-full overflow-x-clip">
-      {/* Sidebar Desktop silenciosa, fina e integrada ao plano editorial */}
+      {/* Sidebar Desktop silenciosa, fina e integrada ao plano editorial (recolhida no modo de concentração) */}
+      {!focusMode && (
       <aside
         aria-label="Navegação principal"
         className={cn(
@@ -304,6 +312,7 @@ export function AppShell({
           </Link>
         </div>
       </aside>
+      )}
 
       {/* Drawer Mobile */}
       {mobileOpen && (
@@ -384,7 +393,7 @@ export function AppShell({
 
       {/* Área Principal Editorial */}
       <div className="flex min-w-0 flex-1 flex-col">
-        {/* Cabeçalho silencioso de galeria */}
+        {/* Cabeçalho silencioso de galeria (reduzido no modo de concentração) */}
         <header
           className="sticky top-0 z-30 flex h-14 items-center justify-between gap-4 border-b px-5 backdrop-blur-md sm:px-8 lg:px-12"
           style={{
@@ -396,66 +405,87 @@ export function AppShell({
           }}
         >
           <div className="flex min-w-0 items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileOpen(true)}
-              className="-ml-1 p-1.5 opacity-80 lg:hidden"
-              aria-label="Abrir menu de navegação"
-            >
-              <Menu className="h-4 w-4" strokeWidth={1.5} />
-            </button>
+            {!focusMode && (
+              <button
+                type="button"
+                onClick={() => setMobileOpen(true)}
+                className="-ml-1 p-1.5 opacity-80 lg:hidden"
+                aria-label="Abrir menu de navegação"
+              >
+                <Menu className="h-4 w-4" strokeWidth={1.5} />
+              </button>
+            )}
 
-            {/* Placa litúrgica discreta — sem pill pesada */}
-            <div className="flex min-w-0 items-center gap-2.5 text-[11px] tracking-[0.06em]">
-              <span
-                className="h-1.5 w-1.5 shrink-0 rounded-full"
-                style={{ backgroundColor: "var(--color-liturgical)" }}
-              />
-              <span
-                className="truncate font-medium tracking-[0.12em] uppercase"
-                style={{ color: "var(--color-liturgical)" }}
-              >
-                {liturgy.seasonName}
-              </span>
-              <span
-                className="hidden opacity-35 sm:inline"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                /
-              </span>
-              <span
-                className="hidden truncate capitalize sm:inline"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                {liturgy.formattedDate}
-              </span>
-            </div>
+            {focusMode ? (
+              <div className="flex items-center gap-3 text-xs">
+                <span className="font-editorial text-sm tracking-[0.24em]">
+                  VERITAS
+                </span>
+                <span className="opacity-30">·</span>
+                <span
+                  className="text-[11px] tracking-[0.14em] uppercase"
+                  style={{ color: "var(--color-liturgical)" }}
+                >
+                  Modo de Concentração
+                </span>
+              </div>
+            ) : (
+              /* Placa litúrgica discreta — sem pill pesada */
+              <div className="flex min-w-0 items-center gap-2.5 text-[11px] tracking-[0.06em]">
+                <span
+                  className="h-1.5 w-1.5 shrink-0 rounded-full"
+                  style={{ backgroundColor: "var(--color-liturgical)" }}
+                />
+                <span
+                  className="truncate font-medium tracking-[0.12em] uppercase"
+                  style={{ color: "var(--color-liturgical)" }}
+                >
+                  {liturgy.seasonName}
+                </span>
+                <span
+                  className="hidden opacity-35 sm:inline"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  /
+                </span>
+                <span
+                  className="hidden truncate capitalize sm:inline"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  {liturgy.formattedDate}
+                </span>
+              </div>
+            )}
           </div>
 
           <div className="flex items-center gap-4">
-            {/* Busca silenciosa sem caixa pesada */}
-            <button
-              type="button"
-              onClick={() => setSearchOpen(true)}
-              className="flex items-center gap-2 text-xs transition-opacity hover:opacity-100"
-              style={{ color: "var(--color-text-muted)" }}
-              aria-label="Abrir busca global"
-            >
-              <Search className="h-3.5 w-3.5" strokeWidth={1.5} />
-              <span className="hidden md:inline">Pesquisar no acervo</span>
-              <kbd
-                className="hidden text-[10px] tracking-wider opacity-60 md:inline"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Ctrl K
-              </kbd>
-            </button>
+            {!focusMode && (
+              <>
+                {/* Busca silenciosa sem caixa pesada */}
+                <button
+                  type="button"
+                  onClick={() => setSearchOpen(true)}
+                  className="flex items-center gap-2 text-xs transition-opacity hover:opacity-100"
+                  style={{ color: "var(--color-text-muted)" }}
+                  aria-label="Abrir busca global"
+                >
+                  <Search className="h-3.5 w-3.5" strokeWidth={1.5} />
+                  <span className="hidden md:inline">Pesquisar no acervo</span>
+                  <kbd
+                    className="hidden text-[10px] tracking-wider opacity-60 md:inline"
+                    style={{ color: "var(--color-text-muted)" }}
+                  >
+                    Ctrl K
+                  </kbd>
+                </button>
 
-            <span
-              className="h-3.5 w-px opacity-25"
-              style={{ backgroundColor: "var(--color-text-muted)" }}
-              aria-hidden="true"
-            />
+                <span
+                  className="h-3.5 w-px opacity-25"
+                  style={{ backgroundColor: "var(--color-text-muted)" }}
+                  aria-hidden="true"
+                />
+              </>
+            )}
 
             {/* Alternância silenciosa Claro/Escuro */}
             <button
@@ -484,34 +514,50 @@ export function AppShell({
               )}
             </button>
 
-            {/* Perfil discreto */}
-            <Link
-              href={authUser ? "/configuracoes" : "/auth/login"}
-              className="flex items-center gap-2 text-xs transition-opacity hover:opacity-80"
-              aria-label="Perfil e conta"
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={preferences.customAvatarDataUrl || currentAvatar.image_path}
-                alt={preferences.displayName}
-                className="h-6 w-6 rounded-full object-cover"
-              />
-              <span
-                className="hidden sm:inline"
-                style={{ color: "var(--color-text-muted)" }}
+            {focusMode ? (
+              <Link
+                href="/inicio"
+                onClick={() => setFocusMode(false)}
+                className="veritas-editorial-link text-xs"
               >
-                {authUser ? preferences.displayName : "Entrar"}
-              </span>
-            </Link>
+                Sair do exame
+              </Link>
+            ) : (
+              /* Perfil discreto */
+              <Link
+                href={authUser ? "/configuracoes" : "/auth/login"}
+                className="flex items-center gap-2 text-xs transition-opacity hover:opacity-80"
+                aria-label="Perfil e conta"
+              >
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={preferences.customAvatarDataUrl || currentAvatar.image_path}
+                  alt={preferences.displayName}
+                  className="h-6 w-6 rounded-full object-cover"
+                />
+                <span
+                  className="hidden sm:inline"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  {authUser ? preferences.displayName : "Entrar"}
+                </span>
+              </Link>
+            )}
           </div>
         </header>
 
         {/* Conteúdo com amplo respiro editorial */}
-        <main className="mx-auto w-full max-w-[1120px] flex-1 px-5 py-9 sm:px-8 lg:px-12 lg:py-14">
+        <main
+          className={cn(
+            "mx-auto w-full flex-1 px-5 py-9 sm:px-8 lg:px-12 lg:py-14",
+            focusMode ? "max-w-[780px]" : "max-w-[1120px]"
+          )}
+        >
           {children}
         </main>
 
-        {/* Colofão editorial sóbrio */}
+        {/* Colofão editorial sóbrio (oculto no modo de concentração) */}
+        {!focusMode && (
         <footer
           className="border-t px-5 py-8 text-[11px] sm:px-8 lg:px-12"
           style={{
@@ -550,6 +596,7 @@ export function AppShell({
             </div>
           </div>
         </footer>
+        )}
       </div>
 
       <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />

@@ -103,6 +103,8 @@ const DEFAULT_STATE: PersistedState = {
 interface VeritasContextValue {
   hydrated: boolean;
   supabaseConfigured: boolean;
+  focusMode: boolean;
+  setFocusMode: (active: boolean) => void;
   authUser: {
     id: string;
     email: string;
@@ -168,6 +170,8 @@ export function VeritasProvider({
   }));
   const [hydrated, setHydrated] = useState(false);
   const [systemDark, setSystemDark] = useState(false);
+  // Estado estritamente efêmero em memória (nunca persistido) para o Modo de Concentração
+  const [focusMode, setFocusMode] = useState(false);
 
   useEffect(() => {
     try {
@@ -478,6 +482,8 @@ export function VeritasProvider({
     () => ({
       hydrated,
       supabaseConfigured,
+      focusMode,
+      setFocusMode,
       authUser: initialAuthUser,
       liveLiturgicalColor: initialLiturgicalColor,
       effectiveLiturgicalColor,
@@ -509,6 +515,7 @@ export function VeritasProvider({
     [
       hydrated,
       supabaseConfigured,
+      focusMode,
       initialAuthUser,
       initialLiturgicalColor,
       effectiveLiturgicalColor,

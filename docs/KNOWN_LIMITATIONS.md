@@ -11,8 +11,9 @@ Seguindo o compromisso de transparência técnica e fidelidade documental, regis
 3. **Palavra do Dia (Lecionário CNBB) e Liturgia das Horas:**
    - O calendário litúrgico calcula automaticamente tempos, cores, solenidades móveis (Páscoa, Pentecostes, Corpus Christi, Advento) e festas brasileiras documentadas (N. Sra. Aparecida, Anchieta, Frei Galvão, Santa Dulce).
    - Os textos integrais do Lecionário Oficial e da Liturgia das Horas exigem licenciamento da CNBB; por isso, o Veritas não inventa leituras nem improvisa textos oficiais, oferecendo estrutura de orientação e links oficiais (`vatican.va` e `cancaonova.com`).
-4. **Código-fonte do Confessio (`confessio-pure-path.base44.app`):**
-   - Não havia código-fonte local do Confessio no ambiente; a experiência foi reconstruída de forma fiel, privada e fundamentada em `veritas-research/examination/foundations.jsonl` sem afirmar migração literal de código externo.
+4. **Código-fonte e gravação do Confessio (`confessio-pure-path.base44.app`):**
+   - Não havia código-fonte local nem arquivo de gravação de tela do Confessio presente no diretório do projeto; por isso, eventuais microinterações visuais ou textos literais exclusivos da gravação que não constavam na especificação escrita não puderam ser inspecionados diretamente.
+   - Toda a jornada em 8 etapas, as 5 modalidades, a adaptação por momento de vida, o sistema de respostas sem pontuação moral, o Modo de Concentração e a privacidade estritamente em memória foram implementados fielmente a partir da especificação e fundamentados nos documentos verificados de `veritas-research/examination/foundations.jsonl` e do acervo do Veritas, sem afirmar reprodução literal de código externo.
 5. **106 PDFs escaneados + 2 PDFs com codificação PUA (`DOC-0411`, `DOC-0475`):**
    - Permanecem catalogados na Biblioteca com metadados completos, aguardando execução futura de OCR seletivo.
 6. **Persistência de leituras de produção exclusivamente via Supabase:**

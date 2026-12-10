@@ -1,1380 +1,1739 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
+  ArrowUpRight,
   BookOpen,
   Check,
-  ChevronRight,
+  ChevronDown,
+  ChevronUp,
   Eraser,
-  HeartHandshake,
+  Eye,
+  EyeOff,
   Lock,
-  ScrollText,
-  ShieldCheck,
+  Maximize2,
+  Minimize2,
+  RotateCcw,
   SkipForward,
-  Sparkles,
 } from "lucide-react";
 import type { ExaminationFoundation } from "@/types/veritas";
+import { useVeritas } from "@/components/providers/veritas-provider";
 import {
   BibliographicReferences,
   type ReferenceItemProps,
 } from "@/components/ui/bibliographic-references";
+import {
+  CLOSING_ACT_OF_CONTRITION,
+  CONFESSION_GUIDE_STEPS,
+  INTENTION_OPTIONS,
+  LIFE_STAGE_OPTIONS,
+  MODALITY_OPTIONS,
+  NEUTRAL_RESPONSE_OPTIONS,
+  PREPARATORY_PRAYER,
+  PRIMARY_RESPONSE_OPTIONS,
+  VERITAS_DEEPENING_LINKS,
+  getNextSectionIndex,
+  getQuestionsForSession,
+  type ExaminationIntentionId,
+  type ExaminationModalityId,
+  type LifeStageId,
+  type ResolvedExaminationQuestion,
+} from "@/features/examination/examination-data";
 import { cn } from "@/lib/utils";
 
-type ExamPhase = "intro" | "preparacao" | "exame" | "encerramento";
+type ExamStage =
+  | "intencao"
+  | "modalidade"
+  | "perfil"
+  | "oracao"
+  | "exame"
+  | "revisao"
+  | "encerramento"
+  | "orientacoes";
 
-interface ExaminationQuestion {
-  id: string;
-  categoryId: string;
-  label: string;
-  prompt: string;
-  scriptureHint?: string;
+interface ExaminationClientProps {
+  foundations: ExaminationFoundation[];
+  references: ReferenceItemProps[];
 }
-
-interface ExaminationCategory {
-  id: string;
-  title: string;
-  shortTitle: string;
-  subtitle: string;
-  foundationId: string;
-  questions: ExaminationQuestion[];
-}
-
-const EXAMINATION_CATEGORIES: ExaminationCategory[] = [
-  {
-    id: "dez-mandamentos",
-    title: "Dez Mandamentos",
-    shortTitle: "Mandamentos",
-    subtitle:
-      "Revisão de vida à luz da Lei de Deus e dos preceitos da Igreja (Ex 20,1-17; Mt 22,37-40; CIC Parte III).",
-    foundationId: "EXM-003",
-    questions: [
-      {
-        id: "dm-1",
-        categoryId: "dez-mandamentos",
-        label: "1º Mandamento — Amar a Deus sobre todas as coisas",
-        prompt:
-          "Coloquei Deus em primeiro lugar nas minhas escolhas, ou deixei que bens materiais, opiniões alheias, superstições ou o apego a mim mesmo ocupassem esse lugar?",
-        scriptureHint: "Dt 6,5",
-      },
-      {
-        id: "dm-2",
-        categoryId: "dez-mandamentos",
-        label: "2º Mandamento — Não tomar o santo nome de Deus em vão",
-        prompt:
-          "Tratei com reverência o nome de Deus, da Virgem Maria e dos santos, evitando blasfêmias, juramentos levianos ou promessas feitas sem seriedade?",
-        scriptureHint: "Ex 20,7",
-      },
-      {
-        id: "dm-3",
-        categoryId: "dez-mandamentos",
-        label: "3º Mandamento — Guardar domingos e festas de guarda",
-        prompt:
-          "Participei com atenção e devoção da Santa Missa aos domingos e dias santos de guarda, reservando o Dia do Senhor para o culto a Deus, a família e o descanso digno?",
-        scriptureHint: "CIC §§2180–2185",
-      },
-      {
-        id: "dm-4",
-        categoryId: "dez-mandamentos",
-        label: "4º Mandamento — Honrar pai e mãe",
-        prompt:
-          "Tratei meus pais, familiares e legítimas autoridades com gratidão, respeito, paciência e solicitude, especialmente nas suas necessidades?",
-        scriptureHint: "Ef 6,1-3",
-      },
-      {
-        id: "dm-5",
-        categoryId: "dez-mandamentos",
-        label: "5º Mandamento — Não matar",
-        prompt:
-          "Respeitei a vida humana, a dignidade corporal e espiritual minha e dos outros, evitando agressões, ódio persistente, desprezo, escândalo ou descuido imprudente com a saúde?",
-        scriptureHint: "Mt 5,21-24",
-      },
-      {
-        id: "dm-6",
-        categoryId: "dez-mandamentos",
-        label: "6º e 9º Mandamentos — Pureza de corpo e coração",
-        prompt:
-          "Guardei a castidade segundo o meu estado de vida, cuidando dos olhos, dos pensamentos, das leituras e dos meios digitais para amar as pessoas sem instrumentalizá-las?",
-        scriptureHint: "Mt 5,8",
-      },
-      {
-        id: "dm-7",
-        categoryId: "dez-mandamentos",
-        label: "7º e 10º Mandamentos — Justiça e desprendimento",
-        prompt:
-          "Fui honesto nos bens, no trabalho, nos compromissos assumidos e na restituição do que não me pertence, evitando cobiça ou inveja do que é do outro?",
-        scriptureHint: "CIC §§2401–2414",
-      },
-      {
-        id: "dm-8",
-        categoryId: "dez-mandamentos",
-        label: "8º Mandamento — Verdade e boa fama",
-        prompt:
-          "Falei a verdade com caridade, evitando mentiras, juízos precipitados, maledicências, fofocas ou palavras que ferissem a reputação de alguém?",
-        scriptureHint: "Ef 4,25",
-      },
-    ],
-  },
-  {
-    id: "virtudes",
-    title: "Virtudes Teologais e Cardeais",
-    shortTitle: "Virtudes",
-    subtitle:
-      "Crescimento na Fé, Esperança, Caridade, Prudência, Justiça, Fortaleza e Temperança (CIC §§1803–1832).",
-    foundationId: "EXM-004",
-    questions: [
-      {
-        id: "vir-1",
-        categoryId: "virtudes",
-        label: "Fé, Esperança e Caridade",
-        prompt:
-          "Busquei alimentar minha fé pelo estudo e pela oração, confiei na providência divina nas dificuldades e procurei amar a Deus e ao próximo com gestos concretos?",
-        scriptureHint: "1Cor 13,13",
-      },
-      {
-        id: "vir-2",
-        categoryId: "virtudes",
-        label: "Prudência e discernimento",
-        prompt:
-          "Refleti diante de Deus antes de tomar decisões importantes, buscando conselho reto em vez de agir por impulso ou precipitação?",
-        scriptureHint: "Pr 14,15",
-      },
-      {
-        id: "vir-3",
-        categoryId: "virtudes",
-        label: "Justiça e equidade",
-        prompt:
-          "Procurei dar a cada pessoa o que lhe é devido em respeito, reconhecimento, salário, tempo e verdade, sem favoritismos injustos?",
-        scriptureHint: "Mq 6,8",
-      },
-      {
-        id: "vir-4",
-        categoryId: "virtudes",
-        label: "Fortaleza e constância",
-        prompt:
-          "Mantive firmeza serena na prática do bem diante do cansaço, do respeito humano ou das contrariedades cotidianas?",
-        scriptureHint: "Js 1,9",
-      },
-      {
-        id: "vir-5",
-        categoryId: "virtudes",
-        label: "Temperança e domínio de si",
-        prompt:
-          "Exerci equilíbrio no descanso, na alimentação, no uso de telas e nos prazeres legítimos, preservando a liberdade interior?",
-        scriptureHint: "Gl 5,22-23",
-      },
-    ],
-  },
-  {
-    id: "pecados-capitais",
-    title: "Pecados Capitais",
-    shortTitle: "Pecados Capitais",
-    subtitle:
-      "Reconhecimento sereno das inclinações do coração para cultivar as virtudes opostas (Gl 5,19-23).",
-    foundationId: "EXM-004",
-    questions: [
-      {
-        id: "pc-1",
-        categoryId: "pecados-capitais",
-        label: "Soberba (oposta à humildade)",
-        prompt:
-          "Busquei excessivamente elogios, tive dificuldade em reconhecer meus erros, ou olhei os outros com superioridade?",
-        scriptureHint: "Tg 4,6",
-      },
-      {
-        id: "pc-2",
-        categoryId: "pecados-capitais",
-        label: "Avareza (oposta à generosidade)",
-        prompt:
-          "Apeguei-me de modo desordenado ao dinheiro ou aos bens materiais, fechando o coração à partilha com quem necessita?",
-        scriptureHint: "Lc 12,15",
-      },
-      {
-        id: "pc-3",
-        categoryId: "pecados-capitais",
-        label: "Luxúria (oposta à castidade)",
-        prompt:
-          "Consenti em desejos, imagens ou hábitos desordenados que enfraquecem a pureza do olhar e o respeito pela dignidade humana?",
-        scriptureHint: "1Ts 4,3-4",
-      },
-      {
-        id: "pc-4",
-        categoryId: "pecados-capitais",
-        label: "Ira (oposta à mansidão)",
-        prompt:
-          "Deixei-me dominar por impaciência, explosões de raiva, respostas ásperas ou ressentimentos guardados no coração?",
-        scriptureHint: "Ef 4,26",
-      },
-      {
-        id: "pc-5",
-        categoryId: "pecados-capitais",
-        label: "Gula (oposta à temperança)",
-        prompt:
-          "Cedí com frequência ao excesso na comida, na bebida ou na busca desregrada de conforto, esquecendo a sobriedade cristã?",
-        scriptureHint: "1Cor 9,25",
-      },
-      {
-        id: "pc-6",
-        categoryId: "pecados-capitais",
-        label: "Inveja (oposta à caridade fraterna)",
-        prompt:
-          "Entristeci-me com o bem, o talento ou a alegria dos outros, em vez de dar graças a Deus pelas bênçãos que Ele concede a cada pessoa?",
-        scriptureHint: "Rm 12,15",
-      },
-      {
-        id: "pc-7",
-        categoryId: "pecados-capitais",
-        label: "Preguiça / Acídia (oposta à diligência)",
-        prompt:
-          "Adiei por comodismo meus deveres espirituais ou cotidianos, permitindo que o desânimo ou a distração esfriassem meu amor a Deus?",
-        scriptureHint: "Rm 12,11",
-      },
-    ],
-  },
-  {
-    id: "relacionamento-com-deus",
-    title: "Relacionamento com Deus",
-    shortTitle: "Com Deus",
-    subtitle:
-      "Intimidade filial na oração, escuta da Palavra e vida sacramental.",
-    foundationId: "EXM-001",
-    questions: [
-      {
-        id: "rd-1",
-        categoryId: "relacionamento-com-deus",
-        label: "Vida de oração cotidiana",
-        prompt:
-          "Reservei momentos sinceros de oração diária — ao acordar, durante o dia e à noite — ou deixei a pressa sufocar o diálogo com Deus?",
-        scriptureHint: "Lc 18,1",
-      },
-      {
-        id: "rd-2",
-        categoryId: "relacionamento-com-deus",
-        label: "Vida sacramental e Eucaristia",
-        prompt:
-          "Aproximei-me da Eucaristia e da Confissão com preparação, gratidão e desejo sincero de conversão?",
-        scriptureHint: "1Cor 11,28",
-      },
-      {
-        id: "rd-3",
-        categoryId: "relacionamento-com-deus",
-        label: "Confiança na Misericórdia",
-        prompt:
-          "Nas quedas e fragilidades, recorri humildemente à misericórdia de Deus ou me deixei paralisar pelo desânimo e pela desconfiança?",
-        scriptureHint: "Sl 51(50),19",
-      },
-    ],
-  },
-  {
-    id: "relacionamento-com-proximo",
-    title: "Relacionamento com o Próximo",
-    shortTitle: "Com o Próximo",
-    subtitle:
-      "Caridade concreta na família, nas amizades, na comunidade e no perdão.",
-    foundationId: "EXM-005",
-    questions: [
-      {
-        id: "rp-1",
-        categoryId: "relacionamento-com-proximo",
-        label: "Convivência familiar e fraterna",
-        prompt:
-          "Cultivei a escuta atenta, a gentileza e o serviço discreto em casa e nos ambientes onde convivo diariamente?",
-        scriptureHint: "Cl 3,12-14",
-      },
-      {
-        id: "rp-2",
-        categoryId: "relacionamento-com-proximo",
-        label: "Perdão e reconciliação",
-        prompt:
-          "Alimentei mágoas, recusei o perdão ou deixei de pedir desculpas quando reconheci ter magoado alguém?",
-        scriptureHint: "Mt 6,14-15",
-      },
-      {
-        id: "rp-3",
-        categoryId: "relacionamento-com-proximo",
-        label: "Caridade nas palavras",
-        prompt:
-          "Minhas conversas presenciais e nas redes sociais edificaram a paz e a verdade, ou espalharam ironia ferina, divisão ou julgamento apressado?",
-        scriptureHint: "Ef 4,29",
-      },
-    ],
-  },
-  {
-    id: "responsabilidades-pessoais",
-    title: "Responsabilidades Pessoais",
-    shortTitle: "Deveres",
-    subtitle:
-      "Fidelidade aos deveres de estado, trabalho, estudos e administração do tempo (EXM-006).",
-    foundationId: "EXM-006",
-    questions: [
-      {
-        id: "res-1",
-        categoryId: "responsabilidades-pessoais",
-        label: "Deveres de estado, trabalho e estudo",
-        prompt:
-          "Cumpri com zelo, honestidade e espírito de serviço as responsabilidades próprias do meu estado de vida, profissão ou estudos?",
-        scriptureHint: "Cl 3,23",
-      },
-      {
-        id: "res-2",
-        categoryId: "responsabilidades-pessoais",
-        label: "Uso do tempo e atenção",
-        prompt:
-          "Desperdicei tempo em distrações excessivas deixando em segundo plano pessoas que dependem de mim ou compromissos assumidos?",
-        scriptureHint: "Ef 5,15-16",
-      },
-      {
-        id: "res-3",
-        categoryId: "responsabilidades-pessoais",
-        label: "Sobriedade e cuidado com o que me foi confiado",
-        prompt:
-          "Administrei com responsabilidade os bens, a saúde e os talentos recebidos de Deus, sem negligência nem egoísmo?",
-        scriptureHint: "Lc 16,10",
-      },
-    ],
-  },
-  {
-    id: "obras-de-misericordia",
-    title: "Obras de Misericórdia",
-    shortTitle: "Misericórdia",
-    subtitle:
-      "Exame das omissões de caridade segundo as obras corporais e espirituais (Mt 25,31-46; Tg 2,14-17).",
-    foundationId: "EXM-005",
-    questions: [
-      {
-        id: "om-1",
-        categoryId: "obras-de-misericordia",
-        label: "Obras de Misericórdia Corporais",
-        prompt:
-          "Estive atento às necessidades concretas dos pobres, enfermos, idosos ou aflitos ao meu alcance — oferecendo alimento, amparo, visita ou esmola segundo minhas possibilidades?",
-        scriptureHint: "Mt 25,35-40",
-      },
-      {
-        id: "om-2",
-        categoryId: "obras-de-misericordia",
-        label: "Obras de Misericórdia Espirituais",
-        prompt:
-          "Procurei consolar quem sofria, suportar com paciência as fragilidades alheias, aconselhar com prudência quando solicitado e rezar pelos vivos e pelos falecidos?",
-        scriptureHint: "Gl 6,2",
-      },
-      {
-        id: "om-3",
-        categoryId: "obras-de-misericordia",
-        label: "Pecados por omissão",
-        prompt:
-          "Deixei de fazer um bem claro que estava ao meu alcance por indiferença, medo de me incomodar ou falta de compaixão?",
-        scriptureHint: "Tg 4,17",
-      },
-    ],
-  },
-];
-
-const ALL_QUESTIONS: ExaminationQuestion[] = EXAMINATION_CATEGORIES.flatMap(
-  (c) => c.questions
-);
 
 export function ExaminationClient({
   foundations,
   references,
-}: {
-  foundations: ExaminationFoundation[];
-  references: ReferenceItemProps[];
-}) {
-  // PRIVACIDADE ABSOLUTA: todo estado reflexivo permanece EXCLUSIVAMENTE em memória volátil (useState).
-  // Jamais persistir em localStorage, sessionStorage, cookies, banco, analytics ou console.
-  const [phase, setPhase] = useState<ExamPhase>("intro");
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const [markedIds, setMarkedIds] = useState<Record<string, boolean>>({});
-  const [skippedIds, setSkippedIds] = useState<Record<string, boolean>>({});
-  const [notesById, setNotesById] = useState<Record<string, string>>({});
-  const [clearedNotice, setClearedNotice] = useState(false);
-  const [contritionVariant, setContritionVariant] = useState<
-    "tradicional" | "breve"
-  >("tradicional");
+}: ExaminationClientProps) {
+  const { focusMode, setFocusMode } = useVeritas();
 
-  const currentQuestion = ALL_QUESTIONS[currentIndex] ?? ALL_QUESTIONS[0];
-  const currentCategory = useMemo(
-    () =>
-      EXAMINATION_CATEGORIES.find(
-        (c) => c.id === currentQuestion.categoryId
-      ) ?? EXAMINATION_CATEGORIES[0],
-    [currentQuestion.categoryId]
+  // Estado estritamente efêmero em memória React (NUNCA salvo em banco, storage, URL ou logs)
+  const [stage, setStage] = useState<ExamStage>("intencao");
+  const [intentionId, setIntentionId] = useState<ExaminationIntentionId | null>(
+    null
+  );
+  const [modalityId, setModalityId] = useState<ExaminationModalityId>("rapido");
+  const [lifeStage, setLifeStage] = useState<LifeStageId>("nao-informar");
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [showFoundation, setShowFoundation] = useState(false);
+  const [showReviewEntries, setShowReviewEntries] = useState(false);
+  const [clearedNotice, setClearedNotice] = useState<string | null>(null);
+  const [manualFocusOverride, setManualFocusOverride] = useState<boolean | null>(
+    null
   );
 
-  const hasAnyPersonalInput = useMemo(() => {
-    const anyMarked = Object.values(markedIds).some(Boolean);
-    const anySkipped = Object.values(skippedIds).some(Boolean);
-    const anyNote = Object.values(notesById).some((v) => v.trim().length > 0);
-    return anyMarked || anySkipped || anyNote;
-  }, [markedIds, skippedIds, notesById]);
-
-  const personalItemsForSummary = useMemo(() => {
-    return ALL_QUESTIONS.filter(
-      (q) => markedIds[q.id] || (notesById[q.id] ?? "").trim().length > 0
-    ).map((q) => ({
-      question: q,
-      category:
-        EXAMINATION_CATEGORIES.find((c) => c.id === q.categoryId)?.title ?? "",
-      marked: Boolean(markedIds[q.id]),
-      note: (notesById[q.id] ?? "").trim(),
-    }));
-  }, [markedIds, notesById]);
-
-  const clearAllResponsesNow = () => {
-    setMarkedIds({});
-    setSkippedIds({});
-    setNotesById({});
-    setClearedNotice(true);
-    window.setTimeout(() => setClearedNotice(false), 4500);
-  };
-
-  const toggleMarked = (questionId: string) => {
-    setMarkedIds((prev) => {
-      const next = !prev[questionId];
-      return { ...prev, [questionId]: next };
-    });
-    setSkippedIds((prev) => {
-      if (!prev[questionId]) return prev;
-      const copy = { ...prev };
-      delete copy[questionId];
-      return copy;
-    });
-  };
-
-  const updateNote = (questionId: string, value: string) => {
-    setNotesById((prev) => ({ ...prev, [questionId]: value }));
-  };
-
-  const goNext = () => {
-    if (currentIndex < ALL_QUESTIONS.length - 1) {
-      setCurrentIndex((i) => i + 1);
+  // Ativa o Modo de Concentração automaticamente ao iniciar o exame guiado
+  // e garante limpeza ao sair da etapa ou desmontar a página
+  useEffect(() => {
+    if (stage === "exame") {
+      setFocusMode(manualFocusOverride ?? true);
     } else {
-      setPhase("encerramento");
+      setFocusMode(false);
+      setManualFocusOverride(null);
     }
-  };
+  }, [stage, manualFocusOverride, setFocusMode]);
 
-  const goPrev = () => {
-    if (currentIndex > 0) {
-      setCurrentIndex((i) => i - 1);
-    } else {
-      setPhase("preparacao");
+  useEffect(() => {
+    return () => {
+      setFocusMode(false);
+    };
+  }, [setFocusMode]);
+
+  // Recolhe o bloco de fundamentação ao trocar de pergunta para preservar o silêncio visual
+  useEffect(() => {
+    setShowFoundation(false);
+  }, [currentIndex, modalityId]);
+
+  const selectedIntention = useMemo(
+    () => INTENTION_OPTIONS.find((item) => item.id === intentionId) ?? null,
+    [intentionId]
+  );
+
+  const selectedModality = useMemo(
+    () =>
+      MODALITY_OPTIONS.find((item) => item.id === modalityId) ??
+      MODALITY_OPTIONS[0],
+    [modalityId]
+  );
+
+  const selectedLifeStage = useMemo(
+    () =>
+      LIFE_STAGE_OPTIONS.find((item) => item.id === lifeStage) ??
+      LIFE_STAGE_OPTIONS[LIFE_STAGE_OPTIONS.length - 1],
+    [lifeStage]
+  );
+
+  const questions: ResolvedExaminationQuestion[] = useMemo(
+    () => getQuestionsForSession(modalityId, lifeStage),
+    [modalityId, lifeStage]
+  );
+
+  const safeIndex = Math.min(currentIndex, Math.max(questions.length - 1, 0));
+  const currentQuestion = questions[safeIndex] ?? questions[0];
+
+  const answeredEntries = useMemo(() => {
+    return questions
+      .map((q, index) => ({
+        question: q,
+        index,
+        response: answers[q.id],
+      }))
+      .filter((entry): entry is {
+        question: ResolvedExaminationQuestion;
+        index: number;
+        response: string;
+      } => Boolean(entry.response));
+  }, [questions, answers]);
+
+  const groupedReviewSections = useMemo(() => {
+    const groups: Array<{
+      sectionId: string;
+      sectionTitle: string;
+      entries: Array<{
+        question: ResolvedExaminationQuestion;
+        index: number;
+        response: string;
+      }>;
+    }> = [];
+    for (const entry of answeredEntries) {
+      const last = groups[groups.length - 1];
+      if (last && last.sectionId === entry.question.sectionId) {
+        last.entries.push(entry);
+      } else {
+        groups.push({
+          sectionId: entry.question.sectionId,
+          sectionTitle: entry.question.sectionTitle,
+          entries: [entry],
+        });
+      }
     }
-  };
+    return groups;
+  }, [answeredEntries]);
 
-  const skipCurrent = () => {
-    setSkippedIds((prev) => ({ ...prev, [currentQuestion.id]: true }));
-    goNext();
-  };
+  const nextSectionIndex = useMemo(
+    () => getNextSectionIndex(questions, safeIndex),
+    [questions, safeIndex]
+  );
 
-  const jumpToCategory = (categoryId: string) => {
-    const idx = ALL_QUESTIONS.findIndex((q) => q.categoryId === categoryId);
-    if (idx >= 0) {
-      setCurrentIndex(idx);
-      setPhase("exame");
+  const nextSectionTitle =
+    nextSectionIndex !== null
+      ? questions[nextSectionIndex]?.sectionTitle ?? null
+      : null;
+
+  const scrollToTopQuietly = useCallback(() => {
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
-  };
+  }, []);
 
-  const categoryQuestionIndex = useMemo(() => {
-    const inCat = currentCategory.questions.findIndex(
-      (q) => q.id === currentQuestion.id
+  const clearAllResponses = useCallback(() => {
+    setAnswers({});
+    setShowReviewEntries(false);
+    setClearedNotice(
+      "Todas as respostas desta sessão foram apagadas da memória do navegador."
     );
-    return inCat >= 0 ? inCat + 1 : 1;
-  }, [currentCategory, currentQuestion.id]);
+  }, []);
+
+  const resetFullExamination = useCallback(() => {
+    setAnswers({});
+    setIntentionId(null);
+    setLifeStage("nao-informar");
+    setCurrentIndex(0);
+    setShowFoundation(false);
+    setShowReviewEntries(false);
+    setManualFocusOverride(null);
+    setStage("intencao");
+    setClearedNotice(
+      "Sessão reiniciada. Nenhuma resposta anterior permanece na memória."
+    );
+    scrollToTopQuietly();
+  }, [scrollToTopQuietly]);
+
+  const handleSelectIntention = (id: ExaminationIntentionId) => {
+    setClearedNotice(null);
+    setIntentionId(id);
+    setStage("modalidade");
+    scrollToTopQuietly();
+  };
+
+  const handleSelectModality = (id: ExaminationModalityId) => {
+    setClearedNotice(null);
+    if (id !== modalityId) {
+      setAnswers({});
+      setCurrentIndex(0);
+    }
+    setModalityId(id);
+    setStage("perfil");
+    scrollToTopQuietly();
+  };
+
+  const handleSelectLifeStage = (id: LifeStageId) => {
+    setClearedNotice(null);
+    setLifeStage(id);
+    setStage("oracao");
+    scrollToTopQuietly();
+  };
+
+  const handleStartExam = () => {
+    setClearedNotice(null);
+    setManualFocusOverride(null);
+    setCurrentIndex(0);
+    setStage("exame");
+    scrollToTopQuietly();
+  };
+
+  const handleAnswerSelect = (option: string) => {
+    if (!currentQuestion) return;
+    setClearedNotice(null);
+    setAnswers((prev) => ({
+      ...prev,
+      [currentQuestion.id]: option,
+    }));
+  };
+
+  const handleClearCurrentAnswer = () => {
+    if (!currentQuestion) return;
+    setAnswers((prev) => {
+      if (!(currentQuestion.id in prev)) return prev;
+      const next = { ...prev };
+      delete next[currentQuestion.id];
+      return next;
+    });
+  };
+
+  const handlePrevQuestion = () => {
+    if (safeIndex > 0) {
+      setCurrentIndex(safeIndex - 1);
+      scrollToTopQuietly();
+    } else {
+      setStage("oracao");
+      scrollToTopQuietly();
+    }
+  };
+
+  const handleNextQuestion = () => {
+    if (safeIndex < questions.length - 1) {
+      setCurrentIndex(safeIndex + 1);
+      scrollToTopQuietly();
+    } else {
+      setShowReviewEntries(false);
+      setStage("revisao");
+      scrollToTopQuietly();
+    }
+  };
+
+  const handleSkipSection = () => {
+    if (nextSectionIndex !== null) {
+      setCurrentIndex(nextSectionIndex);
+      scrollToTopQuietly();
+    } else {
+      setShowReviewEntries(false);
+      setStage("revisao");
+      scrollToTopQuietly();
+    }
+  };
+
+  const handleChangeModalityDuringExam = () => {
+    setAnswers({});
+    setCurrentIndex(0);
+    setShowReviewEntries(false);
+    setStage("modalidade");
+    scrollToTopQuietly();
+  };
+
+  const handleProceedToClosing = () => {
+    // Ao encerrar, apaga automaticamente as respostas da memória volátil
+    setAnswers({});
+    setShowReviewEntries(false);
+    setClearedNotice(null);
+    setStage("encerramento");
+    scrollToTopQuietly();
+  };
+
+  const progressPercent =
+    questions.length > 0
+      ? Math.round(((safeIndex + 1) / questions.length) * 100)
+      : 0;
 
   return (
-    <div className="space-y-8">
-      {/* Cabeçalho Contemplativo + Barra Permanente de Privacidade Absoluta */}
-      <section className="veritas-surface rounded-2xl p-6 sm:p-8">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="veritas-liturgical-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-medium">
-              <HeartHandshake className="h-3.5 w-3.5" />
-              Exame de Consciência · Inspirado no Confessio
-            </span>
-            <span
-              className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1"
+    <div className="mx-auto w-full max-w-[720px] space-y-10 pb-8">
+      {/* ====================================================================
+          ETAPA 1 — ESCOLHA DA INTENÇÃO
+         ==================================================================== */}
+      {stage === "intencao" && (
+        <section aria-label="Escolha da intenção" className="space-y-10">
+          <header
+            className="space-y-4 border-b pb-8"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <p
+              className="veritas-eyebrow"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              Exame de Consciência · Recolhimento Privado
+            </p>
+            <h1 className="font-editorial text-4xl font-normal tracking-tight sm:text-5xl">
+              Exame de Consciência
+            </h1>
+            <p
+              className="font-reading text-[15px] leading-relaxed"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Um espaço silencioso de reflexão pessoal à luz da Sagrada
+              Escritura, do Catecismo da Igreja Católica e da tradição pastoral.
+              Nenhuma resposta é salva em banco de dados, enviada pela rede ou
+              associada ao seu perfil.
+            </p>
+          </header>
+
+          {clearedNotice && (
+            <div
+              role="status"
+              className="border-l-2 py-2 pl-4 text-xs"
               style={{
-                borderColor: "var(--color-border)",
+                borderColor: "var(--color-liturgical)",
                 color: "var(--color-text-muted)",
               }}
             >
-              <Lock className="h-3 w-3" />
-              Memória volátil local
-            </span>
-          </div>
-
-          <button
-            type="button"
-            onClick={clearAllResponsesNow}
-            className="veritas-btn-secondary inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium"
-            aria-label="Limpar todas as respostas agora"
-          >
-            <Eraser className="h-3.5 w-3.5" />
-            Limpar todas as respostas agora
-          </button>
-        </div>
-
-        <h1 className="font-editorial mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Exame de Consciência
-        </h1>
-        <p
-          className="font-reading mt-2 max-w-3xl text-base"
-          style={{ color: "var(--color-text-muted)" }}
-        >
-          Um espaço silencioso de sinceridade diante da misericórdia de Deus,
-          preparado para ajudar você a rever sua vida com paz e clareza antes da
-          Confissão sacramental ou no recolhimento da noite.
-        </p>
-
-        {/* Aviso explícito de privacidade absoluta */}
-        <div
-          role="region"
-          aria-label="Aviso de privacidade absoluta"
-          className="mt-5 flex flex-col gap-2 rounded-xl border p-4 sm:flex-row sm:items-start sm:gap-3"
-          style={{
-            borderColor: "var(--color-liturgical-border)",
-            backgroundColor: "var(--color-liturgical-soft)",
-          }}
-        >
-          <ShieldCheck
-            className="mt-0.5 h-5 w-5 shrink-0"
-            style={{ color: "var(--color-liturgical)" }}
-          />
-          <div className="text-xs leading-relaxed sm:text-sm">
-            <p className="font-semibold" style={{ color: "var(--color-text)" }}>
-              Privacidade absoluta garantida
-            </p>
-            <p style={{ color: "var(--color-text-muted)" }}>
-              Suas marcações e anotações existem{" "}
-              <strong>somente na memória temporária desta aba</strong>. Nenhum
-              dado é salvo no navegador (sem localStorage), nem enviado a
-              servidores, bancos de dados, telemetria ou inteligência
-              artificial. Ao fechar a página ou clicar em{" "}
-              <em>&ldquo;Limpar todas as respostas agora&rdquo;</em>, tudo é
-              apagado instantaneamente.
-            </p>
-          </div>
-        </div>
-
-        {clearedNotice && (
-          <div
-            role="status"
-            aria-live="polite"
-            className="mt-3 flex items-center gap-2 rounded-lg border px-3.5 py-2.5 text-xs font-medium"
-            style={{
-              borderColor: "var(--color-liturgical-border)",
-              backgroundColor: "var(--color-background)",
-              color: "var(--color-liturgical)",
-            }}
-          >
-            <Check className="h-4 w-4" />
-            Todas as marcações e anotações desta sessão foram apagadas da
-            memória.
-          </div>
-        )}
-
-        {/* Navegação serena entre etapas */}
-        <nav
-          aria-label="Etapas do Exame de Consciência"
-          className="mt-6 flex flex-wrap gap-2"
-        >
-          {(
-            [
-              { id: "intro", label: "1. Introdução e Sacramento" },
-              { id: "preparacao", label: "2. Oração Preparatória" },
-              { id: "exame", label: "3. Perguntas de Reflexão" },
-              { id: "encerramento", label: "4. Ato de Contrição" },
-            ] as const
-          ).map((step) => {
-            const active = phase === step.id;
-            return (
-              <button
-                key={step.id}
-                type="button"
-                onClick={() => setPhase(step.id)}
-                className={cn(
-                  "rounded-lg px-3.5 py-2 text-xs font-medium transition-colors sm:text-sm",
-                  active ? "veritas-btn-primary" : "veritas-btn-secondary"
-                )}
-                aria-current={active ? "step" : undefined}
-              >
-                {step.label}
-              </button>
-            );
-          })}
-        </nav>
-      </section>
-
-      {/* ETAPA 1: INTRODUÇÃO SERENA E ORIENTAÇÕES SOBRE O SACRAMENTO */}
-      {phase === "intro" && (
-        <div className="space-y-6">
-          <section className="veritas-surface rounded-2xl p-6 sm:p-8">
-            <h2 className="font-editorial text-2xl font-semibold">
-              O Sacramento da Reconciliação: encontro com a Misericórdia
-            </h2>
-            <p
-              className="font-reading mt-3 leading-relaxed"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              Instituído por Cristo ressuscitado ao soprar sobre os Apóstolos (
-              <em>Jo 20,21-23</em>), o Sacramento da Penitência e Reconciliação
-              (CIC §§1422–1498; Código de Direito Canônico, cân. 959–997) não é
-              um tribunal de condenação, mas o abraço do Pai que cura, perdoa e
-              restaura a paz da consciência.
-            </p>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              <div
-                className="rounded-xl border p-4"
-                style={{
-                  borderColor: "var(--color-border)",
-                  backgroundColor: "var(--color-background)",
-                }}
-              >
-                <p
-                  className="font-ceremonial text-xs uppercase tracking-wider"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  Primeiro passo
-                </p>
-                <h3 className="font-editorial mt-1 text-lg font-semibold">
-                  Contrição sincera
-                </h3>
-                <p
-                  className="mt-1.5 text-sm leading-relaxed"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  Dor da alma e rejeição do pecado cometido, unidas ao propósito
-                  humilde e sereno de recomeçar com o auxílio da graça (CIC
-                  §1451).
-                </p>
-              </div>
-
-              <div
-                className="rounded-xl border p-4"
-                style={{
-                  borderColor: "var(--color-border)",
-                  backgroundColor: "var(--color-background)",
-                }}
-              >
-                <p
-                  className="font-ceremonial text-xs uppercase tracking-wider"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  Segundo passo
-                </p>
-                <h3 className="font-editorial mt-1 text-lg font-semibold">
-                  Confissão clara e humilde
-                </h3>
-                <p
-                  className="mt-1.5 text-sm leading-relaxed"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  Dizer os pecados ao sacerdote com simplicidade, sinceridade e
-                  confiança, amparado pelo sigilo sacramental inviolável (CDC
-                  cân. 983).
-                </p>
-              </div>
-
-              <div
-                className="rounded-xl border p-4"
-                style={{
-                  borderColor: "var(--color-border)",
-                  backgroundColor: "var(--color-background)",
-                }}
-              >
-                <p
-                  className="font-ceremonial text-xs uppercase tracking-wider"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  Terceiro passo
-                </p>
-                <h3 className="font-editorial mt-1 text-lg font-semibold">
-                  Satisfação e paz
-                </h3>
-                <p
-                  className="mt-1.5 text-sm leading-relaxed"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  Cumprir a penitência proposta pelo confessor como sinal de
-                  reparação e gratidão, evitando escrúpulos ou ansiedade
-                  excessiva.
-                </p>
-              </div>
+              {clearedNotice}
             </div>
+          )}
 
-            <div
-              className="mt-6 rounded-xl border p-4 text-sm leading-relaxed"
-              style={{
-                borderColor: "var(--color-border)",
-                backgroundColor: "var(--color-surface-elevated)",
-              }}
-            >
-              <p className="font-semibold">Orientação pastoral contra escrúpulos</p>
+          <div className="space-y-6">
+            <div className="space-y-2">
+              <p className="veritas-eyebrow">Etapa 1 de 8 · Intenção</p>
+              <h2 className="font-editorial text-2xl font-normal sm:text-3xl">
+                O que você gostaria de refletir hoje?
+              </h2>
               <p
-                className="mt-1"
+                className="text-xs leading-relaxed"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                O exame de consciência não busca perfeccionismo ansioso nem
-                contabilidade de culpas. O Veritas não atribui pontuações,
-                classificações automáticas de gravidade nem vereditos sobre seu
-                estado espiritual. Em caso de dúvida sobre a confissão, converse
-                diretamente com um sacerdote de confiança.
+                Sua escolha serve apenas para sugerir um caminho inicial — nunca
+                como diagnóstico espiritual. Você poderá selecionar qualquer
+                modalidade na etapa seguinte.
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => setPhase("preparacao")}
-                className="veritas-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-medium"
-              >
-                Iniciar com a oração preparatória
-                <ArrowRight className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => setPhase("exame")}
-                className="veritas-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-medium"
-              >
-                Ir direto às perguntas por categoria
-              </button>
+            <div
+              className="divide-y border-y"
+              style={{ borderColor: "var(--color-hairline)" }}
+            >
+              {INTENTION_OPTIONS.map((option) => {
+                const isSelected = intentionId === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    onClick={() => handleSelectIntention(option.id)}
+                    className={cn(
+                      "group flex w-full items-center justify-between gap-4 py-4 text-left transition-colors sm:py-5"
+                    )}
+                    style={{
+                      borderColor: "var(--color-hairline)",
+                      backgroundColor: isSelected
+                        ? "var(--color-liturgical-soft)"
+                        : "transparent",
+                    }}
+                  >
+                    <div className="min-w-0 space-y-1">
+                      <p className="font-editorial text-xl font-normal leading-snug transition-colors group-hover:text-[var(--color-liturgical)] sm:text-2xl">
+                        {option.label}
+                      </p>
+                      <p
+                        className="text-xs leading-relaxed"
+                        style={{ color: "var(--color-text-muted)" }}
+                      >
+                        {option.caption}
+                      </p>
+                    </div>
+                    <ArrowRight
+                      className="h-4 w-4 shrink-0 opacity-45 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                      style={{ color: "var(--color-liturgical)" }}
+                      strokeWidth={1.5}
+                    />
+                  </button>
+                );
+              })}
             </div>
-          </section>
+          </div>
 
-          {/* Visão geral das 7 categorias */}
-          <section className="veritas-surface rounded-2xl p-6 sm:p-8">
-            <h2 className="font-editorial text-2xl font-semibold">
-              Sete caminhos de reflexão disponíveis
-            </h2>
-            <p
-              className="mt-1.5 text-sm"
+          {/* Rodapé discreto de privacidade e acesso rápido às orientações */}
+          <footer
+            className="flex flex-col gap-4 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <div
+              className="flex items-start gap-2.5 text-xs"
               style={{ color: "var(--color-text-muted)" }}
             >
-              Você pode percorrer todas as perguntas em sequência ou escolher
-              diretamente a categoria que melhor ajuda sua oração hoje.
+              <Lock
+                className="mt-0.5 h-3.5 w-3.5 shrink-0"
+                style={{ color: "var(--color-liturgical)" }}
+                strokeWidth={1.5}
+              />
+              <span>
+                100% em memória temporária no navegador · zero envio à rede.
+              </span>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs">
+              <button
+                type="button"
+                onClick={() => {
+                  setStage("orientacoes");
+                  scrollToTopQuietly();
+                }}
+                className="veritas-editorial-link"
+              >
+                Orientações para a Confissão
+              </button>
+              <button
+                type="button"
+                onClick={clearAllResponses}
+                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span>Limpar todas as respostas</span>
+              </button>
+            </div>
+          </footer>
+        </section>
+      )}
+
+      {/* ====================================================================
+          ETAPA 2 — ESCOLHA DA MODALIDADE (5 MODALIDADES DO CONFESSIO)
+         ==================================================================== */}
+      {stage === "modalidade" && (
+        <section aria-label="Escolha da modalidade" className="space-y-8">
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => {
+                setStage("intencao");
+                scrollToTopQuietly();
+              }}
+              className="inline-flex items-center gap-1.5 text-xs transition-opacity hover:opacity-80"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Voltar à intenção</span>
+            </button>
+
+            <p
+              className="veritas-eyebrow pt-2"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              Etapa 2 de 8 · Modalidade do Exame
             </p>
-            <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-              {EXAMINATION_CATEGORIES.map((cat) => (
+            <h1 className="font-editorial text-3xl font-normal tracking-tight sm:text-4xl">
+              Escolha o tipo de exame
+            </h1>
+
+            {selectedIntention && (
+              <p
+                className="border-l-2 py-1 pl-4 text-xs leading-relaxed"
+                style={{
+                  borderColor: "var(--color-liturgical-border)",
+                  color: "var(--color-text-muted)",
+                }}
+              >
+                {selectedIntention.guidanceNote}
+              </p>
+            )}
+          </div>
+
+          {/* Modalidades sempre em coluna única serena (responsiva no celular e desktop) */}
+          <div
+            className="divide-y border-y"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            {MODALITY_OPTIONS.map((mod) => {
+              const isRecommended =
+                selectedIntention?.recommendedModality === mod.id;
+              const isCurrent = modalityId === mod.id;
+              return (
                 <button
-                  key={cat.id}
+                  key={mod.id}
                   type="button"
-                  onClick={() => jumpToCategory(cat.id)}
-                  className="group rounded-xl border p-4 text-left transition-colors hover:border-[var(--color-liturgical)]"
+                  onClick={() => handleSelectModality(mod.id)}
+                  className="group flex w-full items-start justify-between gap-4 py-5 text-left transition-colors"
                   style={{
-                    borderColor: "var(--color-border)",
-                    backgroundColor: "var(--color-background)",
+                    borderColor: "var(--color-hairline)",
+                    backgroundColor: isRecommended
+                      ? "var(--color-liturgical-soft)"
+                      : "transparent",
+                  }}
+                >
+                  <div className="min-w-0 space-y-1.5 px-1">
+                    <div className="flex flex-wrap items-baseline gap-2.5">
+                      <span
+                        className="font-editorial text-sm italic"
+                        style={{ color: "var(--color-liturgical)" }}
+                      >
+                        {mod.numeral}.
+                      </span>
+                      <h2 className="font-editorial text-2xl font-normal leading-snug transition-colors group-hover:text-[var(--color-liturgical)]">
+                        {mod.title}
+                      </h2>
+                      {isRecommended && (
+                        <span
+                          className="text-[11px] font-medium tracking-[0.08em] uppercase"
+                          style={{ color: "var(--color-liturgical)" }}
+                        >
+                          · Sugerida
+                        </span>
+                      )}
+                      {isCurrent && !isRecommended && (
+                        <span
+                          className="text-[11px]"
+                          style={{ color: "var(--color-text-muted)" }}
+                        >
+                          · Atual
+                        </span>
+                      )}
+                    </div>
+
+                    <p
+                      className="text-sm leading-relaxed"
+                      style={{ color: "var(--color-text)" }}
+                    >
+                      {mod.description}
+                    </p>
+
+                    <p
+                      className="text-xs leading-relaxed"
+                      style={{ color: "var(--color-text-muted)" }}
+                    >
+                      {mod.estimatedMinutes} · {mod.foundationNote}
+                    </p>
+                  </div>
+
+                  <ArrowRight
+                    className="mt-2 h-4 w-4 shrink-0 opacity-45 transition-all group-hover:translate-x-0.5 group-hover:opacity-100"
+                    style={{ color: "var(--color-liturgical)" }}
+                    strokeWidth={1.5}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* ====================================================================
+          ETAPA 3 — MOMENTO DE VIDA (OPCIONAL)
+         ==================================================================== */}
+      {stage === "perfil" && (
+        <section aria-label="Momento de vida" className="space-y-8">
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => {
+                setStage("modalidade");
+                scrollToTopQuietly();
+              }}
+              className="inline-flex items-center gap-1.5 text-xs transition-opacity hover:opacity-80"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Voltar às modalidades</span>
+            </button>
+
+            <p
+              className="veritas-eyebrow pt-2"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              Etapa 3 de 8 · Contexto Opcional · {selectedModality.title}
+            </p>
+            <h1 className="font-editorial text-3xl font-normal tracking-tight sm:text-4xl">
+              Qual é o seu momento de vida?
+            </h1>
+            <p
+              className="text-sm leading-relaxed"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Esta informação é opcional e utilizada apenas para adaptar o
+              contexto cotidiano das perguntas e exemplos. Nada é salvo nem
+              utilizado para presumir comportamentos ou condições espirituais.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {LIFE_STAGE_OPTIONS.map((option) => {
+              const isSelected = lifeStage === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  onClick={() => handleSelectLifeStage(option.id)}
+                  className="group flex min-h-[76px] flex-col justify-between border px-5 py-4 text-left transition-colors"
+                  style={{
+                    borderColor: isSelected
+                      ? "var(--color-liturgical)"
+                      : "var(--color-hairline)",
+                    backgroundColor: isSelected
+                      ? "var(--color-liturgical-soft)"
+                      : "var(--color-surface)",
                   }}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="font-editorial text-lg font-semibold">
-                      {cat.title}
-                    </h3>
-                    <ChevronRight
-                      className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-0.5"
+                    <span className="font-editorial text-xl font-normal group-hover:text-[var(--color-liturgical)]">
+                      {option.label}
+                    </span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 shrink-0 opacity-45 transition-transform group-hover:translate-x-0.5 group-hover:opacity-100"
                       style={{ color: "var(--color-liturgical)" }}
+                      strokeWidth={1.5}
                     />
                   </div>
                   <p
                     className="mt-1.5 text-xs leading-relaxed"
                     style={{ color: "var(--color-text-muted)" }}
                   >
-                    {cat.subtitle}
-                  </p>
-                  <p
-                    className="mt-2 text-[11px] font-medium"
-                    style={{ color: "var(--color-liturgical)" }}
-                  >
-                    {cat.questions.length} reflexões abertas
+                    {option.description}
                   </p>
                 </button>
-              ))}
-            </div>
-          </section>
+              );
+            })}
+          </div>
 
-          {/* Fundamentos verificados do acervo (examination/foundations.jsonl) */}
-          <section className="veritas-surface rounded-2xl p-6 sm:p-8">
-            <div className="flex items-center gap-2">
-              <BookOpen
-                className="h-5 w-5"
-                style={{ color: "var(--color-liturgical)" }}
-              />
-              <h2 className="font-editorial text-2xl font-semibold">
-                Fundamentos doutrinários e pastorais
-              </h2>
-            </div>
-            <p
-              className="mt-1.5 text-sm"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              Pilares verificados que estruturam este guia a partir do
-              Magistério e de guias tradicionais de confissão.
-            </p>
-
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              {foundations.map((f) => (
-                <article
-                  key={f.foundation_id}
-                  className="rounded-xl border p-4"
-                  style={{
-                    borderColor: "var(--color-border)",
-                    backgroundColor: "var(--color-background)",
-                  }}
-                >
-                  <span className="veritas-liturgical-badge rounded px-2 py-0.5 text-[11px] font-medium">
-                    {f.doctrinal_pillar}
-                  </span>
-                  <h3 className="font-editorial mt-2 text-lg font-semibold">
-                    {f.topic}
-                  </h3>
-                  <p
-                    className="mt-1.5 text-sm leading-relaxed"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    {f.summary}
-                  </p>
-                  {f.biblical_references.length > 0 && (
-                    <p
-                      className="mt-2 text-xs"
-                      style={{ color: "var(--color-liturgical)" }}
-                    >
-                      Sagrada Escritura: {f.biblical_references.join(" · ")}
-                    </p>
-                  )}
-                </article>
-              ))}
-            </div>
-          </section>
-        </div>
-      )}
-
-      {/* ETAPA 2: ORAÇÕES PREPARATÓRIAS */}
-      {phase === "preparacao" && (
-        <section className="veritas-surface mx-auto max-w-3xl rounded-2xl p-6 sm:p-10">
-          <div className="flex items-center gap-2 text-xs">
-            <Sparkles
-              className="h-4 w-4"
-              style={{ color: "var(--color-liturgical)" }}
-            />
-            <span
-              className="font-ceremonial uppercase tracking-wider"
-              style={{ color: "var(--color-liturgical)" }}
-            >
-              Recolhimento Inicial
+          <div
+            className="flex items-center justify-between border-t pt-5 text-xs"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <span style={{ color: "var(--color-text-muted)" }}>
+              Você pode avançar sem informar nenhum contexto.
             </span>
-          </div>
-
-          <h2 className="font-editorial mt-2 text-3xl font-semibold">
-            Invocação ao Espírito Santo
-          </h2>
-          <p
-            className="mt-2 text-sm leading-relaxed"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            Antes de olhar para a própria vida, peça luz ao Espírito Santo para
-            enxergar com verdade, humildade e confiança no amor do Pai.
-          </p>
-
-          <div
-            className="mt-6 rounded-xl border p-6"
-            style={{
-              borderColor: "var(--color-border)",
-              backgroundColor: "var(--color-background)",
-            }}
-          >
-            <p className="font-ceremonial text-xs uppercase tracking-wider" style={{ color: "var(--color-liturgical)" }}>
-              Vinde, Espírito Santo (Fórmula Tradicional)
-            </p>
-            <div className="font-reading mt-3 space-y-3">
-              <p>
-                Vinde, Espírito Santo, enchei os corações dos vossos fiéis e
-                acendei neles o fogo do vosso amor.
-              </p>
-              <p>
-                <strong>V.</strong> Enviai o vosso Espírito e tudo será criado.
-                <br />
-                <strong>R.</strong> E renovareis a face da terra.
-              </p>
-              <p>
-                <strong>Oremos:</strong> Ó Deus, que instruístes os corações dos
-                vossos fiéis com a luz do Espírito Santo, fazei que apreciemos
-                retamente todas as coisas segundo o mesmo Espírito e gozemos
-                sempre da sua consolação. Por Cristo, Senhor nosso. Amém.
-              </p>
-            </div>
-          </div>
-
-          <div
-            className="mt-4 rounded-xl border p-5"
-            style={{
-              borderColor: "var(--color-border)",
-              backgroundColor: "var(--color-surface-elevated)",
-            }}
-          >
-            <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: "var(--color-text-muted)" }}>
-              Oração breve pela sinceridade
-            </p>
-            <p className="font-reading mt-2 italic">
-              &ldquo;Senhor, vós me conheceis por inteiro. Dai-me a luz serena
-              para reconhecer onde me afastei do vosso amor e a confiança de
-              voltar para vossos braços sem medo. Amém.&rdquo;
-            </p>
-          </div>
-
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
             <button
               type="button"
-              onClick={() => setPhase("intro")}
-              className="veritas-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium"
+              onClick={() => handleSelectLifeStage("nao-informar")}
+              className="veritas-editorial-link"
             >
-              <ArrowLeft className="h-4 w-4" />
-              Voltar à introdução
-            </button>
-            <button
-              type="button"
-              onClick={() => setPhase("exame")}
-              className="veritas-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium"
-            >
-              Começar o exame passo a passo
-              <ArrowRight className="h-4 w-4" />
+              Pular esta etapa
             </button>
           </div>
         </section>
       )}
 
-      {/* ETAPA 3: EXAME PASSO A PASSO + VISÃO GERAL POR CATEGORIA */}
-      {phase === "exame" && (
-        <div className="grid gap-6 lg:grid-cols-12">
-          {/* Sidebar de categorias (visão geral) */}
-          <aside className="veritas-surface h-fit rounded-2xl p-5 lg:col-span-4">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-editorial text-xl font-semibold">
-                Categorias
-              </h2>
-              <span
-                className="text-xs"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Passo {currentIndex + 1} de {ALL_QUESTIONS.length}
-              </span>
-            </div>
-            <p
-              className="mt-1 text-xs"
+      {/* ====================================================================
+          ETAPA 4 — ORAÇÃO PREPARATÓRIA OPCIONAL
+         ==================================================================== */}
+      {stage === "oracao" && (
+        <section aria-label="Oração preparatória" className="space-y-9">
+          <div className="space-y-3">
+            <button
+              type="button"
+              onClick={() => {
+                setStage("perfil");
+                scrollToTopQuietly();
+              }}
+              className="inline-flex items-center gap-1.5 text-xs transition-opacity hover:opacity-80"
               style={{ color: "var(--color-text-muted)" }}
             >
-              Navegue livremente entre os temas no seu ritmo.
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Voltar ao momento de vida</span>
+            </button>
+
+            <p
+              className="veritas-eyebrow pt-2"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              Etapa 4 de 8 · Oração Preparatória (Opcional)
             </p>
+            <h1 className="font-editorial text-3xl font-normal tracking-tight sm:text-4xl">
+              {PREPARATORY_PRAYER.title}
+            </h1>
+            <p
+              className="text-xs"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              {PREPARATORY_PRAYER.subtitle} · {selectedModality.title} (
+              {questions.length} perguntas
+              {lifeStage !== "nao-informar"
+                ? ` · Contexto: ${selectedLifeStage.label}`
+                : ""}
+              )
+            </p>
+          </div>
 
-            <ul className="mt-4 space-y-1.5">
-              {EXAMINATION_CATEGORIES.map((cat) => {
-                const isCurrentCat = cat.id === currentCategory.id;
-                const hasPersonalMarksInCat = cat.questions.some(
-                  (q) =>
-                    markedIds[q.id] ||
-                    (notesById[q.id] ?? "").trim().length > 0
-                );
-                return (
-                  <li key={cat.id}>
-                    <button
-                      type="button"
-                      onClick={() => jumpToCategory(cat.id)}
-                      className={cn(
-                        "flex w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left text-sm transition-colors"
-                      )}
-                      style={
-                        isCurrentCat
-                          ? {
-                              backgroundColor: "var(--color-liturgical-soft)",
-                              borderColor: "var(--color-liturgical)",
-                              color: "var(--color-liturgical)",
-                            }
-                          : {
-                              backgroundColor: "var(--color-background)",
-                              borderColor: "var(--color-border)",
-                              color: "var(--color-text)",
-                            }
-                      }
-                    >
-                      <span className="font-medium">{cat.title}</span>
-                      <span className="flex items-center gap-1.5 text-xs">
-                        {hasPersonalMarksInCat && (
-                          <span
-                            className="h-2 w-2 rounded-full"
-                            style={{ backgroundColor: "var(--color-liturgical)" }}
-                            title="Possui lembrete pessoal nesta sessão"
-                          />
-                        )}
-                        <span style={{ color: "var(--color-text-muted)" }}>
-                          {cat.questions.length}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+          <blockquote
+            className="space-y-5 border-l-2 py-2 pl-6 sm:pl-8"
+            style={{ borderColor: "var(--color-liturgical-border)" }}
+          >
+            {PREPARATORY_PRAYER.paragraphs.map((paragraph, idx) => (
+              <p key={idx} className="font-reading text-base sm:text-[17px]">
+                {paragraph}
+              </p>
+            ))}
+          </blockquote>
 
-            <div className="mt-5 border-t pt-4" style={{ borderColor: "var(--color-border)" }}>
+          <p
+            className="text-xs leading-relaxed"
+            style={{ color: "var(--color-text-muted)" }}
+          >
+            Coloque-se diante de Deus com serenidade e confiança em sua
+            misericórdia, sem pressa nem ansiedade. Ao iniciar, o Veritas entrará
+            no Modo de Concentração para reduzir distrações.
+          </p>
+
+          <div
+            className="flex flex-col gap-3 border-t pt-6 sm:flex-row sm:items-center sm:justify-between"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <button
+              type="button"
+              onClick={handleStartExam}
+              className="veritas-btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium"
+            >
+              <span>Iniciar exame</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+
+            <button
+              type="button"
+              onClick={handleStartExam}
+              className="veritas-editorial-link self-start text-xs sm:self-auto"
+            >
+              Pular oração e iniciar exame
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* ====================================================================
+          ETAPA 5 — EXAME GUIADO (UMA PERGUNTA POR VEZ + MODO DE CONCENTRAÇÃO)
+         ==================================================================== */}
+      {stage === "exame" && currentQuestion && (
+        <section aria-label="Exame guiado" className="space-y-8">
+          {/* Barra superior discreta de contexto e controles essenciais */}
+          <div
+            className="flex flex-wrap items-center justify-between gap-3 border-b pb-4 text-xs"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className="font-medium"
+                style={{ color: "var(--color-liturgical)" }}
+              >
+                {selectedModality.title}
+              </span>
+              {lifeStage !== "nao-informar" && (
+                <span style={{ color: "var(--color-text-muted)" }}>
+                  · {selectedLifeStage.label}
+                </span>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3.5">
               <button
                 type="button"
-                onClick={() => setPhase("encerramento")}
-                className="veritas-btn-secondary w-full rounded-xl px-3.5 py-2.5 text-xs font-medium"
+                onClick={() => setManualFocusOverride(!focusMode)}
+                className="inline-flex items-center gap-1 transition-opacity hover:opacity-80"
+                style={{ color: "var(--color-text-muted)" }}
+                title={
+                  focusMode
+                    ? "Mostrar barra lateral e navegação"
+                    : "Ativar modo de concentração"
+                }
               >
-                Concluir e ir ao Ato de Contrição
+                {focusMode ? (
+                  <>
+                    <Minimize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Mostrar menu</span>
+                  </>
+                ) : (
+                  <>
+                    <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Modo foco</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleChangeModalityDuringExam}
+                className="transition-opacity hover:opacity-80"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                Alterar modalidade
+              </button>
+
+              <button
+                type="button"
+                onClick={resetFullExamination}
+                className="inline-flex items-center gap-1 transition-opacity hover:opacity-80"
+                style={{ color: "var(--color-text-muted)" }}
+              >
+                <RotateCcw className="h-3 w-3" strokeWidth={1.5} />
+                <span>Reiniciar</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setShowReviewEntries(false);
+                  setStage("revisao");
+                  scrollToTopQuietly();
+                }}
+                className="veritas-editorial-link"
+              >
+                Encerrar exame
               </button>
             </div>
-          </aside>
+          </div>
 
-          {/* Cartão da pergunta atual */}
-          <section className="veritas-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-8">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="veritas-liturgical-badge rounded-full px-3 py-1 text-xs font-medium">
-                  {currentCategory.title} · Reflexão {categoryQuestionIndex} de{" "}
-                  {currentCategory.questions.length}
-                </span>
-                {currentQuestion.scriptureHint && (
-                  <span
-                    className="text-xs italic"
-                    style={{ color: "var(--color-text-muted)" }}
+          {/* Barra de progresso fina e minimalista (mede apenas avanço da navegação) */}
+          <div className="space-y-2.5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
+              <span
+                className="veritas-eyebrow"
+                style={{ color: "var(--color-liturgical)" }}
+              >
+                {currentQuestion.sectionTitle}
+              </span>
+              <span style={{ color: "var(--color-text-muted)" }}>
+                Pergunta {safeIndex + 1} de {questions.length} ·{" "}
+                {progressPercent}%
+              </span>
+            </div>
+
+            <div
+              role="progressbar"
+              aria-label="Progresso de navegação do exame"
+              aria-valuemin={1}
+              aria-valuemax={questions.length}
+              aria-valuenow={safeIndex + 1}
+              className="h-[2px] w-full overflow-hidden"
+              style={{ backgroundColor: "var(--color-hairline)" }}
+            >
+              <div
+                className="h-full transition-all duration-300"
+                style={{
+                  width: `${progressPercent}%`,
+                  backgroundColor: "var(--color-liturgical)",
+                }}
+              />
+            </div>
+          </div>
+
+          {/* Corpo da Pergunta — Coluna central contemplativa */}
+          <article className="space-y-6 pt-2">
+            {/* Referência bíblica e doutrinária discreta */}
+            <p
+              className="text-xs tracking-wide"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              {currentQuestion.scriptureRef} · {currentQuestion.catechismRef}
+            </p>
+
+            {/* Pergunta principal em Cormorant Garamond */}
+            <h1 className="font-editorial text-[26px] font-normal leading-[1.3] sm:text-[32px]">
+              {currentQuestion.prompt}
+            </h1>
+
+            {/* Área discreta de exemplos cotidianos (explicitamente editorial) */}
+            {currentQuestion.examples.length > 0 && (
+              <div
+                className="space-y-2 border-l px-5 py-4"
+                style={{
+                  backgroundColor: "var(--color-surface)",
+                  borderColor: "var(--color-liturgical-border)",
+                }}
+              >
+                <p
+                  className="text-[11px] font-medium tracking-[0.12em] uppercase"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  Exemplos cotidianos · contextualização editorial
+                </p>
+                <ul
+                  className="space-y-1.5 text-sm leading-relaxed"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  {currentQuestion.examples.map((ex, i) => (
+                    <li key={i} className="flex items-start gap-2.5">
+                      <span
+                        className="mt-2 h-1 w-1 shrink-0 rounded-full"
+                        style={{ backgroundColor: "var(--color-liturgical)" }}
+                        aria-hidden="true"
+                      />
+                      <span>{ex}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {/* Sistema de respostas (estilo Confessio, sem obrigação nem pontuação) */}
+            <div className="space-y-4 pt-2">
+              <div className="flex items-center justify-between gap-2">
+                <p
+                  className="text-xs"
+                  style={{ color: "var(--color-text-muted)" }}
+                >
+                  Selecione livremente se desejar (auxílio pessoal à reflexão):
+                </p>
+                {answers[currentQuestion.id] && (
+                  <button
+                    type="button"
+                    onClick={handleClearCurrentAnswer}
+                    className="inline-flex items-center gap-1 text-xs transition-opacity hover:opacity-80"
+                    style={{ color: "var(--color-liturgical)" }}
                   >
-                    Ref.: {currentQuestion.scriptureHint}
-                  </span>
+                    <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
+                    <span>Limpar resposta</span>
+                  </button>
                 )}
               </div>
 
-              <p
-                className="mt-4 text-xs font-semibold uppercase tracking-wider"
-                style={{ color: "var(--color-liturgical)" }}
+              {/* Alternativas principais */}
+              <div
+                role="radiogroup"
+                aria-label="Alternativas de reflexão"
+                className="space-y-2"
               >
-                {currentQuestion.label}
-              </p>
-
-              <h2 className="font-editorial mt-2 text-2xl font-semibold leading-snug sm:text-3xl">
-                {currentQuestion.prompt}
-              </h2>
-
-              <p
-                className="mt-3 text-xs leading-relaxed"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                {currentCategory.subtitle}
-              </p>
-
-              {/* Marcação pessoal suave (sem pontuação nem gravidade) */}
-              <div className="mt-6 space-y-4">
-                <button
-                  type="button"
-                  onClick={() => toggleMarked(currentQuestion.id)}
-                  aria-pressed={Boolean(markedIds[currentQuestion.id])}
-                  className="flex w-full items-center gap-3 rounded-xl border p-4 text-left transition-colors"
-                  style={
-                    markedIds[currentQuestion.id]
-                      ? {
-                          backgroundColor: "var(--color-liturgical-soft)",
-                          borderColor: "var(--color-liturgical)",
-                        }
-                      : {
-                          backgroundColor: "var(--color-background)",
-                          borderColor: "var(--color-border)",
-                        }
-                  }
-                >
-                  <span
-                    className="flex h-5 w-5 shrink-0 items-center justify-center rounded border"
-                    style={
-                      markedIds[currentQuestion.id]
-                        ? {
-                            backgroundColor: "var(--color-liturgical)",
-                            borderColor: "var(--color-liturgical)",
+                {PRIMARY_RESPONSE_OPTIONS[currentQuestion.scaleKind].map(
+                  (option) => {
+                    const selected = answers[currentQuestion.id] === option;
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        onClick={() => handleAnswerSelect(option)}
+                        className="flex min-h-[48px] w-full items-center justify-between border px-4 py-3 text-left text-sm transition-colors"
+                        style={{
+                          borderColor: selected
+                            ? "var(--color-liturgical)"
+                            : "var(--color-hairline)",
+                          backgroundColor: selected
+                            ? "var(--color-liturgical-soft)"
+                            : "var(--color-surface)",
+                          color: selected
+                            ? "var(--color-liturgical)"
+                            : "var(--color-text)",
+                        }}
+                      >
+                        <span className={cn(selected && "font-medium")}>
+                          {option}
+                        </span>
+                        <span
+                          className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border"
+                          style={{
+                            borderColor: selected
+                              ? "var(--color-liturgical)"
+                              : "var(--color-border)",
+                            backgroundColor: selected
+                              ? "var(--color-liturgical)"
+                              : "transparent",
                             color: "var(--color-liturgical-on)",
-                          }
-                        : {
-                            borderColor: "var(--color-border)",
-                          }
-                    }
-                  >
-                    {markedIds[currentQuestion.id] && (
-                      <Check className="h-3.5 w-3.5" />
-                    )}
-                  </span>
-                  <div>
-                    <p className="text-sm font-medium">
-                      Separar este ponto como lembrete pessoal
-                    </p>
-                    <p
-                      className="text-xs"
-                      style={{ color: "var(--color-text-muted)" }}
-                    >
-                      Opcional. Aparecerá apenas no seu resumo temporário antes
-                      do encerramento.
-                    </p>
-                  </div>
-                </button>
+                          }}
+                          aria-hidden="true"
+                        >
+                          {selected && (
+                            <Check className="h-2.5 w-2.5" strokeWidth={2.5} />
+                          )}
+                        </span>
+                      </button>
+                    );
+                  }
+                )}
+              </div>
 
-                {/* Anotação pessoal em memória volátil */}
-                <div>
-                  <label
-                    htmlFor={`note-${currentQuestion.id}`}
-                    className="block text-xs font-medium"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    Anotação pessoal de reflexão (opcional · somente nesta tela)
-                  </label>
-                  <textarea
-                    id={`note-${currentQuestion.id}`}
-                    rows={3}
-                    value={notesById[currentQuestion.id] ?? ""}
-                    onChange={(e) =>
-                      updateNote(currentQuestion.id, e.target.value)
-                    }
-                    placeholder="Escreva uma breve palavra para ajudar sua memória, se desejar..."
-                    className="mt-1.5 w-full rounded-xl border px-3.5 py-2.5 text-sm leading-relaxed"
-                    style={{
-                      borderColor: "var(--color-border)",
-                      backgroundColor: "var(--color-background)",
-                      color: "var(--color-text)",
-                    }}
-                  />
-                </div>
+              {/* Alternativas neutras / opt-out */}
+              <div className="grid grid-cols-1 gap-2 pt-1 sm:grid-cols-3">
+                {NEUTRAL_RESPONSE_OPTIONS.map((option) => {
+                  const selected = answers[currentQuestion.id] === option;
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => handleAnswerSelect(option)}
+                      className="min-h-[44px] border px-3 py-2.5 text-center text-xs transition-colors"
+                      style={{
+                        borderColor: selected
+                          ? "var(--color-liturgical)"
+                          : "var(--color-hairline)",
+                        backgroundColor: selected
+                          ? "var(--color-liturgical-soft)"
+                          : "transparent",
+                        color: selected
+                          ? "var(--color-liturgical)"
+                          : "var(--color-text-muted)",
+                      }}
+                    >
+                      {option}
+                    </button>
+                  );
+                })}
               </div>
             </div>
 
-            {/* Navegação entre perguntas */}
+            {/* Fundamentação doutrinária expansível (recolhida por padrão) */}
             <div
-              className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t pt-5"
-              style={{ borderColor: "var(--color-border)" }}
+              className="border-t pt-4"
+              style={{ borderColor: "var(--color-hairline)" }}
             >
               <button
                 type="button"
-                onClick={goPrev}
-                className="veritas-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium"
+                aria-expanded={showFoundation}
+                onClick={() => setShowFoundation((prev) => !prev)}
+                className="flex w-full items-center justify-between py-1 text-left text-xs transition-opacity hover:opacity-80"
+                style={{ color: "var(--color-text-muted)" }}
               >
-                <ArrowLeft className="h-4 w-4" />
-                Retornar
+                <span className="inline-flex items-center gap-2">
+                  <BookOpen
+                    className="h-3.5 w-3.5"
+                    style={{ color: "var(--color-liturgical)" }}
+                    strokeWidth={1.5}
+                  />
+                  <span>Fundamentação doutrinária e aprofundamento</span>
+                </span>
+                {showFoundation ? (
+                  <ChevronUp className="h-4 w-4" strokeWidth={1.5} />
+                ) : (
+                  <ChevronDown className="h-4 w-4" strokeWidth={1.5} />
+                )}
               </button>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <button
-                  type="button"
-                  onClick={skipCurrent}
-                  className="veritas-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-sm font-medium"
+              {showFoundation && (
+                <div
+                  className="mt-4 space-y-4 border-l-2 py-1 pl-5"
+                  style={{ borderColor: "var(--color-hairline)" }}
                 >
-                  <SkipForward className="h-4 w-4" />
-                  Pular
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  className="veritas-btn-primary inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-medium"
-                >
-                  {currentIndex === ALL_QUESTIONS.length - 1
-                    ? "Ir ao encerramento"
-                    : "Avançar"}
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
-      )}
-
-      {/* ETAPA 4: RESUMO EFÊMERO + ATO DE CONTRIÇÃO */}
-      {phase === "encerramento" && (
-        <div className="space-y-6">
-          {/* Lembretes pessoais temporários (sem pontuação ou julgamento) */}
-          <section className="veritas-surface rounded-2xl p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 className="font-editorial text-2xl font-semibold">
-                  Seus lembretes pessoais desta reflexão
-                </h2>
-                <p
-                  className="mt-1 text-sm"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  Exibidos apenas nesta tela para sua preparação pessoal. Ao
-                  terminar, apague tudo com um clique.
-                </p>
-              </div>
-              {hasAnyPersonalInput && (
-                <button
-                  type="button"
-                  onClick={clearAllResponsesNow}
-                  className="veritas-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2 text-xs font-medium"
-                >
-                  <Eraser className="h-3.5 w-3.5" />
-                  Limpar todas as respostas agora
-                </button>
-              )}
-            </div>
-
-            {personalItemsForSummary.length === 0 ? (
-              <p
-                className="mt-4 rounded-xl border p-4 text-sm"
-                style={{
-                  borderColor: "var(--color-border)",
-                  backgroundColor: "var(--color-background)",
-                  color: "var(--color-text-muted)",
-                }}
-              >
-                Você optou por fazer sua reflexão em silêncio, sem marcar itens
-                nem escrever anotações. Que a paz de Cristo acompanhe seu
-                propósito de conversão.
-              </p>
-            ) : (
-              <ul className="mt-4 space-y-3">
-                {personalItemsForSummary.map((item) => (
-                  <li
-                    key={item.question.id}
-                    className="rounded-xl border p-4"
-                    style={{
-                      borderColor: "var(--color-border)",
-                      backgroundColor: "var(--color-background)",
-                    }}
-                  >
+                  <div className="space-y-1.5">
                     <p
-                      className="text-xs font-medium"
+                      className="text-[11px] font-medium tracking-[0.12em] uppercase"
                       style={{ color: "var(--color-liturgical)" }}
                     >
-                      {item.category} · {item.question.label}
+                      Ensinamento oficial da Igreja
                     </p>
-                    <p className="mt-1 text-sm">{item.question.prompt}</p>
-                    {item.note && (
-                      <p
-                        className="mt-2 rounded-lg border-l-2 pl-3 text-sm italic"
-                        style={{
-                          borderColor: "var(--color-liturgical)",
-                          color: "var(--color-text-muted)",
-                        }}
+                    <p className="font-reading text-[15px] leading-relaxed">
+                      {currentQuestion.doctrinalTeaching}
+                    </p>
+                  </div>
+
+                  <div
+                    className="space-y-1 text-xs"
+                    style={{ color: "var(--color-text-muted)" }}
+                  >
+                    <p>
+                      <strong>Referência bíblica:</strong>{" "}
+                      {currentQuestion.scriptureRef}
+                    </p>
+                    <p>
+                      <strong>Catecismo:</strong> {currentQuestion.catechismRef}
+                    </p>
+                    <p>
+                      <strong>Fonte no acervo Veritas:</strong>{" "}
+                      <Link
+                        href={`/biblioteca/${currentQuestion.sourceDocId}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="veritas-editorial-link inline-flex items-center gap-1"
                       >
-                        {item.note}
+                        <span>{currentQuestion.sourceLabel}</span>
+                        <ArrowUpRight className="h-3 w-3" strokeWidth={1.5} />
+                      </Link>
+                    </p>
+                  </div>
+
+                  <p
+                    className="text-xs italic leading-relaxed"
+                    style={{ color: "var(--color-text-muted)" }}
+                  >
+                    O discernimento cristão considera liberdade, intenção,
+                    circunstâncias e limitações pessoais. Evite revisões
+                    ansiosas ou escrúpulos; em caso de dúvida, converse com um
+                    sacerdote.
+                  </p>
+
+                  {currentQuestion.veritasLinks.length > 0 && (
+                    <div className="space-y-2 pt-1">
+                      <p className="veritas-eyebrow">
+                        Aprofundar no Veritas (tema público)
                       </p>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </section>
-
-          {/* Ato de Contrição tradicional */}
-          <section className="veritas-surface rounded-2xl p-6 sm:p-8">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p
-                  className="font-ceremonial text-xs uppercase tracking-wider"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  Encerramento e Propósito de Emenda
-                </p>
-                <h2 className="font-editorial mt-1 text-3xl font-semibold">
-                  Ato de Contrição
-                </h2>
-              </div>
-
-              <div className="flex gap-2">
-                <button
-                  type="button"
-                  onClick={() => setContritionVariant("tradicional")}
-                  className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-medium",
-                    contritionVariant === "tradicional"
-                      ? "veritas-btn-primary"
-                      : "veritas-btn-secondary"
+                      <div className="flex flex-wrap gap-x-5 gap-y-2 text-xs">
+                        {currentQuestion.veritasLinks.map((link) => (
+                          <Link
+                            key={link.href}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="veritas-editorial-link inline-flex items-center gap-1"
+                          >
+                            <span>
+                              {link.area}: {link.label}
+                            </span>
+                            <ArrowUpRight
+                              className="h-3 w-3"
+                              strokeWidth={1.5}
+                            />
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
                   )}
-                >
-                  Fórmula Tradicional
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setContritionVariant("breve")}
-                  className={cn(
-                    "rounded-lg px-3 py-1.5 text-xs font-medium",
-                    contritionVariant === "breve"
-                      ? "veritas-btn-primary"
-                      : "veritas-btn-secondary"
-                  )}
-                >
-                  Fórmula Breve
-                </button>
-              </div>
+                </div>
+              )}
+            </div>
+          </article>
+
+          {/* Navegação da pergunta — acessível e confortável ao toque */}
+          <nav
+            aria-label="Navegação entre perguntas do exame"
+            className="space-y-4 border-t pt-6"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <button
+                type="button"
+                onClick={handlePrevQuestion}
+                className="veritas-btn-secondary inline-flex min-h-[46px] items-center justify-center gap-2 px-5 py-2.5 text-sm"
+              >
+                <ArrowLeft className="h-4 w-4" strokeWidth={1.5} />
+                <span>Voltar</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleNextQuestion}
+                className="veritas-btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium"
+              >
+                <span>
+                  {safeIndex < questions.length - 1
+                    ? "Próxima pergunta"
+                    : "Concluir perguntas"}
+                </span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+              </button>
             </div>
 
             <div
-              className="mt-5 rounded-xl border p-6"
+              className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              <button
+                type="button"
+                onClick={handleNextQuestion}
+                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
+              >
+                <SkipForward className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span>Pular pergunta</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleSkipSection}
+                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
+                title={
+                  nextSectionTitle
+                    ? `Ir para: ${nextSectionTitle}`
+                    : "Concluir perguntas"
+                }
+              >
+                <SkipForward className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span>
+                  {nextSectionTitle
+                    ? `Pular seção`
+                    : "Pular última seção"}
+                </span>
+              </button>
+            </div>
+          </nav>
+        </section>
+      )}
+
+      {/* ====================================================================
+          ETAPA 6 — REVISÃO OPCIONAL DAS REFLEXÕES
+         ==================================================================== */}
+      {stage === "revisao" && (
+        <section aria-label="Revisão opcional das reflexões" className="space-y-8">
+          <header
+            className="space-y-3 border-b pb-7"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <p
+              className="veritas-eyebrow"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              Etapa 6 de 8 · Revisão Opcional e Privada
+            </p>
+            <h1 className="font-editorial text-3xl font-normal tracking-tight sm:text-4xl">
+              Revisão das suas reflexões
+            </h1>
+            <p
+              className="font-reading text-[15px] leading-relaxed"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Esta revisão é totalmente opcional e existe apenas na memória
+              temporária desta sessão. O Veritas não gera listas automáticas de
+              pecados, pontuações morais, classificações de gravidade nem
+              diagnósticos espirituais — o discernimento pertence à sua
+              consciência diante de Deus e ao diálogo com o sacerdote.
+            </p>
+          </header>
+
+          {clearedNotice && (
+            <div
+              role="status"
+              className="border-l-2 py-2 pl-4 text-xs"
               style={{
-                borderColor: "var(--color-border)",
-                backgroundColor: "var(--color-background)",
+                borderColor: "var(--color-liturgical)",
+                color: "var(--color-text-muted)",
               }}
             >
-              {contritionVariant === "tradicional" ? (
-                <p className="font-reading leading-relaxed">
-                  Meu Deus, eu me arrependo, de todo o coração, de todos os meus
-                  pecados e os detesto, porque pecando não só mereci as penas
-                  que justamente estabelecestes, mas principalmente porque Vos
-                  ofendi a Vós, sumo bem e digno de ser amado sobre todas as
-                  coisas. Por isso, proponho firmemente, com a ajuda da vossa
-                  graça, não mais pecar e fugir das ocasiões próximas de pecado.
-                  Amém.
+              {clearedNotice}
+            </div>
+          )}
+
+          {/* Controles de revisão opcional */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <button
+              type="button"
+              onClick={() => setShowReviewEntries((prev) => !prev)}
+              className="veritas-btn-secondary inline-flex min-h-[46px] items-center justify-center gap-2 px-5 py-2.5 text-sm"
+            >
+              {showReviewEntries ? (
+                <>
+                  <EyeOff className="h-4 w-4" strokeWidth={1.5} />
+                  <span>Ocultar reflexões desta sessão</span>
+                </>
+              ) : (
+                <>
+                  <Eye className="h-4 w-4" strokeWidth={1.5} />
+                  <span>
+                    Ver minhas reflexões desta sessão ({answeredEntries.length})
+                  </span>
+                </>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={handleProceedToClosing}
+              className="veritas-btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium"
+            >
+              <span>Seguir para o encerramento</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+          </div>
+
+          {showReviewEntries && (
+            <div className="space-y-8 pt-2">
+              {groupedReviewSections.length === 0 ? (
+                <p
+                  className="border-l-2 py-3 pl-5 text-sm leading-relaxed"
+                  style={{
+                    borderColor: "var(--color-hairline)",
+                    color: "var(--color-text-muted)",
+                  }}
+                >
+                  Nenhuma resposta foi marcada nesta sessão. Você pode encerrar
+                  em paz ou retornar às perguntas se desejar refletir mais um
+                  pouco.
                 </p>
               ) : (
-                <p className="font-reading leading-relaxed">
-                  Senhor, eu me arrependo sinceramente de vos ter ofendido,
-                  porque sois infinitamente bom e amável. Com o auxílio da vossa
-                  graça, proponho firmemente corrigir-me, confessar-me e
-                  perseverar no vosso amor. Amém.
-                </p>
+                groupedReviewSections.map((group) => (
+                  <div key={group.sectionId} className="space-y-4">
+                    <h2
+                      className="veritas-eyebrow border-b pb-2"
+                      style={{
+                        borderColor: "var(--color-hairline)",
+                        color: "var(--color-liturgical)",
+                      }}
+                    >
+                      {group.sectionTitle}
+                    </h2>
+
+                    <ul
+                      className="divide-y"
+                      style={{ borderColor: "var(--color-hairline)" }}
+                    >
+                      {group.entries.map(({ question, index, response }) => (
+                        <li
+                          key={question.id}
+                          className="space-y-2 py-4 first:pt-0"
+                          style={{ borderColor: "var(--color-hairline)" }}
+                        >
+                          <p className="font-editorial text-xl font-normal leading-snug">
+                            {question.prompt}
+                          </p>
+                          <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span
+                              style={{ color: "var(--color-text-muted)" }}
+                            >
+                              Reflexão marcada:{" "}
+                              <strong
+                                className="font-medium"
+                                style={{ color: "var(--color-text)" }}
+                              >
+                                {response}
+                              </strong>
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setCurrentIndex(index);
+                                setStage("exame");
+                                scrollToTopQuietly();
+                              }}
+                              className="veritas-editorial-link"
+                            >
+                              Rever pergunta
+                            </button>
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))
               )}
+            </div>
+          )}
+
+          <footer
+            className="flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setStage("exame");
+                scrollToTopQuietly();
+              }}
+              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Voltar às perguntas</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={clearAllResponses}
+              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Apagar todas as respostas</span>
+            </button>
+          </footer>
+        </section>
+      )}
+
+      {/* ====================================================================
+          ETAPA 7 — ENCERRAMENTO
+         ==================================================================== */}
+      {stage === "encerramento" && (
+        <section aria-label="Encerramento do exame" className="space-y-10">
+          <header
+            className="space-y-4 border-b pb-8"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <p
+              className="veritas-eyebrow"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              Etapa 7 de 8 · Encerramento
+            </p>
+            <h1 className="font-editorial text-4xl font-normal tracking-tight sm:text-5xl">
+              Concluído em paz
+            </h1>
+            <p
+              className="font-reading text-[15px] leading-relaxed"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              Agradeça a Deus pela luz recebida neste momento de silêncio. Não é
+              necessário repetir o exame nem ceder a inquietações: confie o seu
+              coração à misericórdia do Pai e, quando oportuno, aproxime-se do
+              Sacramento da Reconciliação.
+            </p>
+          </header>
+
+          {clearedNotice && (
+            <div
+              role="status"
+              className="border-l-2 py-2 pl-4 text-xs"
+              style={{
+                borderColor: "var(--color-liturgical)",
+                color: "var(--color-text-muted)",
+              }}
+            >
+              {clearedNotice}
+            </div>
+          )}
+
+          {/* Oração de Encerramento — Ato de Contrição */}
+          <div className="space-y-4">
+            <div className="space-y-1">
+              <p className="veritas-eyebrow">Oração de Encerramento</p>
+              <h2 className="font-editorial text-2xl font-normal sm:text-3xl">
+                {CLOSING_ACT_OF_CONTRITION.title}
+              </h2>
               <p
-                className="mt-4 text-xs"
+                className="text-xs"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                Fórmula tradicional da Igreja Católica em domínio público
-                histórico (cf. CIC §§1451–1454; EXM-002).
+                {CLOSING_ACT_OF_CONTRITION.subtitle}
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  onClick={() => setPhase("exame")}
-                  className="veritas-btn-secondary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                  Voltar às perguntas
-                </button>
-                <button
-                  type="button"
-                  onClick={clearAllResponsesNow}
-                  className="veritas-btn-primary inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium"
-                >
-                  <Eraser className="h-4 w-4" />
-                  Limpar todas as respostas agora
-                </button>
-              </div>
+            <blockquote
+              className="space-y-4 border-l-2 py-2 pl-6 sm:pl-8"
+              style={{ borderColor: "var(--color-liturgical-border)" }}
+            >
+              {CLOSING_ACT_OF_CONTRITION.paragraphs.map((paragraph, idx) => (
+                <p key={idx} className="font-reading text-base sm:text-[17px]">
+                  {paragraph}
+                </p>
+              ))}
+            </blockquote>
+          </div>
 
-              <Link
-                href="/oracoes"
-                className="inline-flex items-center gap-1.5 text-sm font-medium underline"
+          {/* Ações de encerramento */}
+          <div
+            className="flex flex-col gap-3 border-y py-6 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setStage("orientacoes");
+                scrollToTopQuietly();
+              }}
+              className="veritas-btn-primary inline-flex min-h-[46px] items-center justify-center gap-2 px-6 py-2.5 text-sm font-medium"
+            >
+              <span>Orientações para a Confissão</span>
+              <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+            </button>
+
+            <div className="flex flex-wrap items-center gap-4 text-xs">
+              <button
+                type="button"
+                onClick={clearAllResponses}
+                className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
                 style={{ color: "var(--color-liturgical)" }}
               >
-                <ScrollText className="h-4 w-4" />
-                Ir para Orações e Devoções
+                <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
+                <span>Apagar todas as respostas</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={resetFullExamination}
+                className="veritas-editorial-link"
+              >
+                Retornar ao início do exame
+              </button>
+
+              <Link
+                href="/inicio"
+                onClick={clearAllResponses}
+                className="veritas-editorial-link"
+              >
+                Voltar ao Início
               </Link>
             </div>
-          </section>
-        </div>
+          </div>
+
+          {/* Integração com o Veritas (baseada apenas nos conteúdos públicos) */}
+          <div className="space-y-4">
+            <div className="space-y-1">
+              <p className="veritas-eyebrow">Aprofundamento no Veritas</p>
+              <h2 className="font-editorial text-2xl font-normal">
+                Leituras, orações e doutrina relacionadas
+              </h2>
+            </div>
+
+            <div
+              className="grid grid-cols-1 divide-y border-y sm:grid-cols-2 sm:divide-y-0"
+              style={{ borderColor: "var(--color-hairline)" }}
+            >
+              {VERITAS_DEEPENING_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={clearAllResponses}
+                  className="group flex items-center justify-between gap-3 border-b py-3.5 pr-4 text-sm transition-colors"
+                  style={{ borderColor: "var(--color-hairline)" }}
+                >
+                  <div className="min-w-0">
+                    <span
+                      className="block text-[10px] tracking-[0.14em] uppercase"
+                      style={{ color: "var(--color-text-muted)" }}
+                    >
+                      {item.area}
+                    </span>
+                    <span className="group-hover:text-[var(--color-liturgical)]">
+                      {item.label}
+                    </span>
+                  </div>
+                  <ArrowUpRight
+                    className="h-3.5 w-3.5 shrink-0 opacity-45 group-hover:opacity-100"
+                    style={{ color: "var(--color-liturgical)" }}
+                    strokeWidth={1.5}
+                  />
+                </Link>
+              ))}
+            </div>
+          </div>
+
+          <BibliographicReferences
+            heading="Fontes Verificadas deste Exame"
+            references={references}
+            editorialNote="Todas as referências bíblicas, magisteriais e obras pastorais acima provêm do acervo documental verificado do Projeto Veritas."
+          />
+        </section>
       )}
 
-      {/* Referências Bibliográficas Verificadas */}
-      <BibliographicReferences
-        heading="Fontes Doutrinárias e Pastorais do Exame de Consciência"
-        references={references}
-        editorialNote="Baseado nas fundações verificadas de examination/foundations.jsonl (CIC §§1422–1498, Código de Direito Canônico cân. 959–997 e guias pastorais do acervo). Processamento estritamente local em memória volátil."
-      />
+      {/* ====================================================================
+          ETAPA 8 — ORIENTAÇÕES PARA A CONFISSÃO
+         ==================================================================== */}
+      {stage === "orientacoes" && (
+        <section
+          aria-label="Orientações para a Confissão"
+          className="space-y-10"
+        >
+          <header
+            className="space-y-4 border-b pb-8"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <button
+              type="button"
+              onClick={() => {
+                setStage("encerramento");
+                scrollToTopQuietly();
+              }}
+              className="inline-flex items-center gap-1.5 text-xs transition-opacity hover:opacity-80"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Voltar ao encerramento</span>
+            </button>
+
+            <p
+              className="veritas-eyebrow pt-2"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              Etapa 8 de 8 · Sacramento da Reconciliação
+            </p>
+            <h1 className="font-editorial text-4xl font-normal tracking-tight sm:text-5xl">
+              Orientações para a Confissão
+            </h1>
+            <p
+              className="font-reading text-[15px] leading-relaxed"
+              style={{ color: "var(--color-text-muted)" }}
+            >
+              A Confissão sacramental é o encontro pessoal com a misericórdia de
+              Cristo por meio do ministério da Igreja (Jo 20,22-23; CIC
+              §§1455–1460). Tudo o que é confiado ao sacerdote permanece sob
+              sigilo sacramental inviolável (CDC, cân. 983).
+            </p>
+          </header>
+
+          {clearedNotice && (
+            <div
+              role="status"
+              className="border-l-2 py-2 pl-4 text-xs"
+              style={{
+                borderColor: "var(--color-liturgical)",
+                color: "var(--color-text-muted)",
+              }}
+            >
+              {clearedNotice}
+            </div>
+          )}
+
+          {/* Passos práticos da Confissão */}
+          <div
+            className="divide-y border-y"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            {CONFESSION_GUIDE_STEPS.map((step) => (
+              <div
+                key={step.numeral}
+                className="grid gap-3 py-6 sm:grid-cols-12"
+                style={{ borderColor: "var(--color-hairline)" }}
+              >
+                <div className="sm:col-span-2">
+                  <span
+                    className="font-editorial text-2xl italic"
+                    style={{ color: "var(--color-liturgical)" }}
+                  >
+                    {step.numeral}.
+                  </span>
+                </div>
+                <div className="space-y-2 sm:col-span-10">
+                  <h2 className="font-editorial text-2xl font-normal">
+                    {step.title}
+                  </h2>
+                  <p className="font-reading text-[15px] leading-relaxed">
+                    {step.description}
+                  </p>
+                  <p
+                    className="text-xs"
+                    style={{ color: "var(--color-text-muted)" }}
+                  >
+                    {step.reference}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Fundamentos Doutrinários do acervo veritas-research/examination/foundations.jsonl */}
+          {foundations.length > 0 && (
+            <div className="space-y-5">
+              <div className="space-y-1">
+                <p className="veritas-eyebrow">Base Documental Veritas</p>
+                <h2 className="font-editorial text-2xl font-normal sm:text-3xl">
+                  Fundamentos doutrinários e pastorais
+                </h2>
+              </div>
+
+              <div
+                className="divide-y border-y"
+                style={{ borderColor: "var(--color-hairline)" }}
+              >
+                {foundations.map((f) => (
+                  <article
+                    key={f.foundation_id}
+                    className="space-y-2 py-5"
+                    style={{ borderColor: "var(--color-hairline)" }}
+                  >
+                    <p
+                      className="text-[11px] font-medium tracking-[0.12em] uppercase"
+                      style={{ color: "var(--color-liturgical)" }}
+                    >
+                      {f.doctrinal_pillar}
+                    </p>
+                    <h3 className="font-editorial text-xl font-normal">
+                      {f.topic}
+                    </h3>
+                    <p
+                      className="font-reading text-sm leading-relaxed"
+                      style={{ color: "var(--color-text-muted)" }}
+                    >
+                      {f.summary}
+                    </p>
+                    {f.biblical_references.length > 0 && (
+                      <p
+                        className="text-xs"
+                        style={{ color: "var(--color-text-muted)" }}
+                      >
+                        Sagrada Escritura: {f.biblical_references.join(" · ")}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Referências Bibliográficas */}
+          <BibliographicReferences
+            heading="Referências Bibliográficas e Rastreabilidade"
+            references={references}
+          />
+
+          {/* Ações finais */}
+          <footer
+            className="flex flex-wrap items-center justify-between gap-4 border-t pt-6 text-xs"
+            style={{ borderColor: "var(--color-hairline)" }}
+          >
+            <div className="flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={resetFullExamination}
+                className="veritas-editorial-link"
+              >
+                Retornar ao início do exame
+              </button>
+              <Link
+                href="/inicio"
+                onClick={clearAllResponses}
+                className="veritas-editorial-link"
+              >
+                Voltar ao Início do Veritas
+              </Link>
+            </div>
+
+            <button
+              type="button"
+              onClick={clearAllResponses}
+              className="inline-flex items-center gap-1.5 transition-opacity hover:opacity-80"
+              style={{ color: "var(--color-liturgical)" }}
+            >
+              <Eraser className="h-3.5 w-3.5" strokeWidth={1.5} />
+              <span>Apagar todas as respostas</span>
+            </button>
+          </footer>
+        </section>
+      )}
     </div>
   );
 }
