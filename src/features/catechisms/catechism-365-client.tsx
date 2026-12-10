@@ -23,10 +23,6 @@ import {
 import type { AuthorityTier, CatechismReadingPlan } from "@/types/veritas";
 import { useVeritas } from "@/components/providers/veritas-provider";
 import { FavoriteButton } from "@/components/ui/favorite-button";
-import {
-  BibliographicReferences,
-  type ReferenceItemProps,
-} from "@/components/ui/bibliographic-references";
 
 export interface PlanCatechismMeta {
   catechism_id: string;
@@ -169,22 +165,6 @@ export function Catechism365Client({
   );
 
   const officialUrl = OFFICIAL_PLAN_LINKS[activePlan.catechism_id] ?? null;
-
-  const bibReferences: ReferenceItemProps[] = [
-    {
-      docId: activeDay.doc_id,
-      title: meta?.title ?? activePlan.title,
-      author: meta?.author,
-      pages:
-        activeDay.digital_page_start === activeDay.digital_page_end
-          ? [activeDay.digital_page_start]
-          : [activeDay.digital_page_start, activeDay.digital_page_end],
-      section: activeDay.section,
-      authorityTier: meta?.authority_tier ?? "A",
-      classification: "Documento oficial",
-      url: officialUrl,
-    },
-  ];
 
   return (
     <div className="space-y-8">
@@ -747,11 +727,6 @@ export function Catechism365Client({
         </aside>
       </div>
 
-      {/* Referências Bibliográficas do Dia */}
-      <BibliographicReferences
-        heading="Referência Documental desta Leitura"
-        references={bibReferences}
-      />
     </div>
   );
 }

@@ -462,14 +462,7 @@ export function getSaintById(id: string): SaintItem | undefined {
   return loadStore().saints.find((s) => s.saint_id === id);
 }
 
-export function getSaintOfTheDay(
-  month: number,
-  day: number,
-  dayOfYear: number
-): SaintItem | null {
-  const saints = loadStore().saints;
-  if (saints.length === 0) return null;
-
+export function getSaintForFeastDay(month: number, day: number): SaintItem | null {
   const monthsPt = [
     "janeiro",
     "fevereiro",
@@ -484,17 +477,28 @@ export function getSaintOfTheDay(
     "novembro",
     "dezembro",
   ];
-  const targetLabel = `${day} de ${monthsPt[month - 1]}`;
-  const exact = saints.find((s) =>
-    normalizeText(s.feast_day).includes(normalizeText(targetLabel))
+  const feastDate = new RegExp(`\\b0?${day}(?:º|°)? de ${monthsPt[month - 1]}\\b`, "i");
+  return (
+    loadStore().saints.find((saint) => feastDate.test(saint.feast_day)) ?? null
   );
-  if (exact) return exact;
-  return saints[(dayOfYear - 1) % saints.length];
+}
+
+export function getSaintOfTheDay(
+  month: number,
+  day: number,
+  dayOfYear: number
+): SaintItem | null {
+  const saints = loadStore().saints;
+  return getSaintForFeastDay(month, day) ?? saints[(dayOfYear - 1) % saints.length] ?? null;
 }
 
 export function getDocumentByCode(docCode: string): LibraryDocument | null {
   const found = loadStore().libraryDocs.find((d) => d.doc_id === docCode);
   return found ? stripInternalFields(found) : null;
+}
+
+export function getAllLibraryDocuments(): LibraryDocument[] {
+  return loadStore().libraryDocs.map(stripInternalFields);
 }
 
 /**
@@ -613,6 +617,46 @@ export function getExaminationFoundations(): ExaminationFoundation[] {
 
 export function getReferencesForEntity(entityId: string): SourceReferenceItem[] {
   return loadStore().references.filter((r) => r.linked_entity_id === entityId);
+}
+
+export function getAllSourceReferences(): SourceReferenceItem[] {
+  return loadStore().references;
+}
+
+export function getAdditionalResearchCitations() {
+  const root = resolveResearchRoot();
+  const examination = readJsonlFile<{ doc_id: string; title: string; role: string; url?: string }>(
+    path.join(root, "examination", "sources.jsonl")
+  );
+  const summaries = readJsonlFile<{
+    summary_id: string; doc_id: string; theme: string; digital_pages: number[];
+  }>(path.join(root, "catechisms", "summaries.jsonl"));
+  const liturgy = readJsonlFile<{
+    celebration_id: string; source_doc_id: string; name: string; digital_page: number;
+  }>(path.join(root, "liturgy", "celebrations.jsonl"));
+
+  return [
+    ...examination.map((entry) => ({
+      id: `exame:${entry.doc_id}`,
+      docId: entry.doc_id,
+      title: entry.title,
+      context: `Exame de Consciência · ${entry.role}`,
+      pages: [],
+      url: entry.url,
+    })),
+    ...summaries.map((entry) => ({
+      id: entry.summary_id,
+      docId: entry.doc_id,
+      context: entry.theme,
+      pages: entry.digital_pages,
+    })),
+    ...liturgy.map((entry) => ({
+      id: entry.celebration_id,
+      docId: entry.source_doc_id,
+      context: `Calendário litúrgico · ${entry.name}`,
+      pages: [entry.digital_page],
+    })),
+  ];
 }
 
 export function getExternalSources(): ExternalSourceItem[] {

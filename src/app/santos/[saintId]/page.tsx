@@ -25,7 +25,6 @@ import type {
 import {
   getDocumentByCode,
   getKnowledgeSubjectDetail,
-  getReferencesForEntity,
   getSaintById,
 } from "@/repositories/research-repository";
 import { normalizeText } from "@/lib/utils";
@@ -33,11 +32,6 @@ import {
   CompletionToggleButton,
   FavoriteButton,
 } from "@/components/ui/favorite-button";
-import {
-  BibliographicReferences,
-  type ContentClassificationBadge,
-  type ReferenceItemProps,
-} from "@/components/ui/bibliographic-references";
 
 interface StatusClassification {
   bucket:
@@ -149,17 +143,6 @@ const TIER_BADGE_STYLES: Record<AuthorityTier, React.CSSProperties> = {
   D: { backgroundColor: "#8A3A1B", color: "#FAF6EE", borderColor: "#6B2B12" },
 };
 
-function getClassificationForDoc(
-  tier: AuthorityTier,
-  isCanonized: boolean
-): ContentClassificationBadge {
-  if (tier === "A") return "Documento oficial";
-  if (tier === "B" && isCanonized) return "Ensinamento de santo";
-  if (tier === "B") return "Estudo teológico";
-  if (tier === "C") return "Contextualização histórica";
-  return "Reflexão editorial";
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -197,57 +180,11 @@ export default async function SaintDetailPage({
     .map((subId) => getKnowledgeSubjectDetail(subId))
     .filter((sub): sub is KnowledgeSubjectDetail => sub !== null);
 
-  const entityRefs = getReferencesForEntity(saint.saint_id);
-
   const isCriticalHistoricalNote =
     saint.miracles_and_historical_note.includes("ATENÇÃO") ||
     saint.miracles_and_historical_note.includes("NOTA HISTÓRICA") ||
     saint.miracles_and_historical_note.includes("NÃO canonizado") ||
     saint.miracles_and_historical_note.includes("Categoria D");
-
-  // Monta referências bibliográficas verificadas
-  const references: ReferenceItemProps[] = [
-    ...relatedDocs.map((doc) => ({
-      docId: doc.doc_id,
-      title: doc.title,
-      author: doc.author,
-      edition:
-        doc.edition !== "Desconhecido"
-          ? doc.edition
-          : doc.publisher !== "Desconhecido"
-            ? doc.publisher
-            : undefined,
-      section: doc.primary_category,
-      authorityTier: doc.authority_tier,
-      classification: getClassificationForDoc(
-        doc.authority_tier,
-        status.bucket === "canonizado"
-      ),
-      consultationDate: "2026-12-09",
-    })),
-    ...entityRefs.map((ref) => ({
-      docId: ref.doc_id,
-      title: ref.title,
-      author: ref.author,
-      edition: ref.edition,
-      pages: ref.digital_page !== null ? [ref.digital_page] : undefined,
-      printedPages: ref.printed_page ? [ref.printed_page] : undefined,
-      section: ref.section,
-      url: ref.url,
-      consultationDate: ref.consultation_date,
-    })),
-  ];
-
-  // Garante ao menos uma referência editorial de contexto quando o registro não tem documentos vinculados
-  if (references.length === 0) {
-    references.push({
-      title: `Verbete hagiográfico verificado — ${saint.primary_name}`,
-      author: "Curadoria Editorial Veritas",
-      section: saint.ecclesiastical_category,
-      classification: "Contextualização histórica",
-      consultationDate: "2026-12-09",
-    });
-  }
 
   return (
     <div className="space-y-8">
@@ -481,7 +418,7 @@ export default async function SaintDetailPage({
                 style={{ color: "var(--color-liturgical)" }}
               />
             )}
-            Nota Histórica, Fontes e Tradição
+            Nota histórica e tradição
           </h2>
 
           <p className="font-reading mt-4 text-sm">
@@ -617,11 +554,6 @@ export default async function SaintDetailPage({
         </section>
       )}
 
-      {/* Referências Bibliográficas */}
-      <BibliographicReferences
-        references={references}
-        editorialNote="Rastreabilidade baseada nas fontes históricas e biográficas catalogadas no acervo Veritas, distinguindo sempre dados canônicos, tradição hagiográfica e estudos historiográficos."
-      />
     </div>
   );
 }

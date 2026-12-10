@@ -14,10 +14,6 @@ import {
   Sparkles,
 } from "lucide-react";
 import type { AuthorityTier, CatechismComparison } from "@/types/veritas";
-import {
-  BibliographicReferences,
-  type ReferenceItemProps,
-} from "@/components/ui/bibliographic-references";
 
 export type CatechismMetaMap = Record<
   string,
@@ -107,30 +103,6 @@ export function CatechismCompareClient({
     );
     return picked.length >= 2 ? picked : availableEntries.slice(0, 2);
   }, [availableEntries, selectedCatechismIds]);
-
-  const bibReferences: ReferenceItemProps[] = useMemo(
-    () =>
-      visibleEntries.map((entry) => {
-        const meta = catechismMeta[entry.catechism_id];
-        const allPages = [
-          entry.digital_page,
-          ...(entry.additional_verified_pages ?? []),
-        ];
-        return {
-          docId: entry.doc_id,
-          title: meta?.title ?? entry.work_label,
-          author: meta?.author,
-          edition:
-            meta && meta.publication_date !== "Desconhecido"
-              ? meta.publication_date
-              : undefined,
-          pages: allPages,
-          authorityTier: entry.authority_tier,
-          classification: "Documento oficial",
-        };
-      }),
-    [visibleEntries, catechismMeta]
-  );
 
   if (!activeComparison) {
     return null;
@@ -483,11 +455,6 @@ export function CatechismCompareClient({
         </p>
       </div>
 
-      {/* Referências Bibliográficas */}
-      <BibliographicReferences
-        heading="Fontes Comparadas neste Tópico"
-        references={bibReferences}
-      />
     </div>
   );
 }

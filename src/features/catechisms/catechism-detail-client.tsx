@@ -28,10 +28,6 @@ import {
   CompletionToggleButton,
   FavoriteButton,
 } from "@/components/ui/favorite-button";
-import {
-  BibliographicReferences,
-  type ReferenceItemProps,
-} from "@/components/ui/bibliographic-references";
 import { normalizeText } from "@/lib/utils";
 
 const PAGE_SIZE = 25;
@@ -119,26 +115,6 @@ export function CatechismDetailClient({
   );
 
   const isTierD = catechism.authority_tier === "D";
-
-  const references: ReferenceItemProps[] = [
-    {
-      docId: catechism.doc_id,
-      title: catechism.title,
-      author: catechism.author,
-      edition:
-        catechism.publisher !== "Desconhecido"
-          ? `${catechism.publisher} (${catechism.publication_date})`
-          : catechism.publication_date,
-      authorityTier: catechism.authority_tier,
-      classification:
-        catechism.authority_tier === "A"
-          ? "Documento oficial"
-          : catechism.authority_tier === "B"
-            ? "Estudo teológico"
-            : "Contextualização histórica",
-      url: officialLink.url,
-    },
-  ];
 
   return (
     <div className="space-y-8">
@@ -803,11 +779,6 @@ export function CatechismDetailClient({
         </section>
       )}
 
-      {/* Referências Bibliográficas */}
-      <BibliographicReferences
-        references={references}
-        editorialNote="Rastreabilidade catalográfica mantida em conformidade com as diretrizes editoriais e direitos de tradução da Santa Sé e editoras católicas."
-      />
     </div>
   );
 }

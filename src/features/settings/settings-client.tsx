@@ -4,10 +4,8 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
-  BookMarked,
   Check,
   Download,
-  ExternalLink,
   Info,
   Lock,
   LogIn,
@@ -22,7 +20,7 @@ import {
   Upload,
   User,
 } from "lucide-react";
-import type { ExternalSourceItem, LiturgicalColorKey } from "@/types/veritas";
+import type { LiturgicalColorKey } from "@/types/veritas";
 import { ARTWORK_CREDITS, CATHOLIC_AVATARS } from "@/config/site";
 import { useVeritas } from "@/components/providers/veritas-provider";
 import { avatarFileSchema, preferencesSchema } from "@/schemas/veritas";
@@ -92,11 +90,7 @@ const FONT_SCALE_OPTIONS: Array<{
   { value: "xlarge", label: "Extra grande", sample: "Aa" },
 ];
 
-export function SettingsClient({
-  externalSources,
-}: {
-  externalSources: ExternalSourceItem[];
-}) {
+export function SettingsClient() {
   const router = useRouter();
   const {
     hydrated,
@@ -346,7 +340,7 @@ export function SettingsClient({
           >
             Personalize seu perfil com avatares católicos, ajuste o tema e as
             cores litúrgicas, controle sua privacidade (LGPD) e consulte as
-            fontes verificadas do projeto.
+            informações do projeto.
           </p>
         </div>
 
@@ -359,7 +353,7 @@ export function SettingsClient({
             { href: "#conta", label: "1. Conta e Perfil" },
             { href: "#aparencia", label: "2. Aparência e Liturgia" },
             { href: "#privacidade", label: "3. Privacidade (LGPD)" },
-            { href: "#sobre", label: "4. Informações e Fontes" },
+            { href: "#sobre", label: "4. Créditos e direitos" },
           ].map((item) => (
             <a
               key={item.href}
@@ -1204,11 +1198,10 @@ export function SettingsClient({
               id="heading-sobre"
               className="font-editorial text-2xl font-semibold"
             >
-              Informações, Fontes e Direitos
+              Informações, Créditos e Direitos
             </h2>
             <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-              Sobre o Veritas, fontes externas verificadas, créditos artísticos
-              e termos de utilização.
+              Sobre o Veritas, créditos artísticos e termos de utilização.
             </p>
           </div>
         </div>
@@ -1232,75 +1225,8 @@ export function SettingsClient({
           </p>
         </div>
 
-        {/* Fontes externas verificadas */}
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <BookMarked
-              className="h-4 w-4"
-              style={{ color: "var(--color-liturgical)" }}
-            />
-            <h3 className="font-editorial text-xl font-semibold">
-              Fontes Externas Verificadas ({externalSources.length})
-            </h3>
-          </div>
-          <div className="grid gap-3 md:grid-cols-2">
-            {externalSources.map((src) => (
-              <article
-                key={src.external_source_id}
-                className="rounded-xl border p-4"
-                style={{
-                  borderColor: "var(--color-border)",
-                  backgroundColor: "var(--color-background)",
-                }}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                  <span className="veritas-liturgical-badge rounded px-2 py-0.5 font-medium">
-                    {src.authority_tier}
-                  </span>
-                  <span style={{ color: "var(--color-text-muted)" }}>
-                    Consultado em {src.consultation_date}
-                  </span>
-                </div>
-                <h4 className="font-editorial mt-2 text-lg font-semibold">
-                  {src.name}
-                </h4>
-                <p
-                  className="mt-1 text-xs leading-relaxed"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {src.role_in_veritas}
-                </p>
-                <p
-                  className="mt-2 text-[11px] leading-relaxed"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  <strong>Direitos e uso:</strong> {src.usage_and_copyright_rules}
-                </p>
-                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
-                  <span
-                    className="text-[11px]"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    Status: {src.availability_status}
-                  </span>
-                  <a
-                    href={src.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-medium hover:underline"
-                    style={{ color: "var(--color-liturgical)" }}
-                  >
-                    <span>Visitar fonte</span>
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-
         {/* Créditos das obras artísticas */}
-        <div className="space-y-3">
+        <div id="creditos" className="scroll-mt-24 space-y-3">
           <h3 className="font-editorial text-xl font-semibold">
             Créditos das Obras Artísticas ({ARTWORK_CREDITS.length} pinturas +{" "}
             {CATHOLIC_AVATARS.length} emblemas)

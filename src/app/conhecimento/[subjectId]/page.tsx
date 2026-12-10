@@ -3,12 +3,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
-  AlertTriangle,
   ArrowLeft,
   ArrowRight,
   BookOpen,
   Crown,
-  FileText,
   Layers,
   Network,
   ShieldCheck,
@@ -18,16 +16,11 @@ import {
   getCatechisms,
   getKnowledgeBranches,
   getKnowledgeSubjectDetail,
-  getReferencesForEntity,
 } from "@/repositories/research-repository";
 import {
   CompletionToggleButton,
   FavoriteButton,
 } from "@/components/ui/favorite-button";
-import {
-  BibliographicReferences,
-  type ReferenceItemProps,
-} from "@/components/ui/bibliographic-references";
 
 const TIER_DESCRIPTION: Record<string, { label: string; desc: string }> = {
   A: {
@@ -77,30 +70,11 @@ export default async function ConhecimentoSubjectPage({
     (s) => s.subject_id !== detail.subject_id
   );
 
-  // Separa obras normativas/formação (A/B/C) de obras Categoria D (exibidas com ressalva explícita)
-  const verifiedSources = detail.sources
-    .filter((s) => s.authority_tier !== "D")
-    .map((s) => ({
-      doc_id: s.doc_id,
-      title: s.title,
-      author: s.author,
-      authority_tier: s.authority_tier,
-      verified_digital_pages: s.verified_digital_pages ?? [],
-    }));
-
-  const tierDSources = detail.sources
-    .filter((s) => s.authority_tier === "D")
-    .map((s) => ({
-      doc_id: s.doc_id,
-      title: s.title,
-      author: s.author,
-      authority_tier: s.authority_tier,
-      verified_digital_pages: s.verified_digital_pages ?? [],
-    }));
-
   // Catecismos relacionados (pelos doc_ids presentes nas fontes ou catecismos principais para Doutrina)
   const allCatechisms = getCatechisms().filter((c) => c.authority_tier !== "D");
-  const sourceDocIds = new Set(verifiedSources.map((s) => s.doc_id));
+  const sourceDocIds = new Set(
+    detail.sources.filter((source) => source.authority_tier !== "D").map((source) => source.doc_id)
+  );
   let relatedCatechisms = allCatechisms.filter((c) =>
     sourceDocIds.has(c.doc_id)
   );
@@ -122,35 +96,6 @@ export default async function ConhecimentoSubjectPage({
             saint.related_docs.some((docId) => sourceDocIds.has(docId))
         );
   const relatedSaints = [...directSaints, ...docMatchedSaints].slice(0, 8);
-
-  // Referências bibliográficas rastreáveis
-  const entityRefs = getReferencesForEntity(detail.subject_id);
-  const bibReferences: ReferenceItemProps[] = [
-    ...entityRefs.map((r) => ({
-      docId: r.doc_id,
-      title: r.title,
-      author: r.author,
-      edition: r.edition,
-      pages: r.digital_page ? [r.digital_page] : undefined,
-      printedPages: r.printed_page ? [r.printed_page] : undefined,
-      section: r.section,
-      url: r.url,
-      consultationDate: r.consultation_date,
-      classification: "Documento oficial" as const,
-    })),
-    ...verifiedSources.slice(0, 8).map((s) => ({
-      docId: s.doc_id,
-      title: s.title,
-      author: s.author,
-      pages: s.verified_digital_pages.slice(0, 8),
-      authorityTier: s.authority_tier,
-      classification: (s.authority_tier === "A"
-        ? "Documento oficial"
-        : s.authority_tier === "B"
-          ? "Estudo teológico"
-          : "Contextualização histórica") as ReferenceItemProps["classification"],
-    })),
-  ];
 
   const tierACount = detail.authority_distribution.A ?? 0;
   const tierBCount = detail.authority_distribution.B ?? 0;
@@ -275,150 +220,6 @@ export default async function ConhecimentoSubjectPage({
             );
           })}
         </div>
-      </section>
-
-      {/* Documentos Verificados com Páginas Digitais */}
-      <section className="space-y-4">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 className="font-editorial flex items-center gap-2 text-2xl font-semibold">
-              <FileText
-                className="h-5 w-5"
-                style={{ color: "var(--color-liturgical)" }}
-              />
-              Documentos Verificados ({verifiedSources.length})
-            </h2>
-            <p
-              className="text-xs sm:text-sm"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              Obras do acervo com páginas digitais verificadas por extração
-              textual. Clique para abrir na Biblioteca Católica.
-            </p>
-          </div>
-          {detail.branch_id === "RAMO-01" && (
-            <Link
-              href="/catecismos"
-              className="veritas-btn-secondary inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium"
-            >
-              <BookOpen className="h-3.5 w-3.5" />
-              Ir à Central de Catecismos
-            </Link>
-          )}
-        </div>
-
-        <div className="grid gap-3 md:grid-cols-2">
-          {verifiedSources.map((src) => (
-            <article
-              key={src.doc_id}
-              className="veritas-surface flex flex-col justify-between rounded-xl p-4"
-            >
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="veritas-liturgical-badge rounded px-2 py-0.5 text-[11px] font-medium">
-                    Categoria {src.authority_tier}
-                  </span>
-                  <span
-                    className="text-[11px] font-mono"
-                    style={{ color: "var(--color-text-muted)" }}
-                  >
-                    {src.doc_id}
-                  </span>
-                </div>
-
-                <h3 className="font-editorial mt-2 text-lg font-semibold leading-snug">
-                  <Link
-                    href={`/biblioteca/${src.doc_id}`}
-                    className="hover:underline"
-                  >
-                    {src.title}
-                  </Link>
-                </h3>
-                <p
-                  className="mt-1 text-xs"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  Autor: {src.author}
-                </p>
-
-                {src.verified_digital_pages.length > 0 && (
-                  <div className="mt-3">
-                    <span
-                      className="text-[11px] font-medium"
-                      style={{ color: "var(--color-text-muted)" }}
-                    >
-                      Páginas digitais verificadas:
-                    </span>
-                    <div className="mt-1.5 flex flex-wrap gap-1.5">
-                      {src.verified_digital_pages.slice(0, 8).map((page) => (
-                        <Link
-                          key={page}
-                          href={`/biblioteca/${src.doc_id}?pagina=${page}`}
-                          className="rounded border px-2 py-0.5 text-[11px] font-medium tabular-nums transition-colors hover:border-[var(--color-liturgical)]"
-                          style={{
-                            borderColor: "var(--color-border)",
-                            backgroundColor: "var(--color-background)",
-                            color: "var(--color-text)",
-                          }}
-                        >
-                          p. {page}
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div
-                className="mt-4 border-t pt-3"
-                style={{ borderColor: "var(--color-border)" }}
-              >
-                <Link
-                  href={`/biblioteca/${src.doc_id}`}
-                  className="inline-flex items-center gap-1 text-xs font-medium hover:underline"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  Abrir ficha completa na Biblioteca
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        {/* Ressalva para itens Categoria D, quando presentes */}
-        {tierDSources.length > 0 && (
-          <div
-            className="rounded-xl border p-4 text-xs"
-            style={{
-              borderColor: "var(--color-border)",
-              backgroundColor: "var(--color-surface-elevated)",
-            }}
-          >
-            <div className="flex items-center gap-2 font-semibold">
-              <AlertTriangle className="h-4 w-4" />
-              Registro Documental com Ressalva Editorial (Categoria D)
-            </div>
-            <p className="mt-1" style={{ color: "var(--color-text-muted)" }}>
-              Existem {tierDSources.length} obra(s) de Categoria D catalogadas
-              para fins de pesquisa histórica crítica, não utilizadas como fonte
-              normativa da Igreja:{" "}
-              {tierDSources.map((d, idx) => (
-                <React.Fragment key={d.doc_id}>
-                  {idx > 0 ? "; " : ""}
-                  <Link
-                    href={`/biblioteca/${d.doc_id}`}
-                    className="underline"
-                    style={{ color: "var(--color-text)" }}
-                  >
-                    {d.title} ({d.doc_id})
-                  </Link>
-                </React.Fragment>
-              ))}
-              .
-            </p>
-          </div>
-        )}
       </section>
 
       {/* Catecismos e Santos Relacionados */}
@@ -592,11 +393,6 @@ export default async function ConhecimentoSubjectPage({
         </section>
       )}
 
-      {/* Referências Bibliográficas */}
-      <BibliographicReferences
-        references={bibReferences}
-        editorialNote="Todas as páginas digitais indicadas foram verificadas no acervo indexado do Projeto Veritas. Obras da Categoria D são mantidas separadas e nunca empregadas como norma doutrinária."
-      />
     </div>
   );
 }

@@ -1,23 +1,69 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () => {
-  test("Início exibe os 3 pilares diários, tempo litúrgico e persiste favorito em Minha Coleção", async ({
+  test("Início revela os três pilares em duas etapas e mantém o favorito acessível", async ({
     page,
   }) => {
-    await page.goto("/inicio");
+    await page.goto("/inicio?data=2026-12-10");
     const main = page.getByRole("main");
-    await expect(main.getByText("Os Três Pilares de Hoje")).toBeVisible();
-    await expect(main.getByText("Pilar I · Curiosidade Católica")).toBeVisible();
-    await expect(main.getByText("Pilar II · Estudo e Meditação")).toBeVisible();
-    await expect(main.getByText("Pilar III · Oração do Dia")).toBeVisible();
+    await expect(main.getByRole("heading", { level: 1 })).toContainText("Os Três Pilares");
+    const curiosity = main.getByRole("button", { name: "Curiosidade Católica" });
+    const study = main.getByRole("button", { name: "Estudo e Meditação" });
+    const prayer = main.getByRole("button", { name: "Oração do Dia" });
+    await expect(curiosity).toHaveAttribute("aria-expanded", "false");
+    await expect(study).toBeVisible();
+    await expect(prayer).toBeVisible();
+    await expect(main.getByRole("article")).toHaveCount(0);
+    await expect(main.getByRole("link", { name: "Santo Rosário" })).toHaveCount(0);
 
-    const favBtn = main.getByRole("button", { name: "Favoritar" }).first();
-    await favBtn.click();
-    await expect(main.getByRole("button", { name: "Salvo na coleção" }).first()).toBeVisible();
+    await study.click();
+    await expect(main.getByRole("article").getByRole("heading", { level: 2 })).toBeVisible();
+    await expect(main.getByRole("heading", { name: "Meditação", exact: true })).toHaveCount(0);
+    await main.getByRole("button", { name: "Saber mais" }).click();
+    await expect(main.getByRole("heading", { name: "Meditação", exact: true })).toBeVisible();
+
+    await prayer.click();
+    await expect(study).toHaveAttribute("aria-expanded", "false");
+    await expect(main.getByRole("link", { name: "Consultar a oração" })).toHaveCount(0);
+    await main.getByRole("button", { name: "Saber mais" }).click();
+    await expect(main.getByRole("link", { name: "Consultar a oração" })).toBeVisible();
+
+    await curiosity.click();
+    const title = await main.getByRole("article").getByRole("heading").innerText();
+    await expect(main.getByRole("button", { name: "Favoritar" })).toHaveCount(0);
+    await main.getByRole("button", { name: "Saber mais" }).click();
+    await main.getByRole("button", { name: "Favoritar" }).click();
+    await expect(main.getByRole("button", { name: "Salvo na coleção" })).toBeVisible();
 
     await page.goto("/minha-colecao");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Minha Coleção/i);
-    await expect(page.getByRole("main").getByText(/Exame de Consciência/i).first()).toBeVisible();
+    await main.getByRole("link", { name: new RegExp(title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")) }).click();
+    await expect(page).toHaveURL(/pilar=curiosidade/);
+    await expect(main.getByRole("article").getByRole("heading")).toHaveText(title);
+    await expect(main.getByRole("button", { name: "Recolher detalhes" })).toBeVisible();
+  });
+
+  test("Referências no rodapé reúne fontes, citações e documentos pesquisáveis", async ({ page }) => {
+    await page.goto("/inicio");
+    const footer = page.getByRole("contentinfo");
+    await expect(footer.getByRole("link", { name: "Créditos" })).toBeVisible();
+    await footer.getByRole("link", { name: "Referências" }).click();
+
+    const main = page.getByRole("main");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Referências");
+    await expect(main.getByRole("list", { name: "Resultados" }).getByRole("listitem")).toHaveCount(30);
+    await main.getByRole("link", { name: "Próxima" }).click();
+    await expect(page).toHaveURL(/pagina=2/);
+    await expect(main.getByText(/^Página 2 de /)).toBeVisible();
+
+    await main.getByRole("link", { name: /Documentos do acervo \(655\)/ }).click();
+    await main.getByRole("searchbox").fill("DOC-0106");
+    await main.getByRole("button", { name: "Buscar" }).click();
+    const results = main.getByRole("list", { name: "Resultados" });
+    await expect(results.getByRole("listitem")).toHaveCount(1);
+    await expect(results.getByRole("link")).toHaveAttribute("href", "/biblioteca/DOC-0106");
+
+    await page.goto("/referencias?tipo=fontes");
+    await expect(main.getByRole("link", { name: /Santa Sé/ }).first()).toBeVisible();
   });
 
   test("Exame de Consciência (Confessio) opera em memória volátil e limpa respostas", async ({

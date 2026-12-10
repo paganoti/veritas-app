@@ -1,12 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
-  BookOpen,
   Check,
   Maximize2,
   Minimize2,
@@ -38,7 +35,6 @@ interface RosaryClientProps {
   formattedDate: string;
   seasonName: string;
   monthlyArt: MonthlySacredArtInfo;
-  docMeta: Record<string, { title: string; author: string }>;
 }
 
 const SESSION_STORAGE_KEY = "veritas_rosary_session_v2";
@@ -87,7 +83,6 @@ export function RosaryClient({
   formattedDate,
   seasonName,
   monthlyArt,
-  docMeta,
 }: RosaryClientProps) {
   const [selectedSetId, setSelectedSetId] = useState<string>(recommendedSetId);
   const [inSession, setInSession] = useState(false);
@@ -1062,25 +1057,6 @@ export function RosaryClient({
                 ))}
               </div>
 
-              {/* Referências documentais do acervo */}
-              {modalMystery.related_docs.length > 0 && (
-                <div className="space-y-1.5 text-xs">
-                  <p className="veritas-eyebrow">Referências no Veritas</p>
-                  <div className="flex flex-wrap gap-2">
-                    {modalMystery.related_docs.slice(0, 3).map((docId) => (
-                      <Link
-                        key={docId}
-                        href={`/biblioteca/${docId}`}
-                        className="veritas-btn-secondary inline-flex min-h-[36px] items-center gap-1 px-3 py-1 text-xs"
-                      >
-                        <BookOpen className="h-3 w-3" />
-                        <span>{docMeta[docId]?.title ?? docId}</span>
-                        <ArrowUpRight className="h-3 w-3" />
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
             </div>
 
             {/* Rodapé fixo do modal */}

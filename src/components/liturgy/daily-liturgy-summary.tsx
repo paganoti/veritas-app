@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, BookOpenCheck, Sparkles } from "lucide-react";
+import { ArrowRight, BookOpenCheck } from "lucide-react";
 import type { DailyLiturgyBundle } from "@/services/daily-liturgy";
 
 interface DailyLiturgySummaryProps {
@@ -16,7 +16,7 @@ interface DailyLiturgySummaryProps {
 export function DailyLiturgySummary({
   dailyLiturgy,
 }: DailyLiturgySummaryProps) {
-  const { liturgy, liturgicalWeekLabel, saintHighlight, readings } =
+  const { liturgy, liturgicalWeekLabel, readings } =
     dailyLiturgy;
 
   const readingRows = [
@@ -53,7 +53,7 @@ export function DailyLiturgySummary({
         </span>
       </div>
 
-      {/* Corpo com data, semana litúrgica, santo do dia e referências */}
+      {/* Data, semana litúrgica e leituras */}
       <div className="space-y-5 p-5 sm:p-6">
         <div className="space-y-1">
           <p
@@ -62,9 +62,9 @@ export function DailyLiturgySummary({
           >
             {liturgy.formattedDate} · {dailyLiturgy.lectionaryCycleLabel}
           </p>
-          <h3 className="font-editorial text-2xl font-normal leading-snug sm:text-3xl">
+          <h2 className="font-editorial text-2xl font-normal leading-snug sm:text-3xl">
             {liturgicalWeekLabel}
-          </h3>
+          </h2>
           {liturgy.celebrationName &&
             liturgy.celebrationName !== liturgicalWeekLabel && (
               <p
@@ -75,42 +75,6 @@ export function DailyLiturgySummary({
               </p>
             )}
         </div>
-
-        {/* Santo / Memória do dia */}
-        {saintHighlight && (
-          <div
-            className="flex items-start gap-3 rounded-xl border px-4 py-3"
-            style={{
-              backgroundColor: "var(--color-background)",
-              borderColor: "var(--color-hairline)",
-            }}
-          >
-            <span
-              className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg"
-              style={{
-                backgroundColor: "var(--color-liturgical-soft)",
-                color: "var(--color-liturgical)",
-              }}
-              aria-hidden="true"
-            >
-              <Sparkles className="h-4 w-4" strokeWidth={1.75} />
-            </span>
-            <div className="min-w-0">
-              <Link
-                href={saintHighlight.href}
-                className="text-sm font-medium hover:text-[var(--color-liturgical)]"
-              >
-                {saintHighlight.name}
-              </Link>
-              <p
-                className="text-xs leading-relaxed"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                {saintHighlight.subtitle}
-              </p>
-            </div>
-          </div>
-        )}
 
         {/* Tabela limpa de referências das leituras */}
         <dl

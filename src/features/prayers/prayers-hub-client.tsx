@@ -8,7 +8,6 @@ import {
   CalendarDays,
   Check,
   Clock,
-  ExternalLink,
   Flame,
   Focus,
   HeartHandshake,
@@ -20,7 +19,6 @@ import {
 } from "lucide-react";
 import type {
   DevotionItem,
-  ExternalSourceItem,
   LiturgicalDayInfo,
   NovenaItem,
   PrayerCatalogItem,
@@ -318,7 +316,6 @@ export function PrayersHubClient({
   prayers,
   devotions,
   novenas,
-  externalSources,
   liturgy,
   docTitles,
   initialQuery,
@@ -327,7 +324,6 @@ export function PrayersHubClient({
   prayers: PrayerCatalogItem[];
   devotions: DevotionItem[];
   novenas: NovenaItem[];
-  externalSources: ExternalSourceItem[];
   liturgy: LiturgicalDayInfo;
   docTitles: Record<string, { title: string; author: string }>;
   initialQuery: string;
@@ -394,15 +390,6 @@ export function PrayersHubClient({
     () => filteredPrayers.slice(0, visibleCount),
     [filteredPrayers, visibleCount]
   );
-
-  const officialExternalLinks = useMemo(() => {
-    return externalSources.filter(
-      (s) =>
-        s.url.includes("vatican.va") ||
-        s.url.includes("cnbb.org.br") ||
-        s.url.includes("cancaonova.com")
-    );
-  }, [externalSources]);
 
   const activeFormula = selectedPrayer
     ? findTraditionalFormula(selectedPrayer)
@@ -1167,9 +1154,11 @@ export function PrayersHubClient({
                   style={{ color: "var(--color-text-muted)" }}
                 >
                   Texto proclamado na Santa Missa conforme o Missal Romano e o
-                  Lecionário aprovado pela CNBB e pela Santa Sé. Consulte nos
-                  portais oficiais abaixo.
+                  Lecionário aprovado pela CNBB e pela Santa Sé.
                 </p>
+                <Link href="/liturgia" className="veritas-editorial-link mt-2 inline-block text-xs">
+                  Ver a liturgia do dia
+                </Link>
               </div>
 
               <div
@@ -1217,7 +1206,7 @@ export function PrayersHubClient({
                   conteúdo editorial formativo.
                 </p>
                 <Link
-                  href="/inicio"
+                  href="/inicio?pilar=estudo"
                   className="mt-2 inline-block text-xs font-medium underline"
                   style={{ color: "var(--color-liturgical)" }}
                 >
@@ -1226,46 +1215,6 @@ export function PrayersHubClient({
               </div>
             </div>
 
-            {/* Links oficiais verificados */}
-            <div className="mt-6">
-              <h3 className="font-editorial text-xl font-semibold">
-                Portais oficiais e complementares verificados
-              </h3>
-              <div className="mt-3 grid gap-3 md:grid-cols-3">
-                {officialExternalLinks.map((src) => (
-                  <a
-                    key={src.external_source_id}
-                    href={src.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group rounded-xl border p-4 transition-colors hover:border-[var(--color-liturgical)]"
-                    style={{
-                      borderColor: "var(--color-border)",
-                      backgroundColor: "var(--color-background)",
-                    }}
-                  >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="veritas-liturgical-badge rounded px-2 py-0.5 text-[11px] font-medium">
-                        Categoria {src.authority_tier}
-                      </span>
-                      <ExternalLink
-                        className="h-3.5 w-3.5"
-                        style={{ color: "var(--color-liturgical)" }}
-                      />
-                    </div>
-                    <p className="mt-2 font-medium text-sm group-hover:underline">
-                      {src.name}
-                    </p>
-                    <p
-                      className="mt-1 text-xs leading-relaxed"
-                      style={{ color: "var(--color-text-muted)" }}
-                    >
-                      {src.role_in_veritas}
-                    </p>
-                  </a>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
       )}
@@ -1343,8 +1292,7 @@ export function PrayersHubClient({
                   A edição oficial completa da Liturgia das Horas em língua
                   portuguesa (CNBB / Paulus / Vozes / Ave-Maria / Paulinas) é
                   protegida por direitos autorais e requer edição licenciada.
-                  Para rezar o texto oficial do dia, utilize uma edição impressa
-                  ou os portais oficiais indicados abaixo.
+                  Para rezar o texto oficial do dia, consulte uma edição licenciada.
                 </p>
               </div>
             </div>
@@ -1400,29 +1348,6 @@ export function PrayersHubClient({
             </div>
 
             {/* Links oficiais */}
-            <div
-              className="mt-6 flex flex-wrap items-center gap-3 border-t pt-5"
-              style={{ borderColor: "var(--color-border)" }}
-            >
-              <span
-                className="text-xs font-medium"
-                style={{ color: "var(--color-text-muted)" }}
-              >
-                Fontes oficiais para consulta externa:
-              </span>
-              {officialExternalLinks.map((src) => (
-                <a
-                  key={src.external_source_id}
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="veritas-btn-secondary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-medium"
-                >
-                  {src.name}
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              ))}
-            </div>
           </div>
         </section>
       )}

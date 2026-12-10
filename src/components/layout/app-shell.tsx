@@ -578,10 +578,16 @@ export function AppShell({
             </p>
             <div className="flex flex-wrap gap-5">
               <Link
-                href="/configuracoes#sobre"
+                href="/configuracoes#creditos"
                 className="transition-colors hover:text-[var(--color-text)]"
               >
-                Fontes e Créditos
+                Créditos
+              </Link>
+              <Link
+                href="/referencias"
+                className="transition-colors hover:text-[var(--color-text)]"
+              >
+                Referências
               </Link>
               <Link
                 href="/exame-de-consciencia"

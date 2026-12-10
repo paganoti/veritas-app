@@ -704,8 +704,7 @@ export function KnowledgeTreeClient({
                       className="mt-1.5 text-xs leading-relaxed"
                       style={{ color: "var(--color-text-muted)" }}
                     >
-                      {stats.totalBranches} ramos · {stats.totalSubjects} assuntos ·
-                      fontes verificadas
+                      {stats.totalBranches} ramos · {stats.totalSubjects} assuntos
                     </p>
                   </div>
 
@@ -940,42 +939,6 @@ export function KnowledgeTreeClient({
                   </div>
                 </div>
 
-                {/* Principais obras verificadas */}
-                {selectedSubjectPreview.top_sources.length > 0 && (
-                  <div>
-                    <h3 className="text-xs font-semibold uppercase tracking-wide" style={{ color: "var(--color-text-muted)" }}>
-                      Principais fontes verificadas
-                    </h3>
-                    <ul className="mt-2 space-y-1.5">
-                      {selectedSubjectPreview.top_sources.map((src) => (
-                        <li key={src.doc_id} className="text-xs">
-                          <Link
-                            href={`/biblioteca/${src.doc_id}`}
-                            className="flex items-start justify-between gap-2 rounded-lg border px-2.5 py-2 transition-colors hover:opacity-90"
-                            style={{
-                              borderColor: "var(--color-border)",
-                              backgroundColor: "var(--color-background)",
-                            }}
-                          >
-                            <span className="font-medium leading-snug">
-                              {src.title}
-                            </span>
-                            <span
-                              className="shrink-0 rounded px-1.5 py-0.5 text-[10px] font-semibold"
-                              style={{
-                                backgroundColor: "var(--color-liturgical-soft)",
-                                color: "var(--color-liturgical)",
-                              }}
-                            >
-                              Cat. {src.authority_tier}
-                            </span>
-                          </Link>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-
                 {/* Santos vinculados */}
                 {selectedSubjectPreview.related_saints.length > 0 && (
                   <div>
@@ -1088,7 +1051,7 @@ export function KnowledgeTreeClient({
                     style={{ color: "var(--color-text-muted)" }}
                   >
                     Selecione qualquer assunto expandido à direita na árvore para
-                    inspecionar fontes, autoridade e conexões, ou clique abaixo:
+                    inspecionar autoridade e conexões, ou clique abaixo:
                   </p>
                 </div>
 
@@ -1189,7 +1152,7 @@ export function KnowledgeTreeClient({
                         className="h-2 w-2 rounded-full"
                         style={{ backgroundColor: "var(--color-liturgical)" }}
                       />
-                      Clique em um assunto para ver fontes, santos e conexões.
+                      Clique em um assunto para ver santos e conexões.
                     </li>
                   </ul>
                 </div>

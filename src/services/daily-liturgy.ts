@@ -28,6 +28,7 @@ export interface DailyLiturgyBundle {
     name: string;
     subtitle: string;
     href: string;
+    isSaintMemory: boolean;
   } | null;
   hasSecondReading: boolean;
   readings: {
@@ -185,8 +186,6 @@ const ADVENT_WEEKDAY_READINGS: Record<string, VerifiedReadingSet> = {
     first: "Is 41,13-20",
     psalm: "Sl 144(145),1.9-13ab",
     gospel: "Mt 11,11-15",
-    saintName: "Nossa Senhora de Loreto",
-    saintSubtitle: "Memória facultativa que recorda a Santa Casa da Encarnação em Nazaré.",
   },
   "advento-2-5": { first: "Is 48,17-19", psalm: "Sl 1,1-4.6", gospel: "Mt 11,16-19" },
   "advento-2-6": { first: "Eclo 48,1-4.9-11", psalm: "Sl 79(80),2ac.3b.15-16.18-19", gospel: "Mt 17,10-13" },
@@ -196,7 +195,7 @@ const FIXED_SAINTS_MEMORIES: Record<string, { name: string; subtitle: string; hr
   "12-07": { name: "Santo Ambrósio de Milão", subtitle: "Bispo e Doutor da Igreja, mestre de Santo Agostinho.", href: "/santos/SNT-015" },
   "12-08": { name: "Imaculada Conceição de Maria", subtitle: "Solenidade da Mãe de Deus preservada de toda mancha.", href: "/santos" },
   "12-09": { name: "São João Diego", subtitle: "Mensageiro de Nossa Senhora de Guadalupe.", href: "/santos" },
-  "12-10": { name: "Nossa Senhora de Loreto", subtitle: "Memória mariana que venera a Santa Casa de Nazaré.", href: "/santos" },
+  "12-10": { name: "Nossa Senhora de Loreto", subtitle: "Memória mariana que recorda a Santa Casa da Encarnação em Nazaré.", href: "/santos" },
   "12-11": { name: "São Dâmaso I, Papa", subtitle: "Pontífice que confiou a São Jerônimo a tradução da Vulgata.", href: "/santos" },
   "12-12": { name: "Nossa Senhora de Guadalupe", subtitle: "Padroeira da América Latina.", href: "/santos" },
   "12-13": { name: "Santa Luzia, Virgem e Mártir", subtitle: "Testemunha da luz de Cristo em Siracusa.", href: "/santos" },
@@ -342,14 +341,16 @@ export function resolveDailyLiturgy(
         name: verifiedSet.saintName,
         subtitle: verifiedSet.saintSubtitle ?? liturgy.liturgicalNote,
         href: saintMemory?.href ?? "/santos",
+        isSaintMemory: true,
       }
     : saintMemory
-      ? saintMemory
+      ? { ...saintMemory, isSaintMemory: true }
       : liturgy.celebrationName
         ? {
             name: liturgy.celebrationName,
             subtitle: liturgy.liturgicalNote,
             href: "/santos",
+            isSaintMemory: false,
           }
         : null;
 

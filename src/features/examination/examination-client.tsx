@@ -38,10 +38,6 @@ import {
   VeritasOptionButton,
 } from "@/components/ui/veritas-controls";
 import {
-  BibliographicReferences,
-  type ReferenceItemProps,
-} from "@/components/ui/bibliographic-references";
-import {
   CLOSING_ACT_OF_CONTRITION,
   CONFESSION_GUIDE_STEPS,
   INTENTION_OPTIONS,
@@ -73,7 +69,6 @@ type ExamStage =
 
 interface ExaminationClientProps {
   foundations: ExaminationFoundation[];
-  references: ReferenceItemProps[];
 }
 
 function getIntentionIcon(id: ExaminationIntentionId) {
@@ -127,7 +122,6 @@ function getLifeStageIcon(id: LifeStageId) {
 
 export function ExaminationClient({
   foundations,
-  references,
 }: ExaminationClientProps) {
   const { focusMode, setFocusMode } = useVeritas();
 
@@ -1516,11 +1510,6 @@ export function ExaminationClient({
             </div>
           </div>
 
-          <BibliographicReferences
-            heading="Fontes Verificadas deste Exame"
-            references={references}
-            editorialNote="Todas as referências bíblicas, magisteriais e obras pastorais acima provêm do acervo documental verificado do Projeto Veritas."
-          />
         </section>
       )}
 
@@ -1694,10 +1683,6 @@ export function ExaminationClient({
             </div>
           )}
 
-          <BibliographicReferences
-            heading="Referências Bibliográficas e Rastreabilidade"
-            references={references}
-          />
 
           <footer
             className="flex flex-wrap items-center justify-between gap-3 border-t pt-6"

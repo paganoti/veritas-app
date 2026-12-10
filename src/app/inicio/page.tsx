@@ -1,10 +1,10 @@
 import React from "react";
 import {
-  getRecentDailyFormationsHistory,
-  resolveDailyFormation,
-} from "@/services/daily-formation";
+  getAllPrayersCatalog,
+  getSaintForFeastDay,
+} from "@/repositories/research-repository";
+import { resolveDailyFormation } from "@/services/daily-formation";
 import { resolveDailyLiturgy } from "@/services/daily-liturgy";
-import { getMonthlySacredArt } from "@/services/monthly-sacred-art";
 import { getDatePartsInTimezone, parseIsoDateParts } from "@/lib/utils";
 import { DailyFormationView } from "@/features/daily-formation/daily-formation-view";
 
@@ -13,26 +13,35 @@ export const dynamic = "force-dynamic";
 export default async function InicioPage({
   searchParams,
 }: {
-  searchParams: Promise<{ data?: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const params = await searchParams;
   const tz = process.env.APP_TIMEZONE || "America/Fortaleza";
   const todayIso = getDatePartsInTimezone(new Date(), tz).iso;
-  const targetDate = params.data || todayIso;
-
-  const bundle = resolveDailyFormation(targetDate, tz);
-  const history = getRecentDailyFormationsHistory(todayIso, 6);
-  const dailyLiturgy = resolveDailyLiturgy(bundle.dateIso, tz);
+  const targetDate = params.data ?? params.date;
+  const bundle = resolveDailyFormation(
+    typeof targetDate === "string" ? targetDate : todayIso,
+    tz
+  );
   const dateParts = parseIsoDateParts(bundle.dateIso);
-  const monthlyArt = getMonthlySacredArt(dateParts?.month ?? 12);
+  const dailyLiturgy = resolveDailyLiturgy(bundle.dateIso, tz);
+  const feastSaint = dateParts
+    ? getSaintForFeastDay(dateParts.month, dateParts.day)
+    : null;
+  const catalogPrayer = getAllPrayersCatalog().find(
+    (prayer) => prayer.prayer_id === bundle.dailyPrayer.prayer_ref_id
+  );
+  const pillar = typeof params.pilar === "string" ? params.pilar : undefined;
 
   return (
     <DailyFormationView
+      key={`${bundle.dateIso}:${pillar ?? ""}`}
       bundle={bundle}
-      history={history}
       isToday={bundle.dateIso === todayIso}
       dailyLiturgy={dailyLiturgy}
-      monthlyArt={monthlyArt}
+      feastSaint={feastSaint}
+      catalogPrayer={catalogPrayer}
+      initialPillar={pillar}
     />
   );
 }

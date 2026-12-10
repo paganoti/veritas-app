@@ -36,10 +36,6 @@ import {
   CompletionToggleButton,
   FavoriteButton,
 } from "@/components/ui/favorite-button";
-import {
-  BibliographicReferences,
-  type ReferenceItemProps,
-} from "@/components/ui/bibliographic-references";
 import { normalizeText } from "@/lib/utils";
 
 type LevelKey = "Iniciante" | "Intermediário" | "Avançado";
@@ -418,32 +414,6 @@ export function ApologeticsClient({
           <div className="space-y-5">
             {filteredQA.map((qa) => {
               const isOpen = expandedQaIds.includes(qa.qa_id);
-              const bibRefs: ReferenceItemProps[] = [
-                ...qa.magisterial_references.map((m) => ({
-                  docId: m.doc_id,
-                  title: m.title,
-                  author: docTitleMap[m.doc_id]?.author,
-                  pages: m.digital_pages,
-                  authorityTier: "A" as const,
-                  classification: "Documento oficial" as const,
-                })),
-                ...qa.historical_references.map((h) => ({
-                  docId: h.doc_id,
-                  title: h.title,
-                  author: docTitleMap[h.doc_id]?.author,
-                  pages: h.digital_pages,
-                  authorityTier: "B" as const,
-                  classification: "Contextualização histórica" as const,
-                })),
-                ...qa.complementary_doc_ids
-                  .filter((id) => docTitleMap[id])
-                  .map((id) => ({
-                    docId: id,
-                    title: docTitleMap[id].title,
-                    author: docTitleMap[id].author,
-                    classification: "Estudo teológico" as const,
-                  })),
-              ];
 
               return (
                 <article
@@ -553,7 +523,7 @@ export function ApologeticsClient({
                       >
                         {isOpen
                           ? "Recolher fundamentação completa"
-                          : "Ler fundamentação, nuances e fontes"}
+                          : "Ler fundamentação e nuances"}
                         {isOpen ? (
                           <ChevronUp className="h-3.5 w-3.5" />
                         ) : (
@@ -607,11 +577,6 @@ export function ApologeticsClient({
                         </div>
                       </div>
 
-                      {/* Referências Magisteriais, Históricas e Complementares */}
-                      <BibliographicReferences
-                        heading="Fontes Magisteriais, Históricas e Complementares"
-                        references={bibRefs}
-                      />
                     </div>
                   )}
                 </article>

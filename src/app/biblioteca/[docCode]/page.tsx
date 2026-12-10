@@ -27,17 +27,11 @@ import {
   getAllSaints,
   getDocumentByCode,
   getKnowledgeSubjectDetail,
-  getReferencesForEntity,
 } from "@/repositories/research-repository";
 import {
   CompletionToggleButton,
   FavoriteButton,
 } from "@/components/ui/favorite-button";
-import {
-  BibliographicReferences,
-  type ContentClassificationBadge,
-  type ReferenceItemProps,
-} from "@/components/ui/bibliographic-references";
 import { PdfReaderClient } from "@/features/library/pdf-reader-client";
 
 interface CoverPalette {
@@ -194,21 +188,6 @@ const TEXT_QUALITY_LABELS: Record<string, string> = {
   sem_camada_texto_escaneado: "PDF escaneado sem camada de texto (OCR pendente)",
 };
 
-function getClassificationForTier(
-  tier: AuthorityTier
-): ContentClassificationBadge {
-  switch (tier) {
-    case "A":
-      return "Documento oficial";
-    case "B":
-      return "Estudo teológico";
-    case "C":
-      return "Contextualização histórica";
-    case "D":
-      return "Reflexão editorial";
-  }
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -269,46 +248,6 @@ export default async function LibraryDocumentDetailPage({
   const duplicateMasterDoc = doc.exact_duplicate_of
     ? getDocumentByCode(doc.exact_duplicate_of)
     : null;
-
-  // Monta referências bibliográficas verificadas
-  const linkedRefs = getReferencesForEntity(doc.doc_id);
-  const isMagisterial =
-    doc.authority_tier === "A" ||
-    doc.publisher.toLowerCase().includes("vaticano") ||
-    doc.publisher.toLowerCase().includes("santa sé") ||
-    doc.copyright_status.includes("magisterio");
-
-  const references: ReferenceItemProps[] = [
-    {
-      docId: doc.doc_id,
-      title: doc.subtitle ? `${doc.title} — ${doc.subtitle}` : doc.title,
-      author: doc.author,
-      edition:
-        doc.edition !== "Desconhecido"
-          ? `${doc.edition}${doc.publisher !== "Desconhecido" ? ` · ${doc.publisher}` : ""}`
-          : doc.publisher !== "Desconhecido"
-            ? doc.publisher
-            : undefined,
-      section: doc.primary_category,
-      authorityTier: doc.authority_tier,
-      classification: getClassificationForTier(doc.authority_tier),
-      url: isMagisterial
-        ? `https://www.vatican.va/content/vatican/pt/search.html?q=${encodeURIComponent(doc.title)}`
-        : null,
-      consultationDate: "2026-12-09",
-    },
-    ...linkedRefs.map((ref) => ({
-      docId: ref.doc_id,
-      title: ref.title,
-      author: ref.author,
-      edition: ref.edition,
-      pages: ref.digital_page !== null ? [ref.digital_page] : undefined,
-      printedPages: ref.printed_page ? [ref.printed_page] : undefined,
-      section: ref.section,
-      url: ref.url,
-      consultationDate: ref.consultation_date,
-    })),
-  ];
 
   const languageLabel = LANGUAGE_LABELS[doc.language] ?? doc.language;
   const copyrightDescription =
@@ -889,11 +828,6 @@ export default async function LibraryDocumentDetailPage({
         </section>
       )}
 
-      {/* Referências Bibliográficas e Rastreabilidade */}
-      <BibliographicReferences
-        references={references}
-        editorialNote="Metadados bibliográficos verificados a partir do catálogo curado do Veritas. O texto integral não é publicado neste ambiente público para pleno respeito aos direitos autorais."
-      />
     </div>
   );
 }

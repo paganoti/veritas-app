@@ -80,11 +80,13 @@ test.describe("Santo Rosário, Arte Sacra Mensal e Liturgia Diária — E2E Real
     const main = page.getByRole("main");
 
     // 3 Pilares continuam preservados como funcionalidade principal
-    await expect(main.getByText("Os Três Pilares de Hoje")).toBeVisible();
+    await expect(main.getByRole("heading", { level: 1 })).toContainText("Os Três Pilares");
     // Bloco compacto de Liturgia do Dia presente
     await expect(main.getByText("Liturgia do dia")).toBeVisible();
     await expect(main.getByText("Is 41,13-20")).toBeVisible();
     await expect(main.getByText("Mt 11,11-15")).toBeVisible();
+    await expect(main.getByRole("heading", { name: "Nossa Senhora de Loreto" })).toBeVisible();
+    await expect(main.getByText(/Santa Casa da Encarnação/)).toBeVisible();
 
     // Navega para a página completa da liturgia
     await main.getByRole("link", { name: /Ver a liturgia completa/i }).click();

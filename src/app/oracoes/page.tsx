@@ -4,7 +4,6 @@ import {
   getAllPrayersCatalog,
   getDevotions,
   getDocumentByCode,
-  getExternalSources,
   getNovenas,
 } from "@/repositories/research-repository";
 import { resolveLiturgicalDay } from "@/services/liturgical-calendar";
@@ -29,7 +28,6 @@ export default async function OracoesPage({
   const prayers = getAllPrayersCatalog();
   const devotions = getDevotions();
   const novenas = getNovenas();
-  const externalSources = getExternalSources();
   const liturgy = resolveLiturgicalDay(new Date(), tz);
 
   // Resolve títulos dos documentos referenciados para enriquecer links da Biblioteca
@@ -53,7 +51,6 @@ export default async function OracoesPage({
       prayers={prayers}
       devotions={devotions}
       novenas={novenas}
-      externalSources={externalSources}
       liturgy={liturgy}
       docTitles={docTitles}
       initialQuery={params.q ?? ""}

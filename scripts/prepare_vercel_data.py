@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Prepara uma cópia leve e sanitizada dos 25 datasets JSON/JSONL de ../veritas-research/
+Prepara uma cópia leve e sanitizada dos datasets JSON/JSONL de ../veritas-research/
 dentro de veritas-app/veritas-research/ para deploy autossuficiente na Vercel.
 
 Garantias de segurança e direitos autorais:
@@ -38,10 +38,13 @@ REQUIRED_FILES = [
     "catechisms/catalog.json",
     "catechisms/chapters.jsonl",
     "catechisms/comparisons.jsonl",
+    "catechisms/summaries.jsonl",
     "saints/biographies.jsonl",
     "library/catalog.jsonl",
     "study-paths/paths.jsonl",
     "examination/foundations.jsonl",
+    "examination/sources.jsonl",
+    "liturgy/celebrations.jsonl",
     "sources/references.jsonl",
     "sources/external-sources.jsonl",
 ]
