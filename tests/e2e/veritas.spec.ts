@@ -141,6 +141,68 @@ test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () =
     await expect(page.getByRole("main").getByText(/Qualidade/i).first()).toBeVisible();
   });
 
+  test("Configurações permite salvar e apagar o histórico e o rodapé abre os créditos", async ({ page }) => {
+    await page.addInitScript(() => {
+      const key = "veritas_personal_state_v1";
+      if (localStorage.getItem(key)) return;
+      localStorage.setItem(key, JSON.stringify({
+        preferences: { displayName: "Ana", storeReadingHistory: true },
+        readingProgress: {
+          "DOC-0106": {
+            docCode: "DOC-0106",
+            title: "Catecismo da Igreja Católica",
+            currentPage: 5,
+            totalPages: 100,
+            bookmarks: [],
+            lastReadAt: "2026-12-10T12:00:00Z",
+          },
+        },
+        formationHistory: [{ dateIso: "2026-12-10", visitedAt: "2026-12-10T12:00:00Z" }],
+      }));
+    });
+
+    await page.goto("/configuracoes");
+    const main = page.getByRole("main");
+    const history = main.getByRole("region", { name: "Histórico" });
+    const saveHistory = history.getByRole("switch", { name: "Salvar histórico" });
+    const savedState = () => page.evaluate(() =>
+      JSON.parse(localStorage.getItem("veritas_personal_state_v1") ?? "{}")
+    );
+
+    await expect(main.getByText(/LGPD/)).toHaveCount(0);
+    await expect(main.getByRole("button", { name: /Exportar meus dados/ })).toHaveCount(0);
+    await expect(main.getByRole("heading", { name: /Informações, créditos e direitos/i })).toHaveCount(0);
+    await expect(saveHistory).toHaveAttribute("aria-checked", "true");
+    await saveHistory.click();
+    await expect.poll(async () => (await savedState()).preferences.storeReadingHistory).toBe(false);
+    await page.reload();
+    await expect(saveHistory).toHaveAttribute("aria-checked", "false");
+
+    const deleteHistory = history.getByRole("button", { name: "Apagar histórico" });
+    await deleteHistory.click();
+    await history.getByRole("button", { name: "Cancelar" }).click();
+    expect((await savedState()).formationHistory).toHaveLength(1);
+    await deleteHistory.click();
+    await history.getByRole("button", { name: "Apagar", exact: true }).click();
+    await expect(history.getByRole("status")).toHaveText("Histórico apagado.");
+    await expect.poll(savedState).toMatchObject({
+      preferences: { displayName: "Ana", storeReadingHistory: false },
+      readingProgress: {},
+      formationHistory: [],
+    });
+    expect(Object.keys((await savedState()).readingProgress)).toHaveLength(0);
+
+    await page.getByRole("contentinfo").getByRole("link", { name: "Créditos", exact: true }).click();
+    await expect(page).toHaveURL(/\/creditos$/);
+    await expect(main.getByRole("heading", { level: 1 })).toHaveText("Informações, créditos e direitos");
+    await expect(main.getByRole("heading", { name: "Política de privacidade" })).toBeVisible();
+    await expect(main.getByRole("link", { name: "A Anunciação" })).toBeVisible();
+
+    const download = page.waitForEvent("download");
+    await main.getByRole("button", { name: /Exportar meus dados/ }).click();
+    expect((await download).suggestedFilename()).toBe("veritas-dados-pessoais.json");
+  });
+
   test("Configurações alternam tema escuro, cor litúrgica e avatares; responsividade 360px..1920px sem overflow", async ({
     page,
   }) => {

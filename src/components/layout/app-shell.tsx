@@ -578,7 +578,7 @@ export function AppShell({
             </p>
             <div className="flex flex-wrap gap-5">
               <Link
-                href="/configuracoes#creditos"
+                href="/creditos"
                 className="transition-colors hover:text-[var(--color-text)]"
               >
                 Créditos

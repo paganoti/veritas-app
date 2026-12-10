@@ -5,23 +5,19 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   Check,
-  Download,
-  Info,
-  Lock,
   LogIn,
   LogOut,
   Monitor,
   Moon,
   Palette,
   RotateCcw,
-  ShieldCheck,
   Sun,
   Trash2,
   Upload,
   User,
 } from "lucide-react";
 import type { LiturgicalColorKey } from "@/types/veritas";
-import { ARTWORK_CREDITS, CATHOLIC_AVATARS } from "@/config/site";
+import { CATHOLIC_AVATARS } from "@/config/site";
 import { useVeritas } from "@/components/providers/veritas-provider";
 import { avatarFileSchema, preferencesSchema } from "@/schemas/veritas";
 import { createClient } from "@/lib/supabase/client";
@@ -101,9 +97,6 @@ export function SettingsClient() {
     preferences,
     updatePreferences,
     clearReadingHistory,
-    exportPersonalDataJson,
-    readingProgress,
-    formationHistory,
   } = useVeritas();
 
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -121,7 +114,7 @@ export function SettingsClient() {
   const [uploading, setUploading] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
   const [confirmClearHistory, setConfirmClearHistory] = useState(false);
-  const [privacyNotice, setPrivacyNotice] = useState<string | null>(null);
+  const [historyCleared, setHistoryCleared] = useState(false);
 
   useEffect(() => {
     if (hydrated) {
@@ -294,66 +287,27 @@ export function SettingsClient() {
     }
   };
 
-  const handleExportJson = () => {
-    const json = exportPersonalDataJson();
-    const blob = new Blob([json], { type: "application/json;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement("a");
-    anchor.href = url;
-    anchor.download = "veritas-dados-pessoais.json";
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-    URL.revokeObjectURL(url);
-    setPrivacyNotice(
-      "Arquivo veritas-dados-pessoais.json exportado com sucesso."
-    );
-  };
-
   const handleClearHistory = () => {
     clearReadingHistory();
     setConfirmClearHistory(false);
-    setPrivacyNotice(
-      "Histórico de leitura e de formação diária removido do navegador."
-    );
+    setHistoryCleared(true);
   };
-
-  const readingCount = Object.keys(readingProgress).length;
 
   return (
     <div className="space-y-8">
       {/* Cabeçalho */}
       <header className="space-y-3">
-        <div>
-          <p
-            className="font-ceremonial text-xs tracking-[0.2em] uppercase"
-            style={{ color: "var(--color-liturgical)" }}
-          >
-            Preferências &amp; Transparência
-          </p>
-          <h1 className="font-editorial mt-1 text-3xl font-semibold sm:text-4xl">
-            Configurações
-          </h1>
-          <p
-            className="mt-1.5 max-w-2xl text-sm"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            Personalize seu perfil com avatares católicos, ajuste o tema e as
-            cores litúrgicas, controle sua privacidade (LGPD) e consulte as
-            informações do projeto.
-          </p>
-        </div>
-
-        {/* Navegação rápida entre as 4 seções */}
+        <h1 className="font-editorial text-3xl font-semibold sm:text-4xl">
+          Configurações
+        </h1>
         <nav
           aria-label="Seções de Configurações"
           className="flex flex-wrap gap-2 pt-1"
         >
           {[
-            { href: "#conta", label: "1. Conta e Perfil" },
-            { href: "#aparencia", label: "2. Aparência e Liturgia" },
-            { href: "#privacidade", label: "3. Privacidade (LGPD)" },
-            { href: "#sobre", label: "4. Créditos e direitos" },
+            { href: "#conta", label: "Conta e perfil" },
+            { href: "#aparencia", label: "Aparência e liturgia" },
+            { href: "#historico", label: "Histórico" },
           ].map((item) => (
             <a
               key={item.href}
@@ -1025,287 +979,68 @@ export function SettingsClient() {
         </div>
       </section>
 
-      {/* ====================================================================
-          SEÇÃO 3: PRIVACIDADE (LGPD)
-         ==================================================================== */}
       <section
-        id="privacidade"
-        aria-labelledby="heading-privacidade"
-        className="veritas-surface scroll-mt-20 space-y-5 rounded-2xl p-5 sm:p-6"
+        id="historico"
+        aria-labelledby="heading-historico"
+        className="veritas-surface scroll-mt-20 space-y-4 rounded-2xl p-5 sm:p-6"
       >
-        <div
-          className="flex items-center gap-3 border-b pb-4"
-          style={{ borderColor: "var(--color-border)" }}
-        >
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-xl"
-            style={{
-              backgroundColor: "var(--color-liturgical-soft)",
-              color: "var(--color-liturgical)",
-            }}
-          >
-            <ShieldCheck className="h-5 w-5" />
-          </div>
-          <div>
-            <h2
-              id="heading-privacidade"
-              className="font-editorial text-2xl font-semibold"
-            >
-              Privacidade (LGPD)
-            </h2>
-            <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-              Controle transparente dos seus dados pessoais, portabilidade e
-              sigilo espiritual.
-            </p>
-          </div>
-        </div>
+        <h2 id="heading-historico" className="font-editorial text-2xl font-semibold">
+          Histórico
+        </h2>
 
-        {/* Toggle histórico */}
-        <div
-          className="flex items-center justify-between gap-4 rounded-xl border p-4"
-          style={{ borderColor: "var(--color-border)" }}
-        >
+        <div className="flex items-center justify-between gap-4 border-y border-[var(--color-border)] py-4">
           <div>
-            <p className="text-sm font-medium">
-              Salvar histórico de leitura e formação diária
-            </p>
-            <p
-              className="mt-0.5 text-xs"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              Registra páginas lidas na Biblioteca e datas da Formação Diária
-              visitadas ({readingCount} obra(s) e {formationHistory.length}{" "}
-              dia(s) registrados atualmente).
+            <p className="text-sm font-medium">Salvar histórico</p>
+            <p className="mt-1 text-xs text-[var(--color-text-muted)]">
+              Registra páginas lidas e dias de formação neste navegador.
             </p>
           </div>
           <SwitchButton
             checked={preferences.storeReadingHistory}
-            onChange={(val) => updatePreferences({ storeReadingHistory: val })}
-            label="Salvar histórico de leitura e formação diária"
+            onChange={(enabled) => updatePreferences({ storeReadingHistory: enabled })}
+            label="Salvar histórico"
           />
         </div>
 
-        {/* Ações LGPD: Exportar JSON e Limpar Histórico */}
-        <div className="flex flex-wrap items-center gap-3">
-          <button
-            type="button"
-            onClick={handleExportJson}
-            className="veritas-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium"
-          >
-            <Download className="h-4 w-4" />
-            <span>Exportar meus dados (JSON)</span>
-          </button>
-
-          {!confirmClearHistory ? (
-            <button
-              type="button"
-              onClick={() => {
-                setConfirmClearHistory(true);
-                setPrivacyNotice(null);
-              }}
-              className="veritas-btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium"
-            >
-              <Trash2 className="h-4 w-4" />
-              <span>Limpar histórico</span>
-            </button>
-          ) : (
-            <div
-              className="veritas-elevated flex flex-wrap items-center gap-2 rounded-lg px-3 py-2 text-xs"
-              role="alert"
-            >
-              <span>Confirmar exclusão do histórico de leitura e formação?</span>
+        {confirmClearHistory ? (
+          <div className="space-y-2 text-sm">
+            <p role="alert">Apagar o histórico de leitura e formação deste navegador?</p>
+            <div className="flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={handleClearHistory}
-                className="veritas-btn-primary rounded-md px-2.5 py-1 font-medium"
+                className="veritas-btn-primary rounded-md px-3 py-2 text-xs font-medium"
               >
-                Sim, limpar
+                Apagar
               </button>
               <button
                 type="button"
                 onClick={() => setConfirmClearHistory(false)}
-                className="veritas-btn-secondary rounded-md px-2.5 py-1"
+                className="veritas-btn-secondary rounded-md px-3 py-2 text-xs"
               >
                 Cancelar
               </button>
             </div>
-          )}
-        </div>
-
-        {privacyNotice && (
-          <p
-            role="status"
-            className="veritas-liturgical-badge rounded-lg px-3.5 py-2.5 text-xs"
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              setConfirmClearHistory(true);
+              setHistoryCleared(false);
+            }}
+            className="veritas-btn-secondary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-xs font-medium"
           >
-            {privacyNotice}
-          </p>
+            <Trash2 className="h-4 w-4" aria-hidden="true" />
+            Apagar histórico
+          </button>
         )}
 
-        {/* Esclarecimento de minimização e sigilo */}
-        <div
-          className="rounded-xl border p-4 text-sm leading-relaxed"
-          style={{
-            borderColor: "var(--color-liturgical-border)",
-            backgroundColor: "var(--color-background)",
-          }}
-        >
-          <div className="flex items-start gap-3">
-            <Lock
-              className="mt-0.5 h-4 w-4 shrink-0"
-              style={{ color: "var(--color-liturgical)" }}
-            />
-            <div className="space-y-1.5 text-xs sm:text-sm">
-              <p className="font-medium">
-                Minimização de dados e sigilo absoluto do Exame de Consciência
-              </p>
-              <p style={{ color: "var(--color-text-muted)" }}>
-                O Veritas coleta apenas o estritamente necessário para a sua
-                experiência de estudo (preferências de interface, favoritos e,
-                se autorizado, progresso de leitura). Não utilizamos rastreio
-                publicitário nem venda de dados. As reflexões e marcações do{" "}
-                <strong>Exame de Consciência (Confessio)</strong> existem
-                somente na memória temporária da sessão e{" "}
-                <strong>nunca são gravadas, enviadas ou exportadas</strong>.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ====================================================================
-          SEÇÃO 4: INFORMAÇÕES (#sobre)
-         ==================================================================== */}
-      <section
-        id="sobre"
-        aria-labelledby="heading-sobre"
-        className="veritas-surface scroll-mt-20 space-y-6 rounded-2xl p-5 sm:p-6"
-      >
-        <div
-          className="flex items-center gap-3 border-b pb-4"
-          style={{ borderColor: "var(--color-border)" }}
-        >
-          <div
-            className="flex h-10 w-10 items-center justify-center rounded-xl"
-            style={{
-              backgroundColor: "var(--color-liturgical-soft)",
-              color: "var(--color-liturgical)",
-            }}
-          >
-            <Info className="h-5 w-5" />
-          </div>
-          <div>
-            <h2
-              id="heading-sobre"
-              className="font-editorial text-2xl font-semibold"
-            >
-              Informações, Créditos e Direitos
-            </h2>
-            <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-              Sobre o Veritas, créditos artísticos e termos de utilização.
-            </p>
-          </div>
-        </div>
-
-        {/* Sobre o Veritas */}
-        <div className="space-y-2">
-          <h3 className="font-editorial text-xl font-semibold">
-            Sobre o Veritas
-          </h3>
-          <p
-            className="text-sm leading-relaxed"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            O <strong>Veritas</strong> é uma plataforma católica de formação
-            diária, aprofundamento doutrinário, história da Igreja, catecismos,
-            biblioteca histórica e vida de oração. Todo conteúdo editorial é
-            organizado por camadas claras de autoridade (Magistério e Catecismos
-            oficiais, Padres e Doutores da Igreja, obras teológicas e
-            históricas), distinguindo rigorosamente textos originais, resumos
-            verificados e meditações originais.
+        {historyCleared && (
+          <p role="status" className="text-sm text-[var(--color-text-muted)]">
+            Histórico apagado.
           </p>
-        </div>
-
-        {/* Créditos das obras artísticas */}
-        <div id="creditos" className="scroll-mt-24 space-y-3">
-          <h3 className="font-editorial text-xl font-semibold">
-            Créditos das Obras Artísticas ({ARTWORK_CREDITS.length} pinturas +{" "}
-            {CATHOLIC_AVATARS.length} emblemas)
-          </h3>
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            {ARTWORK_CREDITS.map((art) => (
-              <div
-                key={art.file}
-                className="rounded-xl border p-3.5 text-xs"
-                style={{
-                  borderColor: "var(--color-border)",
-                  backgroundColor: "var(--color-background)",
-                }}
-              >
-                <p className="font-medium">
-                  {art.sourceUrl ? (
-                    <a href={art.sourceUrl} className="veritas-editorial-link">
-                      {art.title}
-                    </a>
-                  ) : art.title}
-                </p>
-                <p
-                  className="mt-0.5"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  {art.usage}
-                </p>
-                <p
-                  className="mt-1 leading-relaxed"
-                  style={{ color: "var(--color-text-muted)" }}
-                >
-                  {art.credit}
-                </p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs" style={{ color: "var(--color-text-muted)" }}>
-            Os 14 emblemas da Galeria de Avatares Católicos são composições
-            iconográficas vetoriais originais criadas exclusivamente para o
-            Projeto Veritas.
-          </p>
-        </div>
-
-        {/* Política de Privacidade e Termos de Utilização / Direitos Autorais */}
-        <div className="grid gap-4 border-t pt-5 md:grid-cols-2" style={{ borderColor: "var(--color-border)" }}>
-          <div className="space-y-1.5">
-            <h3 className="font-editorial text-lg font-semibold">
-              Resumo da Política de Privacidade
-            </h3>
-            <p
-              className="text-xs leading-relaxed"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              Em conformidade com a LGPD (Lei nº 13.709/2018), você tem pleno
-              direito de consultar, exportar em formato JSON aberto e eliminar
-              seu histórico pessoal a qualquer momento. Quando usado sem conta
-              em nuvem, seus dados permanecem exclusivamente no seu dispositivo.
-              Quando conectado ao Supabase, as tabelas pessoais são isoladas por
-              Row Level Security (RLS) vinculado ao seu identificador de usuário.
-            </p>
-          </div>
-          <div className="space-y-1.5">
-            <h3 className="font-editorial text-lg font-semibold">
-              Termos de Utilização e Direitos Autorais
-            </h3>
-            <p
-              className="text-xs leading-relaxed"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              O Veritas adota uma trava conservadora de direitos autorais:
-              nenhuma obra sem domínio público ou licença comprovada tem seu
-              texto integral publicado na web pública. Textos litúrgicos
-              oficiais (como Lecionário da CNBB e Liturgia das Horas) são
-              referenciados com encaminhamento às fontes oficiais. A leitura
-              local de documentos da biblioteca destina-se estritamente ao
-              estudo pessoal privado.
-            </p>
-          </div>
-        </div>
+        )}
       </section>
     </div>
   );
