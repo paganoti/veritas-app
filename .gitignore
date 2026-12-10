@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+.next/
+out/
+build/
+next-env.d.ts
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# Testing & Reports
+coverage/
+playwright-report/
+test-results/
+
+# Local caches, logs & checkpoints
+*.log
+.DS_Store
+Thumbs.db
+scripts/import/.checkpoints/
+scripts/import/reports/*.json
+
+# NEVER commit raw PDFs or copyrighted archives into the app repo
+*.pdf
+*.rar
+*.zip

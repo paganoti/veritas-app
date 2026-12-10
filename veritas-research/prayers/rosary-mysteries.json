@@ -1,0 +1,477 @@
+{
+  "generated_at": "2026-12-09T19:22:42.620929+00:00",
+  "structure_and_weekly_schedule": {
+    "source_docs": [
+      "DOC-0507",
+      "DOC-0480",
+      "DOC-0169",
+      "DOC-0099"
+    ],
+    "weekly_schedule_rosarium_virginis_mariae_2002": {
+      "segunda_feira": "Mistérios Gozosos",
+      "terca_feira": "Mistérios Dolorosos",
+      "quarta_feira": "Mistérios Gloriosos",
+      "quinta_feira": "Mistérios Luminosos",
+      "sexta_feira": "Mistérios Dolorosos",
+      "sabado": "Mistérios Gozosos",
+      "domingo": "Mistérios Gloriosos"
+    }
+  },
+  "sets": [
+    {
+      "set_id": "ROS-GOZ",
+      "name": "Mistérios Gozosos",
+      "days": [
+        "Segunda-feira",
+        "Sábado"
+      ],
+      "mysteries": [
+        {
+          "position": 1,
+          "name": "A Anunciação do Anjo a Nossa Senhora",
+          "event": "O Arcanjo Gabriel anuncia a Maria a concepção de Jesus.",
+          "biblical_reference": "Lc 1,26-38",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 963,
+          "spiritual_explanation": "Humildade e obediência fiel à vontade divina.",
+          "original_meditation": "Contemplo o 'Fiat' de Maria e peço um coração humilde e disponível a Deus hoje.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0507",
+            "DOC-0208"
+          ],
+          "sacred_art": {
+            "title": "A Anunciação",
+            "artist": "Fra Angelico (c. 1440)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 2,
+          "name": "A Visitação de Nossa Senhora a Santa Isabel",
+          "event": "Maria parte às pressas para servir Isabel e canta o Magnificat.",
+          "biblical_reference": "Lc 1,39-56",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 963,
+          "spiritual_explanation": "Caridade pronta e alegre ao próximo.",
+          "original_meditation": "Que minha presença hoje leve Cristo e serviço discreto a quem precisa.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0507",
+            "DOC-0208"
+          ],
+          "sacred_art": {
+            "title": "A Visitação",
+            "artist": "Domenico Ghirlandaio (1491)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 3,
+          "name": "O Nascimento de Jesus em Belém",
+          "event": "O Verbo nasce na pobreza de Belém e é adorado pelos pastores.",
+          "biblical_reference": "Lc 2,1-20",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 965,
+          "spiritual_explanation": "Despojamento interior e gratidão pela Encarnação.",
+          "original_meditation": "Adoro o Menino Jesus no presépio e peço espírito de pobreza e ternura.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0504",
+            "DOC-0507"
+          ],
+          "sacred_art": {
+            "title": "Adoração dos Pastores",
+            "artist": "Gerard van Honthorst (1622)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 4,
+          "name": "A Apresentação do Menino Jesus no Templo",
+          "event": "Maria e José oferecem Jesus ao Pai; Simeão profetiza a espada de dor.",
+          "biblical_reference": "Lc 2,22-38",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 965,
+          "spiritual_explanation": "Obediência e oferta total da vida a Deus.",
+          "original_meditation": "Uno minha vida à oferta de Jesus pelas mãos de Maria e José.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0507"
+          ],
+          "sacred_art": {
+            "title": "Apresentação no Templo",
+            "artist": "Rembrandt (1631)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 5,
+          "name": "A Perda e o Encontro do Menino Jesus no Templo",
+          "event": "Aos doze anos, Jesus ensina entre os doutores ocupando-se das coisas do Pai.",
+          "biblical_reference": "Lc 2,41-52",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 966,
+          "spiritual_explanation": "Buscar Jesus incansavelmente e colocar Deus em primeiro lugar.",
+          "original_meditation": "Recomeço hoje a procurar Cristo na oração, na Escritura e nos sacramentos.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0507",
+            "DOC-0207"
+          ],
+          "sacred_art": {
+            "title": "Cristo entre os Doutores",
+            "artist": "Albrecht Dürer (1506)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        }
+      ]
+    },
+    {
+      "set_id": "ROS-LUM",
+      "name": "Mistérios Luminosos",
+      "days": [
+        "Quinta-feira"
+      ],
+      "mysteries": [
+        {
+          "position": 1,
+          "name": "O Batismo de Jesus no Rio Jordão",
+          "event": "Teofania trinitária nas águas do Jordão.",
+          "biblical_reference": "Mt 3,13-17",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 914,
+          "spiritual_explanation": "Fidelidade às promessas do Batismo e filiação divina.",
+          "original_meditation": "Agradeço meu Batismo e peço docilidade ao Espírito Santo.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0507",
+            "DOC-0544"
+          ],
+          "sacred_art": {
+            "title": "O Batismo de Cristo",
+            "artist": "Piero della Francesca (c. 1450)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 2,
+          "name": "A Autorrevelação nas Bodas de Caná",
+          "event": "Por intercessão de Maria, Jesus transforma água em vinho.",
+          "biblical_reference": "Jo 2,1-12",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 997,
+          "spiritual_explanation": "Confiança na intercessão materna de Maria e obediência a Cristo.",
+          "original_meditation": "Entrego minhas carências a Maria e busco fazer tudo o que Jesus disser.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0507",
+            "DOC-0208",
+            "DOC-0159"
+          ],
+          "sacred_art": {
+            "title": "As Bodas de Caná",
+            "artist": "Giotto (c. 1305)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 3,
+          "name": "O Anúncio do Reino de Deus com o Convite à Conversão",
+          "event": "Jesus prega o Reino, as Bem-Aventuranças e o perdão dos pecados.",
+          "biblical_reference": "Mc 1,14-15; Mt 5,1-12",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 944,
+          "spiritual_explanation": "Conversão contínua e busca do Sacramento da Reconciliação.",
+          "original_meditation": "Acolho o chamado à conversão como libertação e encontro com a misericórdia.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0507",
+            "DOC-0147",
+            "DOC-0155"
+          ],
+          "sacred_art": {
+            "title": "O Sermão da Montanha",
+            "artist": "Fra Angelico (c. 1442)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 4,
+          "name": "A Transfiguração no Monte Tabor",
+          "event": "O rosto de Jesus resplandece e o Pai ordena: 'Ouvi-O!'.",
+          "biblical_reference": "Lc 9,28-36; Mt 17,1-8",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 974,
+          "spiritual_explanation": "Contemplação da glória de Cristo para perseverar na cruz cotidiana.",
+          "original_meditation": "Guardo a luz de Cristo no coração ao descer do monte para as tarefas diárias.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0507",
+            "DOC-0270"
+          ],
+          "sacred_art": {
+            "title": "A Transfiguração",
+            "artist": "Rafael Sanzio (1520)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 5,
+          "name": "A Instituição da Santíssima Eucaristia",
+          "event": "Na Última Ceia, Jesus institui o Sacramento do Seu Corpo e Sangue.",
+          "biblical_reference": "Mt 26,26-29; 1Cor 11,23-26",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 939,
+          "spiritual_explanation": "Amor ardente à Santa Missa, comunhão digna e adoração.",
+          "original_meditation": "Adoro em silêncio a presença real de Cristo e peço fervor eucarístico.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0193",
+            "DOC-0206",
+            "DOC-0507",
+            "DOC-0574"
+          ],
+          "sacred_art": {
+            "title": "A Última Ceia",
+            "artist": "Juan de Juanes (c. 1562)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        }
+      ]
+    },
+    {
+      "set_id": "ROS-DOL",
+      "name": "Mistérios Dolorosos",
+      "days": [
+        "Terça-feira",
+        "Sexta-feira"
+      ],
+      "mysteries": [
+        {
+          "position": 1,
+          "name": "A Agonia de Jesus no Horto das Oliveiras",
+          "event": "No Getsêmani, Jesus ora em angústia unindo Sua vontade à do Pai.",
+          "biblical_reference": "Lc 22,39-46",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 991,
+          "spiritual_explanation": "Contrição pelos pecados e perseverança na oração.",
+          "original_meditation": "Vigio com Jesus no horto e peço dor sincera pelos meus pecados.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0494",
+            "DOC-0507"
+          ],
+          "sacred_art": {
+            "title": "A Agonia no Horto",
+            "artist": "Andrea Mantegna (c. 1455)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 2,
+          "name": "A Flagelação de Jesus atado à Coluna",
+          "event": "Jesus inocente é cruelmente açoitado pelos soldados.",
+          "biblical_reference": "Jo 19,1; Mt 27,26",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 1017,
+          "spiritual_explanation": "Pureza de corpo e alma e mortificação dos sentidos.",
+          "original_meditation": "Peço a virtude da castidade e domínio dos sentidos contemplando as chagas de Cristo.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0494"
+          ],
+          "sacred_art": {
+            "title": "A Flagelação de Cristo",
+            "artist": "Caravaggio (1607)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 3,
+          "name": "A Coroação de Espinhos",
+          "event": "Os soldados coroam Jesus de espinhos e zombam de Sua realeza.",
+          "biblical_reference": "Mt 27,27-31; Jo 19,2-5",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 941,
+          "spiritual_explanation": "Humildade, guarda dos pensamentos e coragem contra o respeito humano.",
+          "original_meditation": "Peço a Cristo Rei coroado de espinhos que cure minha vaidade e covardia.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0494"
+          ],
+          "sacred_art": {
+            "title": "Ecce Homo",
+            "artist": "Antonio Ciseri (1871)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 4,
+          "name": "Jesus Carregando a Cruz a Caminho do Calvário",
+          "event": "Jesus percorre a Via Dolorosa auxiliado por Simão de Cirene.",
+          "biblical_reference": "Jo 19,17; Lc 23,26-32",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 993,
+          "spiritual_explanation": "Paciência nas provações e solidariedade fraterna.",
+          "original_meditation": "Abraço as cruzes de hoje unido a Cristo e procuro aliviar a dor do próximo.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0494",
+            "DOC-0510"
+          ],
+          "sacred_art": {
+            "title": "Cristo Carregando a Cruz",
+            "artist": "Ticiano (c. 1565)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 5,
+          "name": "A Crucificação e Morte de Jesus",
+          "event": "Jesus oferece Sua vida na Cruz e entrega Maria como Mãe à Igreja.",
+          "biblical_reference": "Jo 19,18-37; Lc 23,33-46",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 1018,
+          "spiritual_explanation": "Perdão dos inimigos e amor redentor até o extremo.",
+          "original_meditation": "Permaneço junto à Cruz com Maria e aprendo a perdoar de coração.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0494",
+            "DOC-0591"
+          ],
+          "sacred_art": {
+            "title": "Cristo Crucificado",
+            "artist": "Diego Velázquez (1632)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        }
+      ]
+    },
+    {
+      "set_id": "ROS-GLO",
+      "name": "Mistérios Gloriosos",
+      "days": [
+        "Quarta-feira",
+        "Domingo"
+      ],
+      "mysteries": [
+        {
+          "position": 1,
+          "name": "A Ressurreição de Nosso Senhor Jesus Cristo",
+          "event": "Ao terceiro dia, Cristo vence definitivamente a morte.",
+          "biblical_reference": "Mt 28,1-10; Jo 20,1-18",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 942,
+          "spiritual_explanation": "Fé viva, alegria pascal e renovação na graça.",
+          "original_meditation": "Renovo minha esperança no Cristo vivo que caminha ao meu lado.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0507"
+          ],
+          "sacred_art": {
+            "title": "A Ressurreição",
+            "artist": "Piero della Francesca (c. 1463)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 2,
+          "name": "A Ascensão de Jesus ao Céu",
+          "event": "Jesus sobe ao Céu à direita do Pai e envia os Apóstolos em missão.",
+          "biblical_reference": "At 1,6-11; Lc 24,50-53",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 1021,
+          "spiritual_explanation": "Virtude da esperança e desejo do Céu.",
+          "original_meditation": "Elevo o coração às realidades do alto cumprindo com amor meus deveres na terra.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0507",
+            "DOC-0155"
+          ],
+          "sacred_art": {
+            "title": "A Ascensão de Cristo",
+            "artist": "Giotto (c. 1305)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 3,
+          "name": "A Vinda do Espírito Santo (Pentecostes)",
+          "event": "O Espírito Santo desce sobre Maria e os Apóstolos no Cenáculo.",
+          "biblical_reference": "At 2,1-13",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 1022,
+          "spiritual_explanation": "Docilidade aos dons do Espírito e ardor missionário.",
+          "original_meditation": "Invoco o Espírito Santo para renovar minha inteligência e fortaleza cristã.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0480",
+            "DOC-0507",
+            "DOC-0177"
+          ],
+          "sacred_art": {
+            "title": "Pentecostes",
+            "artist": "El Greco (c. 1600)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 4,
+          "name": "A Assunção de Nossa Senhora ao Céu",
+          "event": "A Mãe de Deus é elevada em corpo e alma à glória celeste (Munificentissimus Deus, 1950).",
+          "biblical_reference": "Tradição e Magistério (cf. Lc 1,48-49; Ap 12,1)",
+          "bible_doc_id": "DOC-0191",
+          "bible_digital_page": 1,
+          "spiritual_explanation": "Esperança na ressurreição corporal e graça da boa morte.",
+          "original_meditation": "Contemplo em Maria assunta a meta gloriosa preparada para a Igreja.",
+          "related_docs": [
+            "DOC-0191",
+            "DOC-0177",
+            "DOC-0480",
+            "DOC-0507"
+          ],
+          "sacred_art": {
+            "title": "A Assunção da Virgem",
+            "artist": "Ticiano (1518)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        },
+        {
+          "position": 5,
+          "name": "A Coroação de Nossa Senhora como Rainha do Céu e da Terra",
+          "event": "Maria é exaltada como Rainha do universo em plena união com Cristo Rei.",
+          "biblical_reference": "Ap 12,1 (simbolismo litúrgico tradicional)",
+          "bible_doc_id": "DOC-0099",
+          "bible_digital_page": 1158,
+          "spiritual_explanation": "Confiança filial na intercessão de Maria e perseverança final.",
+          "original_meditation": "Consagro minha família e meus passos à Rainha do Céu pedindo que nos leve a Jesus.",
+          "related_docs": [
+            "DOC-0099",
+            "DOC-0177",
+            "DOC-0208",
+            "DOC-0480",
+            "DOC-0507"
+          ],
+          "sacred_art": {
+            "title": "A Coroação da Virgem",
+            "artist": "Fra Angelico (c. 1434)",
+            "rights_status": "obra_em_dominio_publico_verificar_foto_museu"
+          }
+        }
+      ]
+    }
+  ]
+}

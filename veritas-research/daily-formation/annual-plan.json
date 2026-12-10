@@ -1,0 +1,2232 @@
+{
+  "generated_at": "2026-12-10T00:10:45.435318+00:00",
+  "target_days": 365,
+  "status": "meta_365_atingida_e_verificada",
+  "verified_inventory": {
+    "curiosities_curated_and_verified": 365,
+    "studies_curated_and_verified": 365,
+    "daily_prayer_proposals_total": 373,
+    "daily_prayer_proposals_recommended": 371,
+    "complete_triad_days_ready": 365,
+    "catechism_365_days_plan_ready": true,
+    "distinct_source_docs_in_curiosities": 277,
+    "distinct_source_docs_in_studies": 267
+  },
+  "category_distribution_curiosities": {
+    "Acontecimentos pouco conhecidos": 23,
+    "Apologética": 11,
+    "Arquitetura": 5,
+    "Arte sacra": 9,
+    "Concílios": 18,
+    "Costumes católicos": 19,
+    "Espiritualidade": 15,
+    "Filosofia e Cultura": 16,
+    "História da Igreja": 55,
+    "Literatura católica": 12,
+    "Liturgia": 27,
+    "Nossa Senhora": 6,
+    "Ordens religiosas": 19,
+    "Origem de orações e devoções": 21,
+    "Pontificados": 30,
+    "Santos": 51,
+    "Símbolos e tradições": 28
+  },
+  "difficulty_distribution_studies": {
+    "Avançado": 75,
+    "Iniciante": 153,
+    "Intermediário": 137
+  },
+  "integrity_statement": "Todos os 365 dias da tríade diária (Curiosidade + Estudo/Meditação + Oração/Devoção) foram verificados contra documentos reais (Categorias A/B/C) e páginas digitais válidas no cache textual local.",
+  "verified_triad_schedule": [
+    {
+      "day": 1,
+      "curiosity_id": "CUR-001",
+      "study_id": "STU-001",
+      "daily_prayer_id": "DPRA-001"
+    },
+    {
+      "day": 2,
+      "curiosity_id": "CUR-007",
+      "study_id": "STU-007",
+      "daily_prayer_id": "DPRA-008"
+    },
+    {
+      "day": 3,
+      "curiosity_id": "CUR-013",
+      "study_id": "STU-013",
+      "daily_prayer_id": "DPRA-015"
+    },
+    {
+      "day": 4,
+      "curiosity_id": "CUR-019",
+      "study_id": "STU-019",
+      "daily_prayer_id": "DPRA-022"
+    },
+    {
+      "day": 5,
+      "curiosity_id": "CUR-025",
+      "study_id": "STU-025",
+      "daily_prayer_id": "DPRA-029"
+    },
+    {
+      "day": 6,
+      "curiosity_id": "CUR-031",
+      "study_id": "STU-031",
+      "daily_prayer_id": "DPRA-036"
+    },
+    {
+      "day": 7,
+      "curiosity_id": "CUR-037",
+      "study_id": "STU-037",
+      "daily_prayer_id": "DPRA-043"
+    },
+    {
+      "day": 8,
+      "curiosity_id": "CUR-043",
+      "study_id": "STU-043",
+      "daily_prayer_id": "DPRA-050"
+    },
+    {
+      "day": 9,
+      "curiosity_id": "CUR-049",
+      "study_id": "STU-049",
+      "daily_prayer_id": "DPRA-057"
+    },
+    {
+      "day": 10,
+      "curiosity_id": "CUR-055",
+      "study_id": "STU-055",
+      "daily_prayer_id": "DPRA-064"
+    },
+    {
+      "day": 11,
+      "curiosity_id": "CUR-061",
+      "study_id": "STU-061",
+      "daily_prayer_id": "DPRA-071"
+    },
+    {
+      "day": 12,
+      "curiosity_id": "CUR-067",
+      "study_id": "STU-067",
+      "daily_prayer_id": "DPRA-078"
+    },
+    {
+      "day": 13,
+      "curiosity_id": "CUR-073",
+      "study_id": "STU-073",
+      "daily_prayer_id": "DPRA-085"
+    },
+    {
+      "day": 14,
+      "curiosity_id": "CUR-079",
+      "study_id": "STU-079",
+      "daily_prayer_id": "DPRA-092"
+    },
+    {
+      "day": 15,
+      "curiosity_id": "CUR-085",
+      "study_id": "STU-085",
+      "daily_prayer_id": "DPRA-099"
+    },
+    {
+      "day": 16,
+      "curiosity_id": "CUR-091",
+      "study_id": "STU-091",
+      "daily_prayer_id": "DPRA-106"
+    },
+    {
+      "day": 17,
+      "curiosity_id": "CUR-097",
+      "study_id": "STU-097",
+      "daily_prayer_id": "DPRA-113"
+    },
+    {
+      "day": 18,
+      "curiosity_id": "CUR-103",
+      "study_id": "STU-103",
+      "daily_prayer_id": "DPRA-120"
+    },
+    {
+      "day": 19,
+      "curiosity_id": "CUR-109",
+      "study_id": "STU-109",
+      "daily_prayer_id": "DPRA-127"
+    },
+    {
+      "day": 20,
+      "curiosity_id": "CUR-115",
+      "study_id": "STU-115",
+      "daily_prayer_id": "DPRA-134"
+    },
+    {
+      "day": 21,
+      "curiosity_id": "CUR-121",
+      "study_id": "STU-121",
+      "daily_prayer_id": "DPRA-141"
+    },
+    {
+      "day": 22,
+      "curiosity_id": "CUR-127",
+      "study_id": "STU-127",
+      "daily_prayer_id": "DPRA-148"
+    },
+    {
+      "day": 23,
+      "curiosity_id": "CUR-133",
+      "study_id": "STU-133",
+      "daily_prayer_id": "DPRA-155"
+    },
+    {
+      "day": 24,
+      "curiosity_id": "CUR-139",
+      "study_id": "STU-139",
+      "daily_prayer_id": "DPRA-162"
+    },
+    {
+      "day": 25,
+      "curiosity_id": "CUR-145",
+      "study_id": "STU-145",
+      "daily_prayer_id": "DPRA-169"
+    },
+    {
+      "day": 26,
+      "curiosity_id": "CUR-151",
+      "study_id": "STU-151",
+      "daily_prayer_id": "DPRA-176"
+    },
+    {
+      "day": 27,
+      "curiosity_id": "CUR-157",
+      "study_id": "STU-157",
+      "daily_prayer_id": "DPRA-185"
+    },
+    {
+      "day": 28,
+      "curiosity_id": "CUR-163",
+      "study_id": "STU-163",
+      "daily_prayer_id": "DPRA-192"
+    },
+    {
+      "day": 29,
+      "curiosity_id": "CUR-169",
+      "study_id": "STU-169",
+      "daily_prayer_id": "DPRA-199"
+    },
+    {
+      "day": 30,
+      "curiosity_id": "CUR-175",
+      "study_id": "STU-175",
+      "daily_prayer_id": "DPRA-206"
+    },
+    {
+      "day": 31,
+      "curiosity_id": "CUR-181",
+      "study_id": "STU-181",
+      "daily_prayer_id": "DPRA-213"
+    },
+    {
+      "day": 32,
+      "curiosity_id": "CUR-187",
+      "study_id": "STU-187",
+      "daily_prayer_id": "DPRA-220"
+    },
+    {
+      "day": 33,
+      "curiosity_id": "CUR-193",
+      "study_id": "STU-193",
+      "daily_prayer_id": "DPRA-227"
+    },
+    {
+      "day": 34,
+      "curiosity_id": "CUR-199",
+      "study_id": "STU-199",
+      "daily_prayer_id": "DPRA-234"
+    },
+    {
+      "day": 35,
+      "curiosity_id": "CUR-205",
+      "study_id": "STU-205",
+      "daily_prayer_id": "DPRA-241"
+    },
+    {
+      "day": 36,
+      "curiosity_id": "CUR-211",
+      "study_id": "STU-211",
+      "daily_prayer_id": "DPRA-248"
+    },
+    {
+      "day": 37,
+      "curiosity_id": "CUR-217",
+      "study_id": "STU-217",
+      "daily_prayer_id": "DPRA-255"
+    },
+    {
+      "day": 38,
+      "curiosity_id": "CUR-223",
+      "study_id": "STU-223",
+      "daily_prayer_id": "DPRA-262"
+    },
+    {
+      "day": 39,
+      "curiosity_id": "CUR-229",
+      "study_id": "STU-229",
+      "daily_prayer_id": "DPRA-269"
+    },
+    {
+      "day": 40,
+      "curiosity_id": "CUR-235",
+      "study_id": "STU-235",
+      "daily_prayer_id": "DPRA-276"
+    },
+    {
+      "day": 41,
+      "curiosity_id": "CUR-241",
+      "study_id": "STU-241",
+      "daily_prayer_id": "DPRA-283"
+    },
+    {
+      "day": 42,
+      "curiosity_id": "CUR-247",
+      "study_id": "STU-247",
+      "daily_prayer_id": "DPRA-290"
+    },
+    {
+      "day": 43,
+      "curiosity_id": "CUR-253",
+      "study_id": "STU-253",
+      "daily_prayer_id": "DPRA-297"
+    },
+    {
+      "day": 44,
+      "curiosity_id": "CUR-259",
+      "study_id": "STU-259",
+      "daily_prayer_id": "DPRA-304"
+    },
+    {
+      "day": 45,
+      "curiosity_id": "CUR-265",
+      "study_id": "STU-265",
+      "daily_prayer_id": "DPRA-311"
+    },
+    {
+      "day": 46,
+      "curiosity_id": "CUR-271",
+      "study_id": "STU-271",
+      "daily_prayer_id": "DPRA-318"
+    },
+    {
+      "day": 47,
+      "curiosity_id": "CUR-277",
+      "study_id": "STU-277",
+      "daily_prayer_id": "DPRA-325"
+    },
+    {
+      "day": 48,
+      "curiosity_id": "CUR-283",
+      "study_id": "STU-283",
+      "daily_prayer_id": "DPRA-332"
+    },
+    {
+      "day": 49,
+      "curiosity_id": "CUR-289",
+      "study_id": "STU-289",
+      "daily_prayer_id": "DPRA-339"
+    },
+    {
+      "day": 50,
+      "curiosity_id": "CUR-295",
+      "study_id": "STU-295",
+      "daily_prayer_id": "DPRA-346"
+    },
+    {
+      "day": 51,
+      "curiosity_id": "CUR-301",
+      "study_id": "STU-301",
+      "daily_prayer_id": "DPRA-353"
+    },
+    {
+      "day": 52,
+      "curiosity_id": "CUR-307",
+      "study_id": "STU-307",
+      "daily_prayer_id": "DPRA-360"
+    },
+    {
+      "day": 53,
+      "curiosity_id": "CUR-313",
+      "study_id": "STU-313",
+      "daily_prayer_id": "DPRA-367"
+    },
+    {
+      "day": 54,
+      "curiosity_id": "CUR-319",
+      "study_id": "STU-319",
+      "daily_prayer_id": "DPRA-002"
+    },
+    {
+      "day": 55,
+      "curiosity_id": "CUR-325",
+      "study_id": "STU-325",
+      "daily_prayer_id": "DPRA-009"
+    },
+    {
+      "day": 56,
+      "curiosity_id": "CUR-331",
+      "study_id": "STU-331",
+      "daily_prayer_id": "DPRA-016"
+    },
+    {
+      "day": 57,
+      "curiosity_id": "CUR-337",
+      "study_id": "STU-337",
+      "daily_prayer_id": "DPRA-023"
+    },
+    {
+      "day": 58,
+      "curiosity_id": "CUR-343",
+      "study_id": "STU-343",
+      "daily_prayer_id": "DPRA-030"
+    },
+    {
+      "day": 59,
+      "curiosity_id": "CUR-349",
+      "study_id": "STU-349",
+      "daily_prayer_id": "DPRA-037"
+    },
+    {
+      "day": 60,
+      "curiosity_id": "CUR-355",
+      "study_id": "STU-355",
+      "daily_prayer_id": "DPRA-044"
+    },
+    {
+      "day": 61,
+      "curiosity_id": "CUR-361",
+      "study_id": "STU-361",
+      "daily_prayer_id": "DPRA-051"
+    },
+    {
+      "day": 62,
+      "curiosity_id": "CUR-002",
+      "study_id": "STU-002",
+      "daily_prayer_id": "DPRA-058"
+    },
+    {
+      "day": 63,
+      "curiosity_id": "CUR-008",
+      "study_id": "STU-008",
+      "daily_prayer_id": "DPRA-065"
+    },
+    {
+      "day": 64,
+      "curiosity_id": "CUR-014",
+      "study_id": "STU-014",
+      "daily_prayer_id": "DPRA-072"
+    },
+    {
+      "day": 65,
+      "curiosity_id": "CUR-020",
+      "study_id": "STU-020",
+      "daily_prayer_id": "DPRA-079"
+    },
+    {
+      "day": 66,
+      "curiosity_id": "CUR-026",
+      "study_id": "STU-026",
+      "daily_prayer_id": "DPRA-086"
+    },
+    {
+      "day": 67,
+      "curiosity_id": "CUR-032",
+      "study_id": "STU-032",
+      "daily_prayer_id": "DPRA-093"
+    },
+    {
+      "day": 68,
+      "curiosity_id": "CUR-038",
+      "study_id": "STU-038",
+      "daily_prayer_id": "DPRA-100"
+    },
+    {
+      "day": 69,
+      "curiosity_id": "CUR-044",
+      "study_id": "STU-044",
+      "daily_prayer_id": "DPRA-107"
+    },
+    {
+      "day": 70,
+      "curiosity_id": "CUR-050",
+      "study_id": "STU-050",
+      "daily_prayer_id": "DPRA-114"
+    },
+    {
+      "day": 71,
+      "curiosity_id": "CUR-056",
+      "study_id": "STU-056",
+      "daily_prayer_id": "DPRA-121"
+    },
+    {
+      "day": 72,
+      "curiosity_id": "CUR-062",
+      "study_id": "STU-062",
+      "daily_prayer_id": "DPRA-128"
+    },
+    {
+      "day": 73,
+      "curiosity_id": "CUR-068",
+      "study_id": "STU-068",
+      "daily_prayer_id": "DPRA-135"
+    },
+    {
+      "day": 74,
+      "curiosity_id": "CUR-074",
+      "study_id": "STU-074",
+      "daily_prayer_id": "DPRA-142"
+    },
+    {
+      "day": 75,
+      "curiosity_id": "CUR-080",
+      "study_id": "STU-080",
+      "daily_prayer_id": "DPRA-149"
+    },
+    {
+      "day": 76,
+      "curiosity_id": "CUR-086",
+      "study_id": "STU-086",
+      "daily_prayer_id": "DPRA-156"
+    },
+    {
+      "day": 77,
+      "curiosity_id": "CUR-092",
+      "study_id": "STU-092",
+      "daily_prayer_id": "DPRA-163"
+    },
+    {
+      "day": 78,
+      "curiosity_id": "CUR-098",
+      "study_id": "STU-098",
+      "daily_prayer_id": "DPRA-170"
+    },
+    {
+      "day": 79,
+      "curiosity_id": "CUR-104",
+      "study_id": "STU-104",
+      "daily_prayer_id": "DPRA-177"
+    },
+    {
+      "day": 80,
+      "curiosity_id": "CUR-110",
+      "study_id": "STU-110",
+      "daily_prayer_id": "DPRA-186"
+    },
+    {
+      "day": 81,
+      "curiosity_id": "CUR-116",
+      "study_id": "STU-116",
+      "daily_prayer_id": "DPRA-193"
+    },
+    {
+      "day": 82,
+      "curiosity_id": "CUR-122",
+      "study_id": "STU-122",
+      "daily_prayer_id": "DPRA-200"
+    },
+    {
+      "day": 83,
+      "curiosity_id": "CUR-128",
+      "study_id": "STU-128",
+      "daily_prayer_id": "DPRA-207"
+    },
+    {
+      "day": 84,
+      "curiosity_id": "CUR-134",
+      "study_id": "STU-134",
+      "daily_prayer_id": "DPRA-214"
+    },
+    {
+      "day": 85,
+      "curiosity_id": "CUR-140",
+      "study_id": "STU-140",
+      "daily_prayer_id": "DPRA-221"
+    },
+    {
+      "day": 86,
+      "curiosity_id": "CUR-146",
+      "study_id": "STU-146",
+      "daily_prayer_id": "DPRA-228"
+    },
+    {
+      "day": 87,
+      "curiosity_id": "CUR-152",
+      "study_id": "STU-152",
+      "daily_prayer_id": "DPRA-235"
+    },
+    {
+      "day": 88,
+      "curiosity_id": "CUR-158",
+      "study_id": "STU-158",
+      "daily_prayer_id": "DPRA-242"
+    },
+    {
+      "day": 89,
+      "curiosity_id": "CUR-164",
+      "study_id": "STU-164",
+      "daily_prayer_id": "DPRA-249"
+    },
+    {
+      "day": 90,
+      "curiosity_id": "CUR-170",
+      "study_id": "STU-170",
+      "daily_prayer_id": "DPRA-256"
+    },
+    {
+      "day": 91,
+      "curiosity_id": "CUR-176",
+      "study_id": "STU-176",
+      "daily_prayer_id": "DPRA-263"
+    },
+    {
+      "day": 92,
+      "curiosity_id": "CUR-182",
+      "study_id": "STU-182",
+      "daily_prayer_id": "DPRA-270"
+    },
+    {
+      "day": 93,
+      "curiosity_id": "CUR-188",
+      "study_id": "STU-188",
+      "daily_prayer_id": "DPRA-277"
+    },
+    {
+      "day": 94,
+      "curiosity_id": "CUR-194",
+      "study_id": "STU-194",
+      "daily_prayer_id": "DPRA-284"
+    },
+    {
+      "day": 95,
+      "curiosity_id": "CUR-200",
+      "study_id": "STU-200",
+      "daily_prayer_id": "DPRA-291"
+    },
+    {
+      "day": 96,
+      "curiosity_id": "CUR-206",
+      "study_id": "STU-206",
+      "daily_prayer_id": "DPRA-298"
+    },
+    {
+      "day": 97,
+      "curiosity_id": "CUR-212",
+      "study_id": "STU-212",
+      "daily_prayer_id": "DPRA-305"
+    },
+    {
+      "day": 98,
+      "curiosity_id": "CUR-218",
+      "study_id": "STU-218",
+      "daily_prayer_id": "DPRA-312"
+    },
+    {
+      "day": 99,
+      "curiosity_id": "CUR-224",
+      "study_id": "STU-224",
+      "daily_prayer_id": "DPRA-319"
+    },
+    {
+      "day": 100,
+      "curiosity_id": "CUR-230",
+      "study_id": "STU-230",
+      "daily_prayer_id": "DPRA-326"
+    },
+    {
+      "day": 101,
+      "curiosity_id": "CUR-236",
+      "study_id": "STU-236",
+      "daily_prayer_id": "DPRA-333"
+    },
+    {
+      "day": 102,
+      "curiosity_id": "CUR-242",
+      "study_id": "STU-242",
+      "daily_prayer_id": "DPRA-340"
+    },
+    {
+      "day": 103,
+      "curiosity_id": "CUR-248",
+      "study_id": "STU-248",
+      "daily_prayer_id": "DPRA-347"
+    },
+    {
+      "day": 104,
+      "curiosity_id": "CUR-254",
+      "study_id": "STU-254",
+      "daily_prayer_id": "DPRA-354"
+    },
+    {
+      "day": 105,
+      "curiosity_id": "CUR-260",
+      "study_id": "STU-260",
+      "daily_prayer_id": "DPRA-361"
+    },
+    {
+      "day": 106,
+      "curiosity_id": "CUR-266",
+      "study_id": "STU-266",
+      "daily_prayer_id": "DPRA-003"
+    },
+    {
+      "day": 107,
+      "curiosity_id": "CUR-272",
+      "study_id": "STU-272",
+      "daily_prayer_id": "DPRA-010"
+    },
+    {
+      "day": 108,
+      "curiosity_id": "CUR-278",
+      "study_id": "STU-278",
+      "daily_prayer_id": "DPRA-017"
+    },
+    {
+      "day": 109,
+      "curiosity_id": "CUR-284",
+      "study_id": "STU-284",
+      "daily_prayer_id": "DPRA-024"
+    },
+    {
+      "day": 110,
+      "curiosity_id": "CUR-290",
+      "study_id": "STU-290",
+      "daily_prayer_id": "DPRA-031"
+    },
+    {
+      "day": 111,
+      "curiosity_id": "CUR-296",
+      "study_id": "STU-296",
+      "daily_prayer_id": "DPRA-038"
+    },
+    {
+      "day": 112,
+      "curiosity_id": "CUR-302",
+      "study_id": "STU-302",
+      "daily_prayer_id": "DPRA-045"
+    },
+    {
+      "day": 113,
+      "curiosity_id": "CUR-308",
+      "study_id": "STU-308",
+      "daily_prayer_id": "DPRA-052"
+    },
+    {
+      "day": 114,
+      "curiosity_id": "CUR-314",
+      "study_id": "STU-314",
+      "daily_prayer_id": "DPRA-059"
+    },
+    {
+      "day": 115,
+      "curiosity_id": "CUR-320",
+      "study_id": "STU-320",
+      "daily_prayer_id": "DPRA-066"
+    },
+    {
+      "day": 116,
+      "curiosity_id": "CUR-326",
+      "study_id": "STU-326",
+      "daily_prayer_id": "DPRA-073"
+    },
+    {
+      "day": 117,
+      "curiosity_id": "CUR-332",
+      "study_id": "STU-332",
+      "daily_prayer_id": "DPRA-080"
+    },
+    {
+      "day": 118,
+      "curiosity_id": "CUR-338",
+      "study_id": "STU-338",
+      "daily_prayer_id": "DPRA-087"
+    },
+    {
+      "day": 119,
+      "curiosity_id": "CUR-344",
+      "study_id": "STU-344",
+      "daily_prayer_id": "DPRA-094"
+    },
+    {
+      "day": 120,
+      "curiosity_id": "CUR-350",
+      "study_id": "STU-350",
+      "daily_prayer_id": "DPRA-101"
+    },
+    {
+      "day": 121,
+      "curiosity_id": "CUR-356",
+      "study_id": "STU-356",
+      "daily_prayer_id": "DPRA-108"
+    },
+    {
+      "day": 122,
+      "curiosity_id": "CUR-362",
+      "study_id": "STU-362",
+      "daily_prayer_id": "DPRA-115"
+    },
+    {
+      "day": 123,
+      "curiosity_id": "CUR-003",
+      "study_id": "STU-003",
+      "daily_prayer_id": "DPRA-122"
+    },
+    {
+      "day": 124,
+      "curiosity_id": "CUR-009",
+      "study_id": "STU-009",
+      "daily_prayer_id": "DPRA-129"
+    },
+    {
+      "day": 125,
+      "curiosity_id": "CUR-015",
+      "study_id": "STU-015",
+      "daily_prayer_id": "DPRA-136"
+    },
+    {
+      "day": 126,
+      "curiosity_id": "CUR-021",
+      "study_id": "STU-021",
+      "daily_prayer_id": "DPRA-143"
+    },
+    {
+      "day": 127,
+      "curiosity_id": "CUR-027",
+      "study_id": "STU-027",
+      "daily_prayer_id": "DPRA-150"
+    },
+    {
+      "day": 128,
+      "curiosity_id": "CUR-033",
+      "study_id": "STU-033",
+      "daily_prayer_id": "DPRA-157"
+    },
+    {
+      "day": 129,
+      "curiosity_id": "CUR-039",
+      "study_id": "STU-039",
+      "daily_prayer_id": "DPRA-164"
+    },
+    {
+      "day": 130,
+      "curiosity_id": "CUR-045",
+      "study_id": "STU-045",
+      "daily_prayer_id": "DPRA-171"
+    },
+    {
+      "day": 131,
+      "curiosity_id": "CUR-051",
+      "study_id": "STU-051",
+      "daily_prayer_id": "DPRA-180"
+    },
+    {
+      "day": 132,
+      "curiosity_id": "CUR-057",
+      "study_id": "STU-057",
+      "daily_prayer_id": "DPRA-187"
+    },
+    {
+      "day": 133,
+      "curiosity_id": "CUR-063",
+      "study_id": "STU-063",
+      "daily_prayer_id": "DPRA-194"
+    },
+    {
+      "day": 134,
+      "curiosity_id": "CUR-069",
+      "study_id": "STU-069",
+      "daily_prayer_id": "DPRA-201"
+    },
+    {
+      "day": 135,
+      "curiosity_id": "CUR-075",
+      "study_id": "STU-075",
+      "daily_prayer_id": "DPRA-208"
+    },
+    {
+      "day": 136,
+      "curiosity_id": "CUR-081",
+      "study_id": "STU-081",
+      "daily_prayer_id": "DPRA-215"
+    },
+    {
+      "day": 137,
+      "curiosity_id": "CUR-087",
+      "study_id": "STU-087",
+      "daily_prayer_id": "DPRA-222"
+    },
+    {
+      "day": 138,
+      "curiosity_id": "CUR-093",
+      "study_id": "STU-093",
+      "daily_prayer_id": "DPRA-229"
+    },
+    {
+      "day": 139,
+      "curiosity_id": "CUR-099",
+      "study_id": "STU-099",
+      "daily_prayer_id": "DPRA-236"
+    },
+    {
+      "day": 140,
+      "curiosity_id": "CUR-105",
+      "study_id": "STU-105",
+      "daily_prayer_id": "DPRA-243"
+    },
+    {
+      "day": 141,
+      "curiosity_id": "CUR-111",
+      "study_id": "STU-111",
+      "daily_prayer_id": "DPRA-250"
+    },
+    {
+      "day": 142,
+      "curiosity_id": "CUR-117",
+      "study_id": "STU-117",
+      "daily_prayer_id": "DPRA-257"
+    },
+    {
+      "day": 143,
+      "curiosity_id": "CUR-123",
+      "study_id": "STU-123",
+      "daily_prayer_id": "DPRA-264"
+    },
+    {
+      "day": 144,
+      "curiosity_id": "CUR-129",
+      "study_id": "STU-129",
+      "daily_prayer_id": "DPRA-271"
+    },
+    {
+      "day": 145,
+      "curiosity_id": "CUR-135",
+      "study_id": "STU-135",
+      "daily_prayer_id": "DPRA-278"
+    },
+    {
+      "day": 146,
+      "curiosity_id": "CUR-141",
+      "study_id": "STU-141",
+      "daily_prayer_id": "DPRA-285"
+    },
+    {
+      "day": 147,
+      "curiosity_id": "CUR-147",
+      "study_id": "STU-147",
+      "daily_prayer_id": "DPRA-292"
+    },
+    {
+      "day": 148,
+      "curiosity_id": "CUR-153",
+      "study_id": "STU-153",
+      "daily_prayer_id": "DPRA-299"
+    },
+    {
+      "day": 149,
+      "curiosity_id": "CUR-159",
+      "study_id": "STU-159",
+      "daily_prayer_id": "DPRA-306"
+    },
+    {
+      "day": 150,
+      "curiosity_id": "CUR-165",
+      "study_id": "STU-165",
+      "daily_prayer_id": "DPRA-313"
+    },
+    {
+      "day": 151,
+      "curiosity_id": "CUR-171",
+      "study_id": "STU-171",
+      "daily_prayer_id": "DPRA-320"
+    },
+    {
+      "day": 152,
+      "curiosity_id": "CUR-177",
+      "study_id": "STU-177",
+      "daily_prayer_id": "DPRA-327"
+    },
+    {
+      "day": 153,
+      "curiosity_id": "CUR-183",
+      "study_id": "STU-183",
+      "daily_prayer_id": "DPRA-334"
+    },
+    {
+      "day": 154,
+      "curiosity_id": "CUR-189",
+      "study_id": "STU-189",
+      "daily_prayer_id": "DPRA-341"
+    },
+    {
+      "day": 155,
+      "curiosity_id": "CUR-195",
+      "study_id": "STU-195",
+      "daily_prayer_id": "DPRA-348"
+    },
+    {
+      "day": 156,
+      "curiosity_id": "CUR-201",
+      "study_id": "STU-201",
+      "daily_prayer_id": "DPRA-355"
+    },
+    {
+      "day": 157,
+      "curiosity_id": "CUR-207",
+      "study_id": "STU-207",
+      "daily_prayer_id": "DPRA-362"
+    },
+    {
+      "day": 158,
+      "curiosity_id": "CUR-213",
+      "study_id": "STU-213",
+      "daily_prayer_id": "DPRA-004"
+    },
+    {
+      "day": 159,
+      "curiosity_id": "CUR-219",
+      "study_id": "STU-219",
+      "daily_prayer_id": "DPRA-011"
+    },
+    {
+      "day": 160,
+      "curiosity_id": "CUR-225",
+      "study_id": "STU-225",
+      "daily_prayer_id": "DPRA-018"
+    },
+    {
+      "day": 161,
+      "curiosity_id": "CUR-231",
+      "study_id": "STU-231",
+      "daily_prayer_id": "DPRA-025"
+    },
+    {
+      "day": 162,
+      "curiosity_id": "CUR-237",
+      "study_id": "STU-237",
+      "daily_prayer_id": "DPRA-032"
+    },
+    {
+      "day": 163,
+      "curiosity_id": "CUR-243",
+      "study_id": "STU-243",
+      "daily_prayer_id": "DPRA-039"
+    },
+    {
+      "day": 164,
+      "curiosity_id": "CUR-249",
+      "study_id": "STU-249",
+      "daily_prayer_id": "DPRA-046"
+    },
+    {
+      "day": 165,
+      "curiosity_id": "CUR-255",
+      "study_id": "STU-255",
+      "daily_prayer_id": "DPRA-053"
+    },
+    {
+      "day": 166,
+      "curiosity_id": "CUR-261",
+      "study_id": "STU-261",
+      "daily_prayer_id": "DPRA-060"
+    },
+    {
+      "day": 167,
+      "curiosity_id": "CUR-267",
+      "study_id": "STU-267",
+      "daily_prayer_id": "DPRA-067"
+    },
+    {
+      "day": 168,
+      "curiosity_id": "CUR-273",
+      "study_id": "STU-273",
+      "daily_prayer_id": "DPRA-074"
+    },
+    {
+      "day": 169,
+      "curiosity_id": "CUR-279",
+      "study_id": "STU-279",
+      "daily_prayer_id": "DPRA-081"
+    },
+    {
+      "day": 170,
+      "curiosity_id": "CUR-285",
+      "study_id": "STU-285",
+      "daily_prayer_id": "DPRA-088"
+    },
+    {
+      "day": 171,
+      "curiosity_id": "CUR-291",
+      "study_id": "STU-291",
+      "daily_prayer_id": "DPRA-095"
+    },
+    {
+      "day": 172,
+      "curiosity_id": "CUR-297",
+      "study_id": "STU-297",
+      "daily_prayer_id": "DPRA-102"
+    },
+    {
+      "day": 173,
+      "curiosity_id": "CUR-303",
+      "study_id": "STU-303",
+      "daily_prayer_id": "DPRA-109"
+    },
+    {
+      "day": 174,
+      "curiosity_id": "CUR-309",
+      "study_id": "STU-309",
+      "daily_prayer_id": "DPRA-116"
+    },
+    {
+      "day": 175,
+      "curiosity_id": "CUR-315",
+      "study_id": "STU-315",
+      "daily_prayer_id": "DPRA-123"
+    },
+    {
+      "day": 176,
+      "curiosity_id": "CUR-321",
+      "study_id": "STU-321",
+      "daily_prayer_id": "DPRA-130"
+    },
+    {
+      "day": 177,
+      "curiosity_id": "CUR-327",
+      "study_id": "STU-327",
+      "daily_prayer_id": "DPRA-137"
+    },
+    {
+      "day": 178,
+      "curiosity_id": "CUR-333",
+      "study_id": "STU-333",
+      "daily_prayer_id": "DPRA-144"
+    },
+    {
+      "day": 179,
+      "curiosity_id": "CUR-339",
+      "study_id": "STU-339",
+      "daily_prayer_id": "DPRA-151"
+    },
+    {
+      "day": 180,
+      "curiosity_id": "CUR-345",
+      "study_id": "STU-345",
+      "daily_prayer_id": "DPRA-158"
+    },
+    {
+      "day": 181,
+      "curiosity_id": "CUR-351",
+      "study_id": "STU-351",
+      "daily_prayer_id": "DPRA-165"
+    },
+    {
+      "day": 182,
+      "curiosity_id": "CUR-357",
+      "study_id": "STU-357",
+      "daily_prayer_id": "DPRA-172"
+    },
+    {
+      "day": 183,
+      "curiosity_id": "CUR-363",
+      "study_id": "STU-363",
+      "daily_prayer_id": "DPRA-181"
+    },
+    {
+      "day": 184,
+      "curiosity_id": "CUR-004",
+      "study_id": "STU-004",
+      "daily_prayer_id": "DPRA-188"
+    },
+    {
+      "day": 185,
+      "curiosity_id": "CUR-010",
+      "study_id": "STU-010",
+      "daily_prayer_id": "DPRA-195"
+    },
+    {
+      "day": 186,
+      "curiosity_id": "CUR-016",
+      "study_id": "STU-016",
+      "daily_prayer_id": "DPRA-202"
+    },
+    {
+      "day": 187,
+      "curiosity_id": "CUR-022",
+      "study_id": "STU-022",
+      "daily_prayer_id": "DPRA-209"
+    },
+    {
+      "day": 188,
+      "curiosity_id": "CUR-028",
+      "study_id": "STU-028",
+      "daily_prayer_id": "DPRA-216"
+    },
+    {
+      "day": 189,
+      "curiosity_id": "CUR-034",
+      "study_id": "STU-034",
+      "daily_prayer_id": "DPRA-223"
+    },
+    {
+      "day": 190,
+      "curiosity_id": "CUR-040",
+      "study_id": "STU-040",
+      "daily_prayer_id": "DPRA-230"
+    },
+    {
+      "day": 191,
+      "curiosity_id": "CUR-046",
+      "study_id": "STU-046",
+      "daily_prayer_id": "DPRA-237"
+    },
+    {
+      "day": 192,
+      "curiosity_id": "CUR-052",
+      "study_id": "STU-052",
+      "daily_prayer_id": "DPRA-244"
+    },
+    {
+      "day": 193,
+      "curiosity_id": "CUR-058",
+      "study_id": "STU-058",
+      "daily_prayer_id": "DPRA-251"
+    },
+    {
+      "day": 194,
+      "curiosity_id": "CUR-064",
+      "study_id": "STU-064",
+      "daily_prayer_id": "DPRA-258"
+    },
+    {
+      "day": 195,
+      "curiosity_id": "CUR-070",
+      "study_id": "STU-070",
+      "daily_prayer_id": "DPRA-265"
+    },
+    {
+      "day": 196,
+      "curiosity_id": "CUR-076",
+      "study_id": "STU-076",
+      "daily_prayer_id": "DPRA-272"
+    },
+    {
+      "day": 197,
+      "curiosity_id": "CUR-082",
+      "study_id": "STU-082",
+      "daily_prayer_id": "DPRA-279"
+    },
+    {
+      "day": 198,
+      "curiosity_id": "CUR-088",
+      "study_id": "STU-088",
+      "daily_prayer_id": "DPRA-286"
+    },
+    {
+      "day": 199,
+      "curiosity_id": "CUR-094",
+      "study_id": "STU-094",
+      "daily_prayer_id": "DPRA-293"
+    },
+    {
+      "day": 200,
+      "curiosity_id": "CUR-100",
+      "study_id": "STU-100",
+      "daily_prayer_id": "DPRA-300"
+    },
+    {
+      "day": 201,
+      "curiosity_id": "CUR-106",
+      "study_id": "STU-106",
+      "daily_prayer_id": "DPRA-307"
+    },
+    {
+      "day": 202,
+      "curiosity_id": "CUR-112",
+      "study_id": "STU-112",
+      "daily_prayer_id": "DPRA-314"
+    },
+    {
+      "day": 203,
+      "curiosity_id": "CUR-118",
+      "study_id": "STU-118",
+      "daily_prayer_id": "DPRA-321"
+    },
+    {
+      "day": 204,
+      "curiosity_id": "CUR-124",
+      "study_id": "STU-124",
+      "daily_prayer_id": "DPRA-328"
+    },
+    {
+      "day": 205,
+      "curiosity_id": "CUR-130",
+      "study_id": "STU-130",
+      "daily_prayer_id": "DPRA-335"
+    },
+    {
+      "day": 206,
+      "curiosity_id": "CUR-136",
+      "study_id": "STU-136",
+      "daily_prayer_id": "DPRA-342"
+    },
+    {
+      "day": 207,
+      "curiosity_id": "CUR-142",
+      "study_id": "STU-142",
+      "daily_prayer_id": "DPRA-349"
+    },
+    {
+      "day": 208,
+      "curiosity_id": "CUR-148",
+      "study_id": "STU-148",
+      "daily_prayer_id": "DPRA-356"
+    },
+    {
+      "day": 209,
+      "curiosity_id": "CUR-154",
+      "study_id": "STU-154",
+      "daily_prayer_id": "DPRA-363"
+    },
+    {
+      "day": 210,
+      "curiosity_id": "CUR-160",
+      "study_id": "STU-160",
+      "daily_prayer_id": "DPRA-005"
+    },
+    {
+      "day": 211,
+      "curiosity_id": "CUR-166",
+      "study_id": "STU-166",
+      "daily_prayer_id": "DPRA-012"
+    },
+    {
+      "day": 212,
+      "curiosity_id": "CUR-172",
+      "study_id": "STU-172",
+      "daily_prayer_id": "DPRA-019"
+    },
+    {
+      "day": 213,
+      "curiosity_id": "CUR-178",
+      "study_id": "STU-178",
+      "daily_prayer_id": "DPRA-026"
+    },
+    {
+      "day": 214,
+      "curiosity_id": "CUR-184",
+      "study_id": "STU-184",
+      "daily_prayer_id": "DPRA-033"
+    },
+    {
+      "day": 215,
+      "curiosity_id": "CUR-190",
+      "study_id": "STU-190",
+      "daily_prayer_id": "DPRA-040"
+    },
+    {
+      "day": 216,
+      "curiosity_id": "CUR-196",
+      "study_id": "STU-196",
+      "daily_prayer_id": "DPRA-047"
+    },
+    {
+      "day": 217,
+      "curiosity_id": "CUR-202",
+      "study_id": "STU-202",
+      "daily_prayer_id": "DPRA-054"
+    },
+    {
+      "day": 218,
+      "curiosity_id": "CUR-208",
+      "study_id": "STU-208",
+      "daily_prayer_id": "DPRA-061"
+    },
+    {
+      "day": 219,
+      "curiosity_id": "CUR-214",
+      "study_id": "STU-214",
+      "daily_prayer_id": "DPRA-068"
+    },
+    {
+      "day": 220,
+      "curiosity_id": "CUR-220",
+      "study_id": "STU-220",
+      "daily_prayer_id": "DPRA-075"
+    },
+    {
+      "day": 221,
+      "curiosity_id": "CUR-226",
+      "study_id": "STU-226",
+      "daily_prayer_id": "DPRA-082"
+    },
+    {
+      "day": 222,
+      "curiosity_id": "CUR-232",
+      "study_id": "STU-232",
+      "daily_prayer_id": "DPRA-089"
+    },
+    {
+      "day": 223,
+      "curiosity_id": "CUR-238",
+      "study_id": "STU-238",
+      "daily_prayer_id": "DPRA-096"
+    },
+    {
+      "day": 224,
+      "curiosity_id": "CUR-244",
+      "study_id": "STU-244",
+      "daily_prayer_id": "DPRA-103"
+    },
+    {
+      "day": 225,
+      "curiosity_id": "CUR-250",
+      "study_id": "STU-250",
+      "daily_prayer_id": "DPRA-110"
+    },
+    {
+      "day": 226,
+      "curiosity_id": "CUR-256",
+      "study_id": "STU-256",
+      "daily_prayer_id": "DPRA-117"
+    },
+    {
+      "day": 227,
+      "curiosity_id": "CUR-262",
+      "study_id": "STU-262",
+      "daily_prayer_id": "DPRA-124"
+    },
+    {
+      "day": 228,
+      "curiosity_id": "CUR-268",
+      "study_id": "STU-268",
+      "daily_prayer_id": "DPRA-131"
+    },
+    {
+      "day": 229,
+      "curiosity_id": "CUR-274",
+      "study_id": "STU-274",
+      "daily_prayer_id": "DPRA-138"
+    },
+    {
+      "day": 230,
+      "curiosity_id": "CUR-280",
+      "study_id": "STU-280",
+      "daily_prayer_id": "DPRA-145"
+    },
+    {
+      "day": 231,
+      "curiosity_id": "CUR-286",
+      "study_id": "STU-286",
+      "daily_prayer_id": "DPRA-152"
+    },
+    {
+      "day": 232,
+      "curiosity_id": "CUR-292",
+      "study_id": "STU-292",
+      "daily_prayer_id": "DPRA-159"
+    },
+    {
+      "day": 233,
+      "curiosity_id": "CUR-298",
+      "study_id": "STU-298",
+      "daily_prayer_id": "DPRA-166"
+    },
+    {
+      "day": 234,
+      "curiosity_id": "CUR-304",
+      "study_id": "STU-304",
+      "daily_prayer_id": "DPRA-173"
+    },
+    {
+      "day": 235,
+      "curiosity_id": "CUR-310",
+      "study_id": "STU-310",
+      "daily_prayer_id": "DPRA-182"
+    },
+    {
+      "day": 236,
+      "curiosity_id": "CUR-316",
+      "study_id": "STU-316",
+      "daily_prayer_id": "DPRA-189"
+    },
+    {
+      "day": 237,
+      "curiosity_id": "CUR-322",
+      "study_id": "STU-322",
+      "daily_prayer_id": "DPRA-196"
+    },
+    {
+      "day": 238,
+      "curiosity_id": "CUR-328",
+      "study_id": "STU-328",
+      "daily_prayer_id": "DPRA-203"
+    },
+    {
+      "day": 239,
+      "curiosity_id": "CUR-334",
+      "study_id": "STU-334",
+      "daily_prayer_id": "DPRA-210"
+    },
+    {
+      "day": 240,
+      "curiosity_id": "CUR-340",
+      "study_id": "STU-340",
+      "daily_prayer_id": "DPRA-217"
+    },
+    {
+      "day": 241,
+      "curiosity_id": "CUR-346",
+      "study_id": "STU-346",
+      "daily_prayer_id": "DPRA-224"
+    },
+    {
+      "day": 242,
+      "curiosity_id": "CUR-352",
+      "study_id": "STU-352",
+      "daily_prayer_id": "DPRA-231"
+    },
+    {
+      "day": 243,
+      "curiosity_id": "CUR-358",
+      "study_id": "STU-358",
+      "daily_prayer_id": "DPRA-238"
+    },
+    {
+      "day": 244,
+      "curiosity_id": "CUR-364",
+      "study_id": "STU-364",
+      "daily_prayer_id": "DPRA-245"
+    },
+    {
+      "day": 245,
+      "curiosity_id": "CUR-005",
+      "study_id": "STU-005",
+      "daily_prayer_id": "DPRA-252"
+    },
+    {
+      "day": 246,
+      "curiosity_id": "CUR-011",
+      "study_id": "STU-011",
+      "daily_prayer_id": "DPRA-259"
+    },
+    {
+      "day": 247,
+      "curiosity_id": "CUR-017",
+      "study_id": "STU-017",
+      "daily_prayer_id": "DPRA-266"
+    },
+    {
+      "day": 248,
+      "curiosity_id": "CUR-023",
+      "study_id": "STU-023",
+      "daily_prayer_id": "DPRA-273"
+    },
+    {
+      "day": 249,
+      "curiosity_id": "CUR-029",
+      "study_id": "STU-029",
+      "daily_prayer_id": "DPRA-280"
+    },
+    {
+      "day": 250,
+      "curiosity_id": "CUR-035",
+      "study_id": "STU-035",
+      "daily_prayer_id": "DPRA-287"
+    },
+    {
+      "day": 251,
+      "curiosity_id": "CUR-041",
+      "study_id": "STU-041",
+      "daily_prayer_id": "DPRA-294"
+    },
+    {
+      "day": 252,
+      "curiosity_id": "CUR-047",
+      "study_id": "STU-047",
+      "daily_prayer_id": "DPRA-301"
+    },
+    {
+      "day": 253,
+      "curiosity_id": "CUR-053",
+      "study_id": "STU-053",
+      "daily_prayer_id": "DPRA-308"
+    },
+    {
+      "day": 254,
+      "curiosity_id": "CUR-059",
+      "study_id": "STU-059",
+      "daily_prayer_id": "DPRA-315"
+    },
+    {
+      "day": 255,
+      "curiosity_id": "CUR-065",
+      "study_id": "STU-065",
+      "daily_prayer_id": "DPRA-322"
+    },
+    {
+      "day": 256,
+      "curiosity_id": "CUR-071",
+      "study_id": "STU-071",
+      "daily_prayer_id": "DPRA-329"
+    },
+    {
+      "day": 257,
+      "curiosity_id": "CUR-077",
+      "study_id": "STU-077",
+      "daily_prayer_id": "DPRA-336"
+    },
+    {
+      "day": 258,
+      "curiosity_id": "CUR-083",
+      "study_id": "STU-083",
+      "daily_prayer_id": "DPRA-343"
+    },
+    {
+      "day": 259,
+      "curiosity_id": "CUR-089",
+      "study_id": "STU-089",
+      "daily_prayer_id": "DPRA-350"
+    },
+    {
+      "day": 260,
+      "curiosity_id": "CUR-095",
+      "study_id": "STU-095",
+      "daily_prayer_id": "DPRA-357"
+    },
+    {
+      "day": 261,
+      "curiosity_id": "CUR-101",
+      "study_id": "STU-101",
+      "daily_prayer_id": "DPRA-364"
+    },
+    {
+      "day": 262,
+      "curiosity_id": "CUR-107",
+      "study_id": "STU-107",
+      "daily_prayer_id": "DPRA-006"
+    },
+    {
+      "day": 263,
+      "curiosity_id": "CUR-113",
+      "study_id": "STU-113",
+      "daily_prayer_id": "DPRA-013"
+    },
+    {
+      "day": 264,
+      "curiosity_id": "CUR-119",
+      "study_id": "STU-119",
+      "daily_prayer_id": "DPRA-020"
+    },
+    {
+      "day": 265,
+      "curiosity_id": "CUR-125",
+      "study_id": "STU-125",
+      "daily_prayer_id": "DPRA-027"
+    },
+    {
+      "day": 266,
+      "curiosity_id": "CUR-131",
+      "study_id": "STU-131",
+      "daily_prayer_id": "DPRA-034"
+    },
+    {
+      "day": 267,
+      "curiosity_id": "CUR-137",
+      "study_id": "STU-137",
+      "daily_prayer_id": "DPRA-041"
+    },
+    {
+      "day": 268,
+      "curiosity_id": "CUR-143",
+      "study_id": "STU-143",
+      "daily_prayer_id": "DPRA-048"
+    },
+    {
+      "day": 269,
+      "curiosity_id": "CUR-149",
+      "study_id": "STU-149",
+      "daily_prayer_id": "DPRA-055"
+    },
+    {
+      "day": 270,
+      "curiosity_id": "CUR-155",
+      "study_id": "STU-155",
+      "daily_prayer_id": "DPRA-062"
+    },
+    {
+      "day": 271,
+      "curiosity_id": "CUR-161",
+      "study_id": "STU-161",
+      "daily_prayer_id": "DPRA-069"
+    },
+    {
+      "day": 272,
+      "curiosity_id": "CUR-167",
+      "study_id": "STU-167",
+      "daily_prayer_id": "DPRA-076"
+    },
+    {
+      "day": 273,
+      "curiosity_id": "CUR-173",
+      "study_id": "STU-173",
+      "daily_prayer_id": "DPRA-083"
+    },
+    {
+      "day": 274,
+      "curiosity_id": "CUR-179",
+      "study_id": "STU-179",
+      "daily_prayer_id": "DPRA-090"
+    },
+    {
+      "day": 275,
+      "curiosity_id": "CUR-185",
+      "study_id": "STU-185",
+      "daily_prayer_id": "DPRA-097"
+    },
+    {
+      "day": 276,
+      "curiosity_id": "CUR-191",
+      "study_id": "STU-191",
+      "daily_prayer_id": "DPRA-104"
+    },
+    {
+      "day": 277,
+      "curiosity_id": "CUR-197",
+      "study_id": "STU-197",
+      "daily_prayer_id": "DPRA-111"
+    },
+    {
+      "day": 278,
+      "curiosity_id": "CUR-203",
+      "study_id": "STU-203",
+      "daily_prayer_id": "DPRA-118"
+    },
+    {
+      "day": 279,
+      "curiosity_id": "CUR-209",
+      "study_id": "STU-209",
+      "daily_prayer_id": "DPRA-125"
+    },
+    {
+      "day": 280,
+      "curiosity_id": "CUR-215",
+      "study_id": "STU-215",
+      "daily_prayer_id": "DPRA-132"
+    },
+    {
+      "day": 281,
+      "curiosity_id": "CUR-221",
+      "study_id": "STU-221",
+      "daily_prayer_id": "DPRA-139"
+    },
+    {
+      "day": 282,
+      "curiosity_id": "CUR-227",
+      "study_id": "STU-227",
+      "daily_prayer_id": "DPRA-146"
+    },
+    {
+      "day": 283,
+      "curiosity_id": "CUR-233",
+      "study_id": "STU-233",
+      "daily_prayer_id": "DPRA-153"
+    },
+    {
+      "day": 284,
+      "curiosity_id": "CUR-239",
+      "study_id": "STU-239",
+      "daily_prayer_id": "DPRA-160"
+    },
+    {
+      "day": 285,
+      "curiosity_id": "CUR-245",
+      "study_id": "STU-245",
+      "daily_prayer_id": "DPRA-167"
+    },
+    {
+      "day": 286,
+      "curiosity_id": "CUR-251",
+      "study_id": "STU-251",
+      "daily_prayer_id": "DPRA-174"
+    },
+    {
+      "day": 287,
+      "curiosity_id": "CUR-257",
+      "study_id": "STU-257",
+      "daily_prayer_id": "DPRA-183"
+    },
+    {
+      "day": 288,
+      "curiosity_id": "CUR-263",
+      "study_id": "STU-263",
+      "daily_prayer_id": "DPRA-190"
+    },
+    {
+      "day": 289,
+      "curiosity_id": "CUR-269",
+      "study_id": "STU-269",
+      "daily_prayer_id": "DPRA-197"
+    },
+    {
+      "day": 290,
+      "curiosity_id": "CUR-275",
+      "study_id": "STU-275",
+      "daily_prayer_id": "DPRA-204"
+    },
+    {
+      "day": 291,
+      "curiosity_id": "CUR-281",
+      "study_id": "STU-281",
+      "daily_prayer_id": "DPRA-211"
+    },
+    {
+      "day": 292,
+      "curiosity_id": "CUR-287",
+      "study_id": "STU-287",
+      "daily_prayer_id": "DPRA-218"
+    },
+    {
+      "day": 293,
+      "curiosity_id": "CUR-293",
+      "study_id": "STU-293",
+      "daily_prayer_id": "DPRA-225"
+    },
+    {
+      "day": 294,
+      "curiosity_id": "CUR-299",
+      "study_id": "STU-299",
+      "daily_prayer_id": "DPRA-232"
+    },
+    {
+      "day": 295,
+      "curiosity_id": "CUR-305",
+      "study_id": "STU-305",
+      "daily_prayer_id": "DPRA-239"
+    },
+    {
+      "day": 296,
+      "curiosity_id": "CUR-311",
+      "study_id": "STU-311",
+      "daily_prayer_id": "DPRA-246"
+    },
+    {
+      "day": 297,
+      "curiosity_id": "CUR-317",
+      "study_id": "STU-317",
+      "daily_prayer_id": "DPRA-253"
+    },
+    {
+      "day": 298,
+      "curiosity_id": "CUR-323",
+      "study_id": "STU-323",
+      "daily_prayer_id": "DPRA-260"
+    },
+    {
+      "day": 299,
+      "curiosity_id": "CUR-329",
+      "study_id": "STU-329",
+      "daily_prayer_id": "DPRA-267"
+    },
+    {
+      "day": 300,
+      "curiosity_id": "CUR-335",
+      "study_id": "STU-335",
+      "daily_prayer_id": "DPRA-274"
+    },
+    {
+      "day": 301,
+      "curiosity_id": "CUR-341",
+      "study_id": "STU-341",
+      "daily_prayer_id": "DPRA-281"
+    },
+    {
+      "day": 302,
+      "curiosity_id": "CUR-347",
+      "study_id": "STU-347",
+      "daily_prayer_id": "DPRA-288"
+    },
+    {
+      "day": 303,
+      "curiosity_id": "CUR-353",
+      "study_id": "STU-353",
+      "daily_prayer_id": "DPRA-295"
+    },
+    {
+      "day": 304,
+      "curiosity_id": "CUR-359",
+      "study_id": "STU-359",
+      "daily_prayer_id": "DPRA-302"
+    },
+    {
+      "day": 305,
+      "curiosity_id": "CUR-365",
+      "study_id": "STU-365",
+      "daily_prayer_id": "DPRA-309"
+    },
+    {
+      "day": 306,
+      "curiosity_id": "CUR-006",
+      "study_id": "STU-006",
+      "daily_prayer_id": "DPRA-316"
+    },
+    {
+      "day": 307,
+      "curiosity_id": "CUR-012",
+      "study_id": "STU-012",
+      "daily_prayer_id": "DPRA-323"
+    },
+    {
+      "day": 308,
+      "curiosity_id": "CUR-018",
+      "study_id": "STU-018",
+      "daily_prayer_id": "DPRA-330"
+    },
+    {
+      "day": 309,
+      "curiosity_id": "CUR-024",
+      "study_id": "STU-024",
+      "daily_prayer_id": "DPRA-337"
+    },
+    {
+      "day": 310,
+      "curiosity_id": "CUR-030",
+      "study_id": "STU-030",
+      "daily_prayer_id": "DPRA-344"
+    },
+    {
+      "day": 311,
+      "curiosity_id": "CUR-036",
+      "study_id": "STU-036",
+      "daily_prayer_id": "DPRA-351"
+    },
+    {
+      "day": 312,
+      "curiosity_id": "CUR-042",
+      "study_id": "STU-042",
+      "daily_prayer_id": "DPRA-358"
+    },
+    {
+      "day": 313,
+      "curiosity_id": "CUR-048",
+      "study_id": "STU-048",
+      "daily_prayer_id": "DPRA-365"
+    },
+    {
+      "day": 314,
+      "curiosity_id": "CUR-054",
+      "study_id": "STU-054",
+      "daily_prayer_id": "DPRA-007"
+    },
+    {
+      "day": 315,
+      "curiosity_id": "CUR-060",
+      "study_id": "STU-060",
+      "daily_prayer_id": "DPRA-014"
+    },
+    {
+      "day": 316,
+      "curiosity_id": "CUR-066",
+      "study_id": "STU-066",
+      "daily_prayer_id": "DPRA-021"
+    },
+    {
+      "day": 317,
+      "curiosity_id": "CUR-072",
+      "study_id": "STU-072",
+      "daily_prayer_id": "DPRA-028"
+    },
+    {
+      "day": 318,
+      "curiosity_id": "CUR-078",
+      "study_id": "STU-078",
+      "daily_prayer_id": "DPRA-035"
+    },
+    {
+      "day": 319,
+      "curiosity_id": "CUR-084",
+      "study_id": "STU-084",
+      "daily_prayer_id": "DPRA-042"
+    },
+    {
+      "day": 320,
+      "curiosity_id": "CUR-090",
+      "study_id": "STU-090",
+      "daily_prayer_id": "DPRA-049"
+    },
+    {
+      "day": 321,
+      "curiosity_id": "CUR-096",
+      "study_id": "STU-096",
+      "daily_prayer_id": "DPRA-056"
+    },
+    {
+      "day": 322,
+      "curiosity_id": "CUR-102",
+      "study_id": "STU-102",
+      "daily_prayer_id": "DPRA-063"
+    },
+    {
+      "day": 323,
+      "curiosity_id": "CUR-108",
+      "study_id": "STU-108",
+      "daily_prayer_id": "DPRA-070"
+    },
+    {
+      "day": 324,
+      "curiosity_id": "CUR-114",
+      "study_id": "STU-114",
+      "daily_prayer_id": "DPRA-077"
+    },
+    {
+      "day": 325,
+      "curiosity_id": "CUR-120",
+      "study_id": "STU-120",
+      "daily_prayer_id": "DPRA-084"
+    },
+    {
+      "day": 326,
+      "curiosity_id": "CUR-126",
+      "study_id": "STU-126",
+      "daily_prayer_id": "DPRA-091"
+    },
+    {
+      "day": 327,
+      "curiosity_id": "CUR-132",
+      "study_id": "STU-132",
+      "daily_prayer_id": "DPRA-098"
+    },
+    {
+      "day": 328,
+      "curiosity_id": "CUR-138",
+      "study_id": "STU-138",
+      "daily_prayer_id": "DPRA-105"
+    },
+    {
+      "day": 329,
+      "curiosity_id": "CUR-144",
+      "study_id": "STU-144",
+      "daily_prayer_id": "DPRA-112"
+    },
+    {
+      "day": 330,
+      "curiosity_id": "CUR-150",
+      "study_id": "STU-150",
+      "daily_prayer_id": "DPRA-119"
+    },
+    {
+      "day": 331,
+      "curiosity_id": "CUR-156",
+      "study_id": "STU-156",
+      "daily_prayer_id": "DPRA-126"
+    },
+    {
+      "day": 332,
+      "curiosity_id": "CUR-162",
+      "study_id": "STU-162",
+      "daily_prayer_id": "DPRA-133"
+    },
+    {
+      "day": 333,
+      "curiosity_id": "CUR-168",
+      "study_id": "STU-168",
+      "daily_prayer_id": "DPRA-140"
+    },
+    {
+      "day": 334,
+      "curiosity_id": "CUR-174",
+      "study_id": "STU-174",
+      "daily_prayer_id": "DPRA-147"
+    },
+    {
+      "day": 335,
+      "curiosity_id": "CUR-180",
+      "study_id": "STU-180",
+      "daily_prayer_id": "DPRA-154"
+    },
+    {
+      "day": 336,
+      "curiosity_id": "CUR-186",
+      "study_id": "STU-186",
+      "daily_prayer_id": "DPRA-161"
+    },
+    {
+      "day": 337,
+      "curiosity_id": "CUR-192",
+      "study_id": "STU-192",
+      "daily_prayer_id": "DPRA-168"
+    },
+    {
+      "day": 338,
+      "curiosity_id": "CUR-198",
+      "study_id": "STU-198",
+      "daily_prayer_id": "DPRA-175"
+    },
+    {
+      "day": 339,
+      "curiosity_id": "CUR-204",
+      "study_id": "STU-204",
+      "daily_prayer_id": "DPRA-184"
+    },
+    {
+      "day": 340,
+      "curiosity_id": "CUR-210",
+      "study_id": "STU-210",
+      "daily_prayer_id": "DPRA-191"
+    },
+    {
+      "day": 341,
+      "curiosity_id": "CUR-216",
+      "study_id": "STU-216",
+      "daily_prayer_id": "DPRA-198"
+    },
+    {
+      "day": 342,
+      "curiosity_id": "CUR-222",
+      "study_id": "STU-222",
+      "daily_prayer_id": "DPRA-205"
+    },
+    {
+      "day": 343,
+      "curiosity_id": "CUR-228",
+      "study_id": "STU-228",
+      "daily_prayer_id": "DPRA-212"
+    },
+    {
+      "day": 344,
+      "curiosity_id": "CUR-234",
+      "study_id": "STU-234",
+      "daily_prayer_id": "DPRA-219"
+    },
+    {
+      "day": 345,
+      "curiosity_id": "CUR-240",
+      "study_id": "STU-240",
+      "daily_prayer_id": "DPRA-226"
+    },
+    {
+      "day": 346,
+      "curiosity_id": "CUR-246",
+      "study_id": "STU-246",
+      "daily_prayer_id": "DPRA-233"
+    },
+    {
+      "day": 347,
+      "curiosity_id": "CUR-252",
+      "study_id": "STU-252",
+      "daily_prayer_id": "DPRA-240"
+    },
+    {
+      "day": 348,
+      "curiosity_id": "CUR-258",
+      "study_id": "STU-258",
+      "daily_prayer_id": "DPRA-247"
+    },
+    {
+      "day": 349,
+      "curiosity_id": "CUR-264",
+      "study_id": "STU-264",
+      "daily_prayer_id": "DPRA-254"
+    },
+    {
+      "day": 350,
+      "curiosity_id": "CUR-270",
+      "study_id": "STU-270",
+      "daily_prayer_id": "DPRA-261"
+    },
+    {
+      "day": 351,
+      "curiosity_id": "CUR-276",
+      "study_id": "STU-276",
+      "daily_prayer_id": "DPRA-268"
+    },
+    {
+      "day": 352,
+      "curiosity_id": "CUR-282",
+      "study_id": "STU-282",
+      "daily_prayer_id": "DPRA-275"
+    },
+    {
+      "day": 353,
+      "curiosity_id": "CUR-288",
+      "study_id": "STU-288",
+      "daily_prayer_id": "DPRA-282"
+    },
+    {
+      "day": 354,
+      "curiosity_id": "CUR-294",
+      "study_id": "STU-294",
+      "daily_prayer_id": "DPRA-289"
+    },
+    {
+      "day": 355,
+      "curiosity_id": "CUR-300",
+      "study_id": "STU-300",
+      "daily_prayer_id": "DPRA-296"
+    },
+    {
+      "day": 356,
+      "curiosity_id": "CUR-306",
+      "study_id": "STU-306",
+      "daily_prayer_id": "DPRA-303"
+    },
+    {
+      "day": 357,
+      "curiosity_id": "CUR-312",
+      "study_id": "STU-312",
+      "daily_prayer_id": "DPRA-310"
+    },
+    {
+      "day": 358,
+      "curiosity_id": "CUR-318",
+      "study_id": "STU-318",
+      "daily_prayer_id": "DPRA-317"
+    },
+    {
+      "day": 359,
+      "curiosity_id": "CUR-324",
+      "study_id": "STU-324",
+      "daily_prayer_id": "DPRA-324"
+    },
+    {
+      "day": 360,
+      "curiosity_id": "CUR-330",
+      "study_id": "STU-330",
+      "daily_prayer_id": "DPRA-331"
+    },
+    {
+      "day": 361,
+      "curiosity_id": "CUR-336",
+      "study_id": "STU-336",
+      "daily_prayer_id": "DPRA-338"
+    },
+    {
+      "day": 362,
+      "curiosity_id": "CUR-342",
+      "study_id": "STU-342",
+      "daily_prayer_id": "DPRA-345"
+    },
+    {
+      "day": 363,
+      "curiosity_id": "CUR-348",
+      "study_id": "STU-348",
+      "daily_prayer_id": "DPRA-352"
+    },
+    {
+      "day": 364,
+      "curiosity_id": "CUR-354",
+      "study_id": "STU-354",
+      "daily_prayer_id": "DPRA-359"
+    },
+    {
+      "day": 365,
+      "curiosity_id": "CUR-360",
+      "study_id": "STU-360",
+      "daily_prayer_id": "DPRA-366"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+import { describe, expect, it } from "vitest";
+import {
+  computeEasterSundayUtc,
+  computeFirstSundayOfAdventUtc,
+  resolveLiturgicalDay,
+} from "@/services/liturgical-calendar";
+
+describe("Calendário Litúrgico Inteligente", () => {
+  it("calcula corretamente o Domingo de Páscoa para múltiplos anos", () => {
+    expect(computeEasterSundayUtc(2025).toISOString().slice(0, 10)).toBe("2025-04-20");
+    expect(computeEasterSundayUtc(2026).toISOString().slice(0, 10)).toBe("2026-04-05");
+    expect(computeEasterSundayUtc(2027).toISOString().slice(0, 10)).toBe("2027-03-28");
+  });
+
+  it("calcula corretamente o 1º Domingo do Advento", () => {
+    expect(computeFirstSundayOfAdventUtc(2026).toISOString().slice(0, 10)).toBe("2026-11-29");
+  });
+
+  it("identifica Advento (roxo), 3º Domingo Gaudete (rosa) e Natal (branco)", () => {
+    const advent = resolveLiturgicalDay("2026-12-09");
+    expect(advent.seasonKey).toBe("advento");
+    expect(advent.colorKey).toBe("roxo");
+
+    const gaudete = resolveLiturgicalDay("2026-12-13");
+    expect(gaudete.seasonKey).toBe("advento");
+    expect(gaudete.colorKey).toBe("rosa");
+
+    const christmas = resolveLiturgicalDay("2026-12-25");
+    expect(christmas.seasonKey).toBe("natal");
+    expect(christmas.colorKey).toBe("branco");
+    expect(christmas.celebrationName).toContain("Natal");
+  });
+
+  it("identifica Quaresma, Sexta-feira Santa, Páscoa e Pentecostes como Solenidade (não período separado)", () => {
+    const ashWed = resolveLiturgicalDay("2026-02-18");
+    expect(ashWed.seasonKey).toBe("quaresma");
+    expect(ashWed.colorKey).toBe("roxo");
+
+    const goodFriday = resolveLiturgicalDay("2026-04-03");
+    expect(goodFriday.seasonKey).toBe("triduo-pascal");
+    expect(goodFriday.colorKey).toBe("vermelho");
+
+    const easter = resolveLiturgicalDay("2026-04-05");
+    expect(easter.seasonKey).toBe("tempo-pascal");
+    expect(easter.colorKey).toBe("branco");
+
+    const pentecost = resolveLiturgicalDay("2026-05-24");
+    expect(pentecost.seasonKey).toBe("tempo-pascal");
+    expect(pentecost.isPentecost).toBe(true);
+    expect(pentecost.colorKey).toBe("vermelho");
+    expect(pentecost.celebrationRank).toBe("Solenidade");
+  });
+
+  it("reconhece solenidades do Calendário Próprio do Brasil (CNBB) e Tempo Comum", () => {
+    const aparecida = resolveLiturgicalDay("2026-10-12");
+    expect(aparecida.celebrationName).toContain("Aparecida");
+    expect(aparecida.celebrationRank).toBe("Solenidade");
+    expect(aparecida.colorKey).toBe("branco");
+
+    const ordinary = resolveLiturgicalDay("2026-07-14");
+    expect(ordinary.seasonKey).toBe("tempo-comum");
+    expect(ordinary.colorKey).toBe("verde");
+  });
+});

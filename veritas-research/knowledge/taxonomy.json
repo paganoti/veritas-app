@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.1",
+  "generated_at": "2026-12-09T19:15:16.234836+00:00",
+  "description": "Árvore hierárquica do conhecimento católico do Projeto Veritas (8 ramos, 55 assuntos) indexada sobre todo o acervo de 655 itens.",
+  "branches": [
+    {
+      "branch_id": "RAMO-01",
+      "slug": "doutrina",
+      "name": "Doutrina Católica",
+      "dataset": "knowledge/doctrine.jsonl",
+      "subjects": [
+        {
+          "subject_id": "KNOW-DOC-001",
+          "name": "Santíssima Trindade",
+          "keywords": [
+            "trindade",
+            "consustancial",
+            "pessoas divinas",
+            "pai filho espírito santo"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-002",
+          "name": "Cristologia",
+          "keywords": [
+            "encarnação",
+            "verbo",
+            "hipostática",
+            "redentor",
+            "paixão de cristo"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-003",
+          "name": "Pneumatologia",
+          "keywords": [
+            "espírito santo",
+            "paráclito",
+            "pentecostes",
+            "dons do espírito"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-004",
+          "name": "Eclesiologia",
+          "keywords": [
+            "corpo místico",
+            "lumen gentium",
+            "igreja una",
+            "infalibilidade",
+            "sucessão apostólica"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-005",
+          "name": "Mariologia",
+          "keywords": [
+            "imaculada conceição",
+            "assunção",
+            "theotokos",
+            "virgem maria",
+            "redemptoris mater"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-006",
+          "name": "Angelologia",
+          "keywords": [
+            "anjos",
+            "anjo da guarda",
+            "arcanjo",
+            "são miguel"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-007",
+          "name": "Sacramentos",
+          "keywords": [
+            "batismo",
+            "eucaristia",
+            "penitência",
+            "crisma",
+            "unção dos enfermos",
+            "ordem",
+            "matrimônio"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-008",
+          "name": "Dogmas e Símbolos da Fé",
+          "keywords": [
+            "dogma",
+            "credo",
+            "símbolo",
+            "definição dogmática",
+            "denzinger"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-009",
+          "name": "Moral Cristã e Dez Mandamentos",
+          "keywords": [
+            "dez mandamentos",
+            "lei natural",
+            "pecado mortal",
+            "consciência moral",
+            "moral católica"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-010",
+          "name": "Virtudes e Graça",
+          "keywords": [
+            "graça santificante",
+            "livre-arbítrio",
+            "virtudes teologais",
+            "virtudes cardeais",
+            "justificação"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-011",
+          "name": "Fé e Razão",
+          "keywords": [
+            "fides et ratio",
+            "razão e fé",
+            "filosofia cristã",
+            "aeterni patris"
+          ],
+          "matched_documents_count": 3
+        },
+        {
+          "subject_id": "KNOW-DOC-012",
+          "name": "Escatologia",
+          "keywords": [
+            "inferno",
+            "purgatório",
+            "paraíso",
+            "juízo final",
+            "ressurreição dos mortos",
+            "novíssimos"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-013",
+          "name": "Magistério, Sagrada Tradição e Sagrada Escritura",
+          "keywords": [
+            "dei verbum",
+            "tradição apostólica",
+            "magistério",
+            "inspiração bíblica",
+            "cânon"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-014",
+          "name": "Catecismos e Catequese",
+          "keywords": [
+            "catecismo",
+            "catechesi tradendae",
+            "catequese",
+            "símbolo dos apóstolos"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-015",
+          "name": "Doutrina Social da Igreja",
+          "keywords": [
+            "rerum novarum",
+            "quadragesimo anno",
+            "bem comum",
+            "subsidiariedade",
+            "capital e trabalho"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-DOC-016",
+          "name": "Direito Canônico e Disciplina Eclesial",
+          "keywords": [
+            "direito canônico",
+            "cânone",
+            "excomunhão",
+            "redemptionis sacramentum",
+            "disciplina"
+          ],
+          "matched_documents_count": 25
+        }
+      ]
+    },
+    {
+      "branch_id": "RAMO-02",
+      "slug": "historia-da-igreja",
+      "name": "História da Igreja",
+      "dataset": "knowledge/church-history.jsonl",
+      "subjects": [
+        {
+          "subject_id": "KNOW-HIS-001",
+          "name": "Igreja Primitiva e Apóstolos",
+          "keywords": [
+            "igreja primitiva",
+            "apóstolo pedro",
+            "mártires",
+            "perseguições",
+            "eusébio"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-002",
+          "name": "Padres da Igreja",
+          "keywords": [
+            "padres apostólicos",
+            "irineu",
+            "atanásio",
+            "agostinho",
+            "crisóstomo",
+            "ambrósio"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-003",
+          "name": "Concílios Ecumênicos",
+          "keywords": [
+            "concílio de niceia",
+            "concílio de trento",
+            "vaticano ii",
+            "calcedônia",
+            "éfeso"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-004",
+          "name": "Pontificados e Papado na História",
+          "keywords": [
+            "pontífice",
+            "papa",
+            "sé apostólica",
+            "leão magno",
+            "gregório magno"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-005",
+          "name": "História dos Dogmas e Heresias",
+          "keywords": [
+            "arianismo",
+            "gnosticismo",
+            "pelagianismo",
+            "heresias",
+            "cisma do oriente"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-006",
+          "name": "Ordens Religiosas e Monaquismo",
+          "keywords": [
+            "santo antão",
+            "companhia de jesus",
+            "franciscanos",
+            "salesianos",
+            "beneditinos",
+            "carmelo"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-007",
+          "name": "Idade Média, Cruzadas e Cristandade",
+          "keywords": [
+            "idade média",
+            "cruzadas",
+            "catedrais",
+            "joana d'arc",
+            "universidades"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-008",
+          "name": "Inquisição e Controvérsias Históricas",
+          "keywords": [
+            "inquisição",
+            "galileu",
+            "revolução francesa",
+            "iluminismo"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-009",
+          "name": "Reformas Religiosas e Contrarreforma",
+          "keywords": [
+            "reforma protestante",
+            "lutero",
+            "trento",
+            "contrarreforma"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-HIS-010",
+          "name": "Arte Sacra, Imagens, Arquitetura e Símbolos",
+          "keywords": [
+            "imagens sagradas",
+            "ícones",
+            "catedrais",
+            "arte sacra",
+            "símbolos"
+          ],
+          "matched_documents_count": 20
+        },
+        {
+          "subject_id": "KNOW-HIS-011",
+          "name": "História da Liturgia",
+          "keywords": [
+            "missa romana",
+            "liturgia bizantina",
+            "missal",
+            "latim na liturgia"
+          ],
+          "matched_documents_count": 12
+        }
+      ]
+    },
+    {
+      "branch_id": "RAMO-03",
+      "slug": "espiritualidade",
+      "name": "Espiritualidade e Vida Interior",
+      "dataset": "knowledge/spirituality.jsonl",
+      "subjects": [
+        {
+          "subject_id": "KNOW-ESP-001",
+          "name": "Vida de Oração, Meditação e Contemplação",
+          "keywords": [
+            "oração mental",
+            "contemplação",
+            "castelo interior",
+            "meditar",
+            "recolhimento"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-ESP-002",
+          "name": "Virtudes Cristãs e Combate Espiritual",
+          "keywords": [
+            "humildade",
+            "castidade",
+            "paciência",
+            "desânimo",
+            "imitação de cristo"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-ESP-003",
+          "name": "Devoções Marianas e Consagração",
+          "keywords": [
+            "consagração total",
+            "primeiros sábados",
+            "imaculado coração",
+            "fátima",
+            "montfort"
+          ],
+          "matched_documents_count": 12
+        },
+        {
+          "subject_id": "KNOW-ESP-004",
+          "name": "Santo Rosário",
+          "keywords": [
+            "rosário",
+            "mistérios gozosos",
+            "mistérios dolorosos",
+            "mistérios gloriosos",
+            "ave-maria"
+          ],
+          "matched_documents_count": 24
+        },
+        {
+          "subject_id": "KNOW-ESP-005",
+          "name": "Novenas, Ladainhas e Orações Tradicionais",
+          "keywords": [
+            "novena",
+            "ladainha",
+            "te deum",
+            "angelus",
+            "salve rainha",
+            "via sacra"
+          ],
+          "matched_documents_count": 17
+        },
+        {
+          "subject_id": "KNOW-ESP-006",
+          "name": "Exame de Consciência e Reconciliação",
+          "keywords": [
+            "exame de consciência",
+            "contrição perfeita",
+            "confissão",
+            "arrependimento",
+            "pecados capitais"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-ESP-007",
+          "name": "Devoção Eucarística e Santa Missa",
+          "keywords": [
+            "comunhão",
+            "adoro te devote",
+            "calvário e a missa",
+            "adoração eucarística"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-ESP-008",
+          "name": "Espiritualidade dos Santos e Escritos Místicos",
+          "keywords": [
+            "santa teresa",
+            "santo afonso",
+            "são francisco de sales",
+            "dom bosco",
+            "são paulo da cruz"
+          ],
+          "matched_documents_count": 24
+        },
+        {
+          "subject_id": "KNOW-ESP-009",
+          "name": "Obras de Misericórdia e Vida Familiar",
+          "keywords": [
+            "obras de misericórdia",
+            "espiritualidade conjugal",
+            "família cristã",
+            "educação"
+          ],
+          "matched_documents_count": 25
+        }
+      ]
+    },
+    {
+      "branch_id": "RAMO-04",
+      "slug": "apologetica",
+      "name": "Apologética e Defesa da Fé",
+      "dataset": "knowledge/apologetics.jsonl",
+      "subjects": [
+        {
+          "subject_id": "KNOW-APO-001",
+          "name": "Existência de Deus, Fé e Filosofia",
+          "keywords": [
+            "existência de deus",
+            "problema de deus",
+            "ateísmo",
+            "nietzsche",
+            "tomás de aquino"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-APO-002",
+          "name": "Fundamentos Bíblicos, Tradição e Cânon",
+          "keywords": [
+            "sola scriptura",
+            "cânon bíblico",
+            "tradição apostólica",
+            "escritura"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-APO-003",
+          "name": "Primado de Pedro, Papado e Autoridade da Igreja",
+          "keywords": [
+            "primado de pedro",
+            "papado",
+            "autoridade da igreja",
+            "fora da igreja"
+          ],
+          "matched_documents_count": 23
+        },
+        {
+          "subject_id": "KNOW-APO-004",
+          "name": "Eucaristia e Sacramentos diante das Objeções",
+          "keywords": [
+            "transubstanciação",
+            "presença real",
+            "sacrifício da missa",
+            "justificação pela fé"
+          ],
+          "matched_documents_count": 17
+        },
+        {
+          "subject_id": "KNOW-APO-005",
+          "name": "Devoção Mariana, Santos e Imagens Sagradas",
+          "keywords": [
+            "intercessão dos santos",
+            "imagens sagradas",
+            "veneração",
+            "virgem maria"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-APO-006",
+          "name": "Diálogo e Controvérsia com o Protestantismo",
+          "keywords": [
+            "protestantismo",
+            "lutero",
+            "justificação",
+            "reforma"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-APO-007",
+          "name": "Espiritismo, Esoterismo e Superstições",
+          "keywords": [
+            "espiritismo",
+            "psicografia",
+            "astrologia",
+            "reencarnação",
+            "esotérico"
+          ],
+          "matched_documents_count": 10
+        },
+        {
+          "subject_id": "KNOW-APO-008",
+          "name": "Fé e Ciência / Arqueologia / Bioética",
+          "keywords": [
+            "galileu",
+            "embrião humano",
+            "aborto",
+            "arqueologia",
+            "matéria"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-APO-009",
+          "name": "Maçonaria e Crítica às Ideologias Modernas",
+          "keywords": [
+            "maçonaria",
+            "humanum genus",
+            "comunismo",
+            "liberalismo",
+            "ideologia de gênero"
+          ],
+          "matched_documents_count": 25
+        }
+      ]
+    },
+    {
+      "branch_id": "RAMO-05",
+      "slug": "liturgia-e-sacramentos",
+      "name": "Liturgia e Sacramentos (Ramo Expandido)",
+      "dataset": "liturgy/seasons.json",
+      "subjects": [
+        {
+          "subject_id": "KNOW-LIT-001",
+          "name": "Santa Missa — Rito Romano e Tradição Litúrgica",
+          "keywords": [
+            "missal romano",
+            "instrução geral",
+            "cânon romano",
+            "redemptionis sacramentum"
+          ],
+          "matched_documents_count": 4
+        },
+        {
+          "subject_id": "KNOW-LIT-002",
+          "name": "Liturgia Oriental (Rito Bizantino)",
+          "keywords": [
+            "divina liturgia",
+            "bizantina",
+            "melquita",
+            "crisóstomo"
+          ],
+          "matched_documents_count": 20
+        },
+        {
+          "subject_id": "KNOW-LIT-003",
+          "name": "Ano Litúrgico, Tempos e Celebrações",
+          "keywords": [
+            "advento",
+            "quaresma",
+            "páscoa",
+            "pentecostes",
+            "calendário litúrgico"
+          ],
+          "matched_documents_count": 25
+        }
+      ]
+    },
+    {
+      "branch_id": "RAMO-06",
+      "slug": "moral-familia-doutrina-social",
+      "name": "Moral, Bioética, Família e Doutrina Social (Ramo Expandido)",
+      "dataset": "knowledge/doctrine.jsonl",
+      "subjects": [
+        {
+          "subject_id": "KNOW-MOR-001",
+          "name": "Defesa da Vida e Bioética",
+          "keywords": [
+            "aborto",
+            "embrião",
+            "evangelium vitae",
+            "cultura de morte"
+          ],
+          "matched_documents_count": 13
+        },
+        {
+          "subject_id": "KNOW-MOR-002",
+          "name": "Antropologia Cristã, Matrimônio e Família",
+          "keywords": [
+            "familiaris consortio",
+            "matrimônio",
+            "família",
+            "homem e mulher"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-MOR-003",
+          "name": "Trabalho, Estado e Ordem Social Cristã",
+          "keywords": [
+            "rerum novarum",
+            "estado",
+            "trabalho",
+            "propriedade"
+          ],
+          "matched_documents_count": 25
+        }
+      ]
+    },
+    {
+      "branch_id": "RAMO-07",
+      "slug": "escritura-e-patristica",
+      "name": "Sagrada Escritura e Patrística (Ramo Expandido)",
+      "dataset": "knowledge/doctrine.jsonl",
+      "subjects": [
+        {
+          "subject_id": "KNOW-PAT-001",
+          "name": "Sagrada Escritura e Exegese Católica",
+          "keywords": [
+            "divino afflante spiritu",
+            "dei verbum",
+            "salmos",
+            "gênesis",
+            "evangelho"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-PAT-002",
+          "name": "Coleção Patrística (Séc. I–VIII)",
+          "keywords": [
+            "padres apostólicos",
+            "patrística",
+            "agostinho",
+            "crisóstomo",
+            "irineu",
+            "atanásio"
+          ],
+          "matched_documents_count": 25
+        }
+      ]
+    },
+    {
+      "branch_id": "RAMO-08",
+      "slug": "filosofia-e-cultura-crista",
+      "name": "Filosofia Católica, História do Brasil e Literatura (Ramo Expandido)",
+      "dataset": "knowledge/church-history.jsonl",
+      "subjects": [
+        {
+          "subject_id": "KNOW-FIL-001",
+          "name": "Filosofia Tomista e Escolástica",
+          "keywords": [
+            "tomás de aquino",
+            "anselmo",
+            "aristóteles",
+            "aeterni patris",
+            "filosofia"
+          ],
+          "matched_documents_count": 25
+        },
+        {
+          "subject_id": "KNOW-FIL-002",
+          "name": "Pensamento Católico Brasileiro e Literatura",
+          "keywords": [
+            "chesterton",
+            "corção",
+            "oliveira torres",
+            "tolkien",
+            "padre brown"
+          ],
+          "matched_documents_count": 23
+        }
+      ]
+    }
+  ]
+}

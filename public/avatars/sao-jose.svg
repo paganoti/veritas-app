@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="São José">
+  <defs>
+    <radialGradient id="bg-sao-jose" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#3D3124"/>
+      <stop offset="100%" stop-color="#17141B"/>
+    </radialGradient>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#bg-sao-jose)"/>
+  <circle cx="80" cy="80" r="73" fill="none" stroke="#E8DEC8" stroke-width="2" stroke-opacity="0.72"/>
+  <circle cx="80" cy="80" r="66" fill="none" stroke="#E8DEC8" stroke-width="0.9" stroke-opacity="0.35"/>
+  <path d="M80 26 C84 34 84 42 80 48 C76 42 76 34 80 26 Z M80 44 C73 41 69 36 68 32 C74 33 78 37 80 44 Z M80 44 C87 41 91 36 92 32 C86 33 82 37 80 44 Z" fill="none" stroke="#E8DEC8" stroke-width="1.3" stroke-opacity="0.78"/>
+  <text x="80" y="96" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" letter-spacing="2" fill="#E8DEC8">SJ</text>
+  <line x1="48" y1="108" x2="112" y2="108" stroke="#E8DEC8" stroke-width="0.8" stroke-opacity="0.4"/>
+  <text x="80" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="2.2" fill="#E8DEC8" fill-opacity="0.86">ITE AD JOSEPH</text>
+</svg>

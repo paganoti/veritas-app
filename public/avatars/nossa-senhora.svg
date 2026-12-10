@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Nossa Senhora">
+  <defs>
+    <radialGradient id="bg-nossa-senhora" cx="50%" cy="35%" r="70%">
+      <stop offset="0%" stop-color="#223656"/>
+      <stop offset="100%" stop-color="#17141B"/>
+    </radialGradient>
+  </defs>
+  <rect width="160" height="160" rx="80" fill="url(#bg-nossa-senhora)"/>
+  <circle cx="80" cy="80" r="73" fill="none" stroke="#E8DEC8" stroke-width="2" stroke-opacity="0.72"/>
+  <circle cx="80" cy="80" r="66" fill="none" stroke="#E8DEC8" stroke-width="0.9" stroke-opacity="0.35"/>
+  <circle cx="62" cy="36" r="2" fill="#E8DEC8"/><circle cx="80" cy="30" r="2.5" fill="#E8DEC8"/><circle cx="98" cy="36" r="2" fill="#E8DEC8"/>
+  <text x="80" y="96" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="600" letter-spacing="2" fill="#E8DEC8">M</text>
+  <line x1="48" y1="108" x2="112" y2="108" stroke="#E8DEC8" stroke-width="0.8" stroke-opacity="0.4"/>
+  <text x="80" y="126" text-anchor="middle" font-family="Georgia, serif" font-size="10.5" letter-spacing="2.2" fill="#E8DEC8" fill-opacity="0.86">AVE MARIA</text>
+</svg>

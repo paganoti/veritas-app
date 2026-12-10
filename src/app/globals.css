@@ -1,0 +1,221 @@
+@import "tailwindcss";
+
+/* ============================================================================
+   VERITAS — Design System (75% Museu de Arte Sacra · 25% Biblioteca Sacra Dark)
+   Paleta base + Tokens Litúrgicos Dinâmicos com contraste WCAG 2.2 AA
+   ============================================================================ */
+
+:root {
+  --color-background: #f2ebdd;
+  --color-surface: #faf6ee;
+  --color-surface-elevated: #e8dec8;
+  --color-primary: #502d39;
+  --color-secondary: #6c5442;
+  --color-accent: #8c6730;
+  --color-accent-decor: #ac8549;
+  --color-text: #201d26;
+  --color-text-muted: #524b59;
+  --color-border: #d7c7a9;
+
+  /* Padrão litúrgico (sobrescrito dinamicamente por data-liturgical-color) */
+  --color-liturgical: #502d39;
+  --color-liturgical-soft: rgba(80, 45, 57, 0.08);
+  --color-liturgical-border: rgba(80, 45, 57, 0.24);
+  --color-liturgical-on: #faf6ee;
+
+  --reading-scale: 1;
+}
+
+:root[data-theme="dark"] {
+  --color-background: #1c1920;
+  --color-surface: #252029;
+  --color-surface-elevated: #302a32;
+  --color-primary: #c2a467;
+  --color-secondary: #a89682;
+  --color-accent: #c2a467;
+  --color-accent-decor: #c2a467;
+  --color-text: #eee9dc;
+  --color-text-muted: #bfb5a7;
+  --color-border: #514438;
+
+  --color-liturgical: #c2a467;
+  --color-liturgical-soft: rgba(194, 164, 103, 0.13);
+  --color-liturgical-border: rgba(194, 164, 103, 0.34);
+  --color-liturgical-on: #1c1920;
+}
+
+/* Adaptação Litúrgica — Tema Claro */
+:root[data-liturgical-adapt="true"][data-liturgical-color="roxo"] {
+  --color-liturgical: #532c6b;
+  --color-liturgical-soft: rgba(83, 44, 107, 0.09);
+  --color-liturgical-border: rgba(83, 44, 107, 0.28);
+  --color-liturgical-on: #faf6ee;
+}
+
+:root[data-liturgical-adapt="true"][data-liturgical-color="branco"] {
+  --color-liturgical: #8a6427;
+  --color-liturgical-soft: rgba(172, 133, 73, 0.12);
+  --color-liturgical-border: rgba(172, 133, 73, 0.36);
+  --color-liturgical-on: #faf6ee;
+}
+
+:root[data-liturgical-adapt="true"][data-liturgical-color="verde"] {
+  --color-liturgical: #24573a;
+  --color-liturgical-soft: rgba(36, 87, 58, 0.09);
+  --color-liturgical-border: rgba(36, 87, 58, 0.28);
+  --color-liturgical-on: #faf6ee;
+}
+
+:root[data-liturgical-adapt="true"][data-liturgical-color="vermelho"] {
+  --color-liturgical: #7c222b;
+  --color-liturgical-soft: rgba(124, 34, 43, 0.09);
+  --color-liturgical-border: rgba(124, 34, 43, 0.3);
+  --color-liturgical-on: #faf6ee;
+}
+
+:root[data-liturgical-adapt="true"][data-liturgical-color="rosa"] {
+  --color-liturgical: #873e5c;
+  --color-liturgical-soft: rgba(135, 62, 92, 0.09);
+  --color-liturgical-border: rgba(135, 62, 92, 0.28);
+  --color-liturgical-on: #faf6ee;
+}
+
+/* Adaptação Litúrgica — Tema Escuro (Biblioteca Sacra Dark) */
+:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="roxo"] {
+  --color-liturgical: #bfa0df;
+  --color-liturgical-soft: rgba(191, 160, 223, 0.14);
+  --color-liturgical-border: rgba(191, 160, 223, 0.34);
+  --color-liturgical-on: #1c1920;
+}
+
+:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="branco"] {
+  --color-liturgical: #d7b878;
+  --color-liturgical-soft: rgba(215, 184, 120, 0.14);
+  --color-liturgical-border: rgba(215, 184, 120, 0.36);
+  --color-liturgical-on: #1c1920;
+}
+
+:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="verde"] {
+  --color-liturgical: #82ba96;
+  --color-liturgical-soft: rgba(130, 186, 150, 0.14);
+  --color-liturgical-border: rgba(130, 186, 150, 0.34);
+  --color-liturgical-on: #1c1920;
+}
+
+:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="vermelho"] {
+  --color-liturgical: #e38e96;
+  --color-liturgical-soft: rgba(227, 142, 150, 0.14);
+  --color-liturgical-border: rgba(227, 142, 150, 0.34);
+  --color-liturgical-on: #1c1920;
+}
+
+:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="rosa"] {
+  --color-liturgical: #e1a0bb;
+  --color-liturgical-soft: rgba(225, 160, 187, 0.14);
+  --color-liturgical-border: rgba(225, 160, 187, 0.34);
+  --color-liturgical-on: #1c1920;
+}
+
+:root[data-font-scale="small"] {
+  --reading-scale: 0.92;
+}
+:root[data-font-scale="normal"] {
+  --reading-scale: 1;
+}
+:root[data-font-scale="large"] {
+  --reading-scale: 1.12;
+}
+:root[data-font-scale="xlarge"] {
+  --reading-scale: 1.24;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+:root[data-reduced-motion="true"] *,
+:root[data-reduced-motion="true"] *::before,
+:root[data-reduced-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+html,
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
+
+.font-ceremonial {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.font-reading {
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: calc(1.03rem * var(--reading-scale));
+  line-height: 1.78;
+}
+
+.veritas-surface {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+}
+
+.veritas-elevated {
+  background-color: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+}
+
+.veritas-liturgical-badge {
+  background-color: var(--color-liturgical-soft);
+  color: var(--color-liturgical);
+  border: 1px solid var(--color-liturgical-border);
+}
+
+.veritas-btn-primary {
+  background-color: var(--color-liturgical);
+  color: var(--color-liturgical-on);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.veritas-btn-primary:hover {
+  opacity: 0.92;
+}
+
+.veritas-btn-secondary {
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.veritas-btn-secondary:hover {
+  border-color: var(--color-liturgical);
+  background-color: var(--color-liturgical-soft);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-liturgical);
+  outline-offset: 2px;
+}
+
+/* Imagens sacras nunca têm sua coloração alterada pelo tema */
+.sacred-artwork-img {
+  filter: none !important;
+}
