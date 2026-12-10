@@ -67,4 +67,15 @@ describe("Calendário Litúrgico Inteligente", () => {
     expect(ordinary.seasonKey).toBe("tempo-comum");
     expect(ordinary.colorKey).toBe("verde");
   });
+
+  it("seleciona pinturas de festas, memórias e domingos conforme o calendário", () => {
+    expect(resolveLiturgicalDay("2026-01-11").heroArtwork.title).toBe("O Batismo de Cristo");
+    expect(resolveLiturgicalDay("2026-03-29").heroArtwork.title).toBe("A entrada de Cristo em Jerusalém");
+    expect(resolveLiturgicalDay("2026-05-17").heroArtwork.title).toBe("A Ascensão de Cristo");
+    expect(resolveLiturgicalDay("2026-08-06").heroArtwork.title).toBe("A Transfiguração");
+    expect(resolveLiturgicalDay("2026-10-04").heroArtwork.title).toBe("São Francisco no deserto");
+    expect(resolveLiturgicalDay("2026-12-08").heroArtwork.title).toBe("A Imaculada Conceição do Escorial");
+    expect(resolveLiturgicalDay("2026-12-10").heroArtwork.title).toBe("Nossa Senhora de Loreto");
+    expect(resolveLiturgicalDay("2028-12-10").heroArtwork.title).toBe("A Anunciação");
+  });
 });

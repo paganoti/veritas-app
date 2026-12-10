@@ -10,8 +10,9 @@ test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () =
       /^(Bom dia|Boa tarde|Boa noite), Peregrino\.$/
     );
     await expect(main.getByRole("heading", { level: 2, name: /Os Três Pilares/ })).toBeVisible();
-    const painting = main.getByRole("img", { name: /anjo Gabriel/ });
+    const painting = main.getByRole("img", { name: /Maria segura o Menino Jesus/ });
     await expect(painting).toBeVisible();
+    await expect(painting).toHaveCSS("object-fit", "cover");
     await expect.poll(() => painting.evaluate((img: HTMLImageElement) => img.naturalWidth))
       .toBeGreaterThan(0);
     const curiosity = main.getByRole("button", { name: "Curiosidade Católica" });

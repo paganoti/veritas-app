@@ -199,19 +199,15 @@ export function DailyFormationView({
         </header>
 
         <figure className="space-y-2.5">
-          <div className="relative isolate aspect-[16/13] overflow-hidden rounded-sm border border-[var(--color-hairline)] bg-[#231d18] sm:aspect-[2/1]">
-            <div
-              aria-hidden="true"
-              className="absolute -inset-10 bg-cover bg-center opacity-45 blur-2xl"
-              style={{ backgroundImage: `url("${heroArtwork.src}")` }}
-            />
+          <div className="relative aspect-[4/3] overflow-hidden rounded-md border border-[var(--color-hairline)] bg-[var(--color-surface-elevated)] md:aspect-[2/1]">
             <Image
               src={heroArtwork.src}
               alt={heroArtwork.alt}
               fill
               priority
               unoptimized
-              className="sacred-artwork-img object-contain"
+              className="sacred-artwork-img object-cover"
+              style={{ objectPosition: `center ${heroArtwork.focusY}%` }}
             />
           </div>
           <figcaption className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 text-sm text-[var(--color-text-muted)]">

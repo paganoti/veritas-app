@@ -39,6 +39,7 @@ export interface LiturgicalDayInfo {
     credit: string;
     alt: string;
     sourceUrl: string;
+    focusY: number;
   };
   liturgicalNote: string;
 }

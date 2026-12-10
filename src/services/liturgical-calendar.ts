@@ -75,6 +75,7 @@ interface FixedCelebration {
   name: string;
   rank: "Solenidade" | "Festa" | "Memória";
   color: LiturgicalColorKey;
+  artwork?: keyof typeof LITURGICAL_ARTWORK;
 }
 
 /**
@@ -85,25 +86,25 @@ const FIXED_CELEBRATIONS_BR: FixedCelebration[] = [
   { month: 1, day: 25, name: "Conversão de São Paulo Apóstolo", rank: "Festa", color: "branco" },
   { month: 2, day: 2, name: "Apresentação do Senhor", rank: "Festa", color: "branco" },
   { month: 3, day: 19, name: "Solenidade de São José, Esposo da Virgem Maria", rank: "Solenidade", color: "branco" },
-  { month: 3, day: 25, name: "Solenidade da Anunciação do Senhor", rank: "Solenidade", color: "branco" },
+  { month: 3, day: 25, name: "Solenidade da Anunciação do Senhor", rank: "Solenidade", color: "branco", artwork: "advento" },
   { month: 5, day: 13, name: "Nossa Senhora de Fátima", rank: "Memória", color: "branco" },
   { month: 6, day: 9, name: "São José de Anchieta, Presbítero (Apóstolo do Brasil)", rank: "Festa", color: "branco" },
   { month: 6, day: 24, name: "Solenidade da Natividade de São João Batista", rank: "Solenidade", color: "branco" },
   { month: 6, day: 29, name: "Solenidade de São Pedro e São Paulo, Apóstolos", rank: "Solenidade", color: "vermelho" },
-  { month: 8, day: 6, name: "Transfiguração do Senhor", rank: "Festa", color: "branco" },
+  { month: 8, day: 6, name: "Transfiguração do Senhor", rank: "Festa", color: "branco", artwork: "transfiguracao" },
   { month: 8, day: 13, name: "Santa Dulce dos Pobres (Brasil)", rank: "Memória", color: "branco" },
   { month: 8, day: 15, name: "Assunção da Bem-Aventurada Virgem Maria", rank: "Solenidade", color: "branco" },
   { month: 8, day: 28, name: "Santo Agostinho, Bispo e Doutor da Igreja", rank: "Memória", color: "branco" },
-  { month: 9, day: 14, name: "Exaltação da Santa Cruz", rank: "Festa", color: "vermelho" },
+  { month: 9, day: 14, name: "Exaltação da Santa Cruz", rank: "Festa", color: "vermelho", artwork: "crucificacao" },
   { month: 9, day: 29, name: "Santos Arcanjos Miguel, Gabriel e Rafael", rank: "Festa", color: "branco" },
   { month: 10, day: 1, name: "Santa Teresinha do Menino Jesus, Virgem e Doutora", rank: "Memória", color: "branco" },
-  { month: 10, day: 4, name: "São Francisco de Assis", rank: "Memória", color: "branco" },
+  { month: 10, day: 4, name: "São Francisco de Assis", rank: "Memória", color: "branco", artwork: "saoFrancisco" },
   { month: 10, day: 12, name: "Solenidade de Nossa Senhora da Conceição Aparecida, Padroeira do Brasil", rank: "Solenidade", color: "branco" },
   { month: 10, day: 15, name: "Santa Teresa de Jesus, Virgem e Doutora da Igreja", rank: "Memória", color: "branco" },
   { month: 10, day: 25, name: "Santo Antônio de Sant'Ana Galvão (Frei Galvão — Brasil)", rank: "Memória", color: "branco" },
   { month: 11, day: 1, name: "Solenidade de Todos os Santos", rank: "Solenidade", color: "branco" },
   { month: 11, day: 2, name: "Comemoração de Todos os Fiéis Defuntos", rank: "Festa", color: "roxo" },
-  { month: 12, day: 8, name: "Solenidade da Imaculada Conceição da Bem-Aventurada Virgem Maria", rank: "Solenidade", color: "branco" },
+  { month: 12, day: 8, name: "Solenidade da Imaculada Conceição da Bem-Aventurada Virgem Maria", rank: "Solenidade", color: "branco", artwork: "imaculada" },
   { month: 12, day: 12, name: "Festa de Nossa Senhora de Guadalupe, Padroeira da América Latina", rank: "Festa", color: "branco" },
   { month: 12, day: 25, name: "Solenidade do Natal do Senhor", rank: "Solenidade", color: "branco" },
   { month: 12, day: 26, name: "Santo Estêvão, Primeiro Mártir", rank: "Festa", color: "vermelho" },
@@ -199,6 +200,7 @@ export function resolveLiturgicalDay(
     liturgicalNote =
       "Celebramos a Encarnação do Verbo e sua manifestação ao mundo.";
     if (sameUtcDay(currentUtc, baptismOfLord)) {
+      celebrationArtwork = LITURGICAL_ARTWORK.batismo;
       celebrationName = "Festa do Batismo do Senhor";
       celebrationRank = "Festa";
     }
@@ -226,6 +228,7 @@ export function resolveLiturgicalDay(
     } else if (sameUtcDay(currentUtc, laetareSunday)) {
       celebrationName = "4º Domingo da Quaresma (Laetare)";
     } else if (sameUtcDay(currentUtc, palmSunday)) {
+      celebrationArtwork = LITURGICAL_ARTWORK.ramos;
       celebrationName = "Domingo de Ramos e da Paixão do Senhor";
       celebrationRank = "Solenidade";
     }
@@ -260,6 +263,7 @@ export function resolveLiturgicalDay(
       celebrationName = "Domingo de Páscoa na Ressurreição do Senhor";
       celebrationRank = "Solenidade";
     } else if (sameUtcDay(currentUtc, ascensionBr)) {
+      celebrationArtwork = LITURGICAL_ARTWORK.ascensao;
       celebrationName = "Solenidade da Ascensão do Senhor (CNBB)";
       celebrationRank = "Solenidade";
     } else if (sameUtcDay(currentUtc, pentecost)) {
@@ -312,11 +316,19 @@ export function resolveLiturgicalDay(
     if (!celebrationName || fixed.rank === "Solenidade") {
       celebrationName = fixed.name;
       celebrationRank = fixed.rank;
+      if (fixed.artwork) {
+        celebrationArtwork = LITURGICAL_ARTWORK[fixed.artwork];
+      }
       // Em Quaresma/Advento, memórias facultativas não alteram a cor roxa; solenidades e festas próprias sim
       if (fixed.rank !== "Memória" || seasonKey === "tempo-comum" || seasonKey === "natal") {
         colorKey = fixed.color;
       }
     }
+  }
+
+  // A memória facultativa de Loreto só inspira a imagem quando não há outra celebração em destaque.
+  if (!celebrationName && weekday !== 0 && month === 12 && day === 10) {
+    celebrationArtwork = LITURGICAL_ARTWORK.loreto;
   }
 
   return {
