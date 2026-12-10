@@ -1,6 +1,6 @@
 # Veritas — Plataforma Católica de Formação, Doutrina e Vida Espiritual
 
-O **Veritas** é uma plataforma web católica em português brasileiro que combina **Museu de Arte Sacra (75%)** e **Biblioteca Sacra Dark (25%)**, construída sobre os dados reais e validados de [veritas-research/](file:///C:/Users/enzop/Downloads/veritas.app/veritas-research) (**655 obras catalogadas / 630 únicas**, **365 curiosidades**, **365 estudos e meditações**, **373 propostas diárias de oração**, **21 catecismos e compêndios**, **4 planos de leitura**, **75 santos** e **2.427 referências verificadas**).
+O **Veritas** é uma plataforma web católica em português brasileiro, construída sobre os dados reais e validados de [veritas-research/](file:///C:/Users/enzop/Downloads/veritas.app/veritas-research) (**655 obras catalogadas / 630 únicas**, **365 curiosidades**, **365 estudos e meditações**, **373 propostas diárias de oração**, **21 catecismos e compêndios**, **4 planos de leitura**, **75 santos** e **2.427 referências verificadas**).
 
 ## Funcionalidades Implementadas
 
@@ -20,45 +20,6 @@ O **Veritas** é uma plataforma web católica em português brasileiro que combi
 - **Dados e Banco:** PostgreSQL + Supabase (`@supabase/ssr`, `@supabase/supabase-js`) com migrations SQL versionadas e Row Level Security (RLS).
 - **Importação e Validação:** Python 3 (`scripts/import/import_research_to_supabase.py`).
 - **Testes:** Vitest (unitários e integração) + Playwright (E2E e responsividade).
-
-## Execução Local
-
-```bash
-cd veritas-app
-cp .env.example .env.local
-npm install
-npm run dev
-```
-
-Acesse `http://localhost:3000`. Para habilitar a leitura local de PDFs do seu acervo pessoal (apenas em ambiente local privado), defina `VERITAS_LOCAL_LIBRARY_ENABLED=true` em `.env.local`.
-
-## Configuração do Supabase e Migrations
-
-1. Crie um projeto no Supabase e copie `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` e `SUPABASE_SERVICE_ROLE_KEY` para `.env.local`.
-2. Execute em ordem as migrations em `supabase/migrations/`:
-   - `202612090001_initial_knowledge_schema.sql`
-   - `202612090002_user_auth_rls_and_admin.sql`
-3. Execute `supabase/seed/avatars_seed.sql`.
-4. Valide e importe os metadados autorizados da pesquisa:
-   ```bash
-   npm run import:dry-run
-   python scripts/import/import_research_to_supabase.py --apply --batch-size 100
-   ```
-5. **Criação segura do administrador:** Após criar sua conta em `/auth/cadastro`, promova seu usuário **exclusivamente pelo SQL Editor do Supabase** (usuários jamais podem alterar o próprio `role`, bloqueado por trigger):
-   ```sql
-   UPDATE veritas_user.profiles
-   SET role = 'admin'
-   WHERE user_id = '<SEU_USER_UUID>';
-   ```
-
-## Testes e Build
-
-```bash
-npm run typecheck
-npm test
-npm run build
-npm run test:e2e
-```
 
 ## Documentação Técnica Completa
 
