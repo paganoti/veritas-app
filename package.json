@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",
-    "prebuild": "node scripts/migrate-avatar-catalog.mjs",
+    "migrate:avatars": "node scripts/migrate-avatar-catalog.mjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",

@@ -32,6 +32,7 @@ export function UserAvatar({
   avatar,
   className,
   eager = false,
+  framed = true,
 }: {
   code?: string;
   customUrl?: string | null;
@@ -42,6 +43,7 @@ export function UserAvatar({
   avatar?: AvatarRecord;
   className?: string;
   eager?: boolean;
+  framed?: boolean;
 }) {
   const { avatarCatalog, preferences } = useVeritas();
   const [failed, setFailed] = useState<string | null>(null);
@@ -58,7 +60,7 @@ export function UserAvatar({
 
   return (
     <span
-      className={cn("inline-grid shrink-0 place-items-center overflow-hidden rounded-full bg-[var(--color-surface-elevated)]", className)}
+      className={cn("inline-grid shrink-0 place-items-center", framed && "overflow-hidden rounded-full bg-[var(--color-surface-elevated)]", className)}
       style={{ width: size, height: size }}
       aria-busy={loading || undefined}
     >

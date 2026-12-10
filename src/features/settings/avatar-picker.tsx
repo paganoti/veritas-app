@@ -214,9 +214,9 @@ export function AvatarPicker({ onClose, onSaved }: { onClose: () => void; onSave
                 <li key={avatar.avatar_code}>
                   <button type="button" aria-pressed={selected} disabled={saving || reading}
                     data-selected={selected} onClick={() => { setDraft({ kind: "official", code: avatar.avatar_code }); setError(""); }}
-                    className={cn("veritas-option-btn group relative flex h-full w-full flex-col items-center gap-2 px-1.5 py-3 text-center text-xs font-medium")}>
-                    <UserAvatar avatar={avatar} size={64} name="" className="motion-safe:transition-transform motion-safe:group-hover:scale-105" />
-                    <span>{avatar.label}</span>
+                    className={cn("veritas-option-btn group relative flex h-full w-full flex-col items-center gap-2 rounded-xl px-1.5 py-3 text-center text-xs font-medium")}>
+                    <UserAvatar avatar={avatar} size={80} name="" framed={false} className="max-w-full motion-safe:transition-transform motion-safe:group-hover:scale-105" />
+                    <span className="text-pretty">{avatar.label}</span>
                     {selected && <Check className="absolute right-1.5 top-1.5 h-4 w-4 text-[var(--color-liturgical)]" aria-hidden="true" />}
                   </button>
                 </li>
