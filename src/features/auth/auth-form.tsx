@@ -1,326 +1,135 @@
 "use client";
 
-import React, { useState } from "react";
+import { useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { AlertCircle, CheckCircle2, Lock, Mail, User } from "lucide-react";
-import { createClient, isSupabaseConfigured } from "@/lib/supabase/client";
+import { z } from "zod";
+import { createClient } from "@/lib/supabase/client";
 import { loginSchema, recoverySchema, registerSchema } from "@/schemas/veritas";
 
-export function AuthForm({
-  mode,
-}: {
-  mode: "login" | "register" | "recovery";
-}) {
-  const router = useRouter();
-  const configured = isSupabaseConfigured();
-  const [displayName, setDisplayName] = useState("");
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [confirmPassword, setConfirmPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
+const modes = {
+  login: ["Bem-vindo ao Veritas", "", "Entrar"],
+  register: ["Comece sua jornada", "", "Criar conta"],
+  recovery: ["Recuperar senha", "Informe seu e-mail para receber um link de recuperação.", "Enviar link de recuperação"],
+  reset: ["Defina uma nova senha", "Escolha uma senha com pelo menos 8 caracteres.", "Salvar nova senha"],
+} as const;
+
+const resetSchema = z.object({
+  password: z.string().min(8, "A senha deve ter pelo menos 8 caracteres.").max(128, "Senha muito longa."),
+  confirmPassword: z.string(),
+}).refine(({ password, confirmPassword }) => password === confirmPassword, "As senhas não coincidem.");
+
+export function AuthForm({ mode, expired = false }: { mode: keyof typeof modes; expired?: boolean }) {
+  const [error, setError] = useState(expired ? "O link é inválido ou expirou. Você pode solicitar outro." : "");
+  const [success, setSuccess] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [title, subtitle, action] = modes[mode];
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setSuccess(null);
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError("");
+    setSuccess("");
 
-    if (mode === "login") {
-      const check = loginSchema.safeParse({ email, password });
-      if (!check.success) {
-        setError(check.error.issues[0]?.message ?? "Verifique seus dados.");
-        return;
-      }
-    } else if (mode === "register") {
-      const check = registerSchema.safeParse({
-        displayName,
-        email,
-        password,
-        confirmPassword,
-      });
-      if (!check.success) {
-        setError(check.error.issues[0]?.message ?? "Verifique seus dados.");
-        return;
-      }
-    } else {
-      const check = recoverySchema.safeParse({ email });
-      if (!check.success) {
-        setError(check.error.issues[0]?.message ?? "Informe um e-mail válido.");
-        return;
-      }
-    }
-
-    if (!configured) {
-      setError(
-        "Supabase Auth ainda não está configurado neste ambiente (.env.local sem NEXT_PUBLIC_SUPABASE_URL). Configure as credenciais conforme docs/DEPLOYMENT.md para ativar o login na nuvem — você pode continuar utilizando todas as funcionalidades no modo pessoal local."
-      );
+    const fields = Object.fromEntries(new FormData(event.currentTarget));
+    const schema = { login: loginSchema, register: registerSchema, recovery: recoverySchema, reset: resetSchema }[mode];
+    const validation = schema.safeParse(fields);
+    if (!validation.success) {
+      setError(validation.error.issues[0]?.message ?? "Verifique seus dados.");
       return;
     }
 
     const supabase = createClient();
-    if (!supabase) return;
+    if (!supabase) {
+      setError("O acesso à conta está indisponível no momento.");
+      return;
+    }
 
+    const email = String(fields.email ?? "").trim();
+    const password = String(fields.password ?? "");
+    const callback = new URL("/auth/callback", window.location.origin);
     setSubmitting(true);
     try {
       if (mode === "login") {
-        const { error: authError } = await supabase.auth.signInWithPassword({
-          email,
-          password,
-        });
-        if (authError) throw authError;
-        router.push("/inicio");
-        router.refresh();
-      } else if (mode === "register") {
-        const { error: authError } = await supabase.auth.signUp({
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        window.location.replace("/inicio");
+        return;
+      }
+
+      if (mode === "register") {
+        const { data, error } = await supabase.auth.signUp({
           email,
           password,
           options: {
-            data: { display_name: displayName },
-            emailRedirectTo: `${window.location.origin}/auth/callback`,
+            data: { display_name: String(fields.displayName).trim() },
+            emailRedirectTo: callback.href,
           },
         });
-        if (authError) throw authError;
-        setSuccess(
-          "Cadastro realizado! Verifique seu e-mail para confirmar a conta e acessar o Veritas."
-        );
-      } else {
-        const { error: authError } = await supabase.auth.resetPasswordForEmail(
-          email,
-          {
-            redirectTo: `${window.location.origin}/auth/callback?next=/configuracoes`,
-          }
-        );
-        if (authError) throw authError;
-        setSuccess(
-          "Se o endereço estiver cadastrado, enviamos as instruções de recuperação de senha."
-        );
+        if (error) throw error;
+        if (data.session) {
+          window.location.replace("/inicio");
+          return;
+        }
+        setSuccess("Confira seu e-mail para confirmar o cadastro e acessar o Veritas.");
+        return;
       }
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Não foi possível completar a autenticação."
-      );
+
+      if (mode === "recovery") {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo: callback.href });
+        if (error) throw error;
+        setSuccess("Se o endereço estiver cadastrado, você receberá o link de recuperação.");
+        return;
+      }
+
+      const { error } = await supabase.auth.updateUser({ password });
+      if (error) throw error;
+      window.location.replace("/inicio");
+    } catch (cause) {
+      const code = typeof cause === "object" && cause !== null && "code" in cause ? cause.code : undefined;
+      if (code === "invalid_credentials") setError("E-mail ou senha incorretos.");
+      else if (code === "email_not_confirmed") setError("Confirme o cadastro no seu e-mail antes de entrar.");
+      else if (code === "same_password") setError("Escolha uma senha diferente da anterior.");
+      else if (code === "weak_password") setError("Escolha uma senha mais forte.");
+      else if (code === "over_email_send_rate_limit" || code === "over_request_rate_limit") setError("Aguarde alguns instantes antes de tentar novamente.");
+      else setError("Não foi possível completar o pedido. Tente novamente.");
     } finally {
       setSubmitting(false);
     }
   }
 
   return (
-    <div className="mx-auto max-w-md py-6">
-      <div className="veritas-surface rounded-2xl p-6 sm:p-8">
-        <div className="text-center">
-          <p
-            className="font-ceremonial text-xs tracking-[0.22em] uppercase"
-            style={{ color: "var(--color-liturgical)" }}
-          >
-            VERITAS
-          </p>
-          <h1 className="font-editorial mt-2 text-3xl font-semibold">
-            {mode === "login"
-              ? "Entrar na sua conta"
-              : mode === "register"
-                ? "Criar conta pessoal"
-                : "Recuperar acesso"}
-          </h1>
-          <p
-            className="mt-1.5 text-sm"
-            style={{ color: "var(--color-text-muted)" }}
-          >
-            {mode === "login"
-              ? "Sincronize favoritos, planos de catecismo e trilhas de estudo."
-              : mode === "register"
-                ? "Solicitamos apenas o essencial. Respostas do exame de consciência nunca são gravadas."
-                : "Informe seu e-mail cadastrado para receber o link de redefinição."}
-          </p>
-        </div>
+    <section className="public-auth" aria-labelledby="auth-title">
+      <h1 id="auth-title">{title}</h1>
+      {subtitle && <p>{subtitle}</p>}
 
-        {!configured && (
-          <div
-            className="mt-5 rounded-xl border p-3.5 text-xs leading-relaxed"
-            style={{
-              borderColor: "var(--color-liturgical-border)",
-              backgroundColor: "var(--color-liturgical-soft)",
-            }}
-          >
-            <p className="font-semibold">Ambiente local sem credenciais Supabase</p>
-            <p className="mt-1" style={{ color: "var(--color-text-muted)" }}>
-              O fluxo real de Supabase Auth está implementado, mas aguarda{" "}
-              <code>NEXT_PUBLIC_SUPABASE_URL</code> e{" "}
-              <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code> no <code>.env.local</code>.
-              Você pode usar o Veritas localmente sem login enquanto não conecta seu projeto Supabase.
-            </p>
-          </div>
+      <form onSubmit={handleSubmit}>
+        {mode === "register" && (
+          <label>Nome de exibição<input name="displayName" autoComplete="name" maxLength={60} required /></label>
         )}
+        {mode !== "reset" && (
+          <label>E-mail<input name="email" type="email" autoComplete={mode === "login" ? "username" : "email"} required /></label>
+        )}
+        {mode !== "recovery" && (
+          <label>{mode === "reset" ? "Nova senha" : "Senha"}
+            <input name="password" type="password" autoComplete={mode === "login" ? "current-password" : "new-password"} required />
+          </label>
+        )}
+        {(mode === "register" || mode === "reset") && (
+          <label>Confirmação de senha<input name="confirmPassword" type="password" autoComplete="new-password" required /></label>
+        )}
+        <button type="submit" disabled={submitting} className="public-button public-button-primary">
+          {submitting ? "Processando…" : action}
+        </button>
+      </form>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
-          {mode === "register" && (
-            <div>
-              <label htmlFor="displayName" className="block text-xs font-medium">
-                Nome de exibição
-              </label>
-              <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 py-2" style={{ borderColor: "var(--color-border)" }}>
-                <User className="h-4 w-4 opacity-50" />
-                <input
-                  id="displayName"
-                  type="text"
-                  value={displayName}
-                  onChange={(e) => setDisplayName(e.target.value)}
-                  placeholder="Como prefere ser chamado"
-                  className="w-full bg-transparent text-sm outline-none"
-                  required
-                />
-              </div>
-            </div>
-          )}
-
-          <div>
-            <label htmlFor="email" className="block text-xs font-medium">
-              E-mail
-            </label>
-            <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 py-2" style={{ borderColor: "var(--color-border)" }}>
-              <Mail className="h-4 w-4 opacity-50" />
-              <input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="voce@exemplo.com"
-                className="w-full bg-transparent text-sm outline-none"
-                required
-              />
-            </div>
-          </div>
-
-          {mode !== "recovery" && (
-            <div>
-              <label htmlFor="password" className="block text-xs font-medium">
-                Senha
-              </label>
-              <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 py-2" style={{ borderColor: "var(--color-border)" }}>
-                <Lock className="h-4 w-4 opacity-50" />
-                <input
-                  id="password"
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  placeholder="Mínimo de 8 caracteres"
-                  className="w-full bg-transparent text-sm outline-none"
-                  required
-                />
-              </div>
-            </div>
-          )}
-
-          {mode === "register" && (
-            <div>
-              <label htmlFor="confirmPassword" className="block text-xs font-medium">
-                Confirmar senha
-              </label>
-              <div className="mt-1 flex items-center gap-2 rounded-lg border px-3 py-2" style={{ borderColor: "var(--color-border)" }}>
-                <Lock className="h-4 w-4 opacity-50" />
-                <input
-                  id="confirmPassword"
-                  type="password"
-                  value={confirmPassword}
-                  onChange={(e) => setConfirmPassword(e.target.value)}
-                  placeholder="Repita sua senha"
-                  className="w-full bg-transparent text-sm outline-none"
-                  required
-                />
-              </div>
-            </div>
-          )}
-
-          {error && (
-            <div
-              role="alert"
-              className="flex items-start gap-2 rounded-lg border border-red-700/40 bg-red-900/10 p-3 text-xs"
-            >
-              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-red-700 dark:text-red-400" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          {success && (
-            <div
-              role="status"
-              className="flex items-start gap-2 rounded-lg border border-emerald-700/40 bg-emerald-900/10 p-3 text-xs"
-            >
-              <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
-              <span>{success}</span>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="veritas-btn-primary w-full rounded-lg py-2.5 text-sm font-medium disabled:opacity-60"
-          >
-            {submitting
-              ? "Processando..."
-              : mode === "login"
-                ? "Entrar"
-                : mode === "register"
-                  ? "Criar conta"
-                  : "Enviar link de recuperação"}
-          </button>
-        </form>
-
-        <div
-          className="mt-6 space-y-2 border-t pt-4 text-center text-xs"
-          style={{
-            borderColor: "var(--color-border)",
-            color: "var(--color-text-muted)",
-          }}
-        >
-          {mode === "login" && (
-            <>
-              <p>
-                Não possui conta?{" "}
-                <Link
-                  href="/auth/cadastro"
-                  className="font-medium underline"
-                  style={{ color: "var(--color-liturgical)" }}
-                >
-                  Criar conta
-                </Link>
-              </p>
-              <p>
-                <Link href="/auth/recuperar-senha" className="underline">
-                  Esqueci minha senha
-                </Link>
-              </p>
-            </>
-          )}
-          {mode === "register" && (
-            <p>
-              Já possui conta?{" "}
-              <Link
-                href="/auth/login"
-                className="font-medium underline"
-                style={{ color: "var(--color-liturgical)" }}
-              >
-                Entrar
-              </Link>
-            </p>
-          )}
-          {mode === "recovery" && (
-            <p>
-              Lembrou sua senha?{" "}
-              <Link
-                href="/auth/login"
-                className="font-medium underline"
-                style={{ color: "var(--color-liturgical)" }}
-              >
-                Voltar ao login
-              </Link>
-            </p>
-          )}
-        </div>
+      {error && <p className="public-auth-message" role="alert">{error}</p>}
+      {success && <p className="public-auth-message" role="status">{success}</p>}
+      {mode === "register" && <p className="public-auth-note">Veja como seus dados são tratados na <Link href="/creditos#privacy-policy">política de privacidade</Link>.</p>}
+      <div className="public-auth-links">
+        {mode === "login" ? (
+          <><p><Link href="/auth/recuperar-senha">Esqueci minha senha</Link></p><p>Ainda sem conta? <Link href="/auth/cadastro">Criar conta</Link></p></>
+        ) : <p><Link href="/auth/login">{mode === "register" ? "Já tenho conta" : "Voltar ao login"}</Link></p>}
+        <p><Link href="/">Voltar à página inicial</Link></p>
       </div>
-    </div>
+    </section>
   );
 }

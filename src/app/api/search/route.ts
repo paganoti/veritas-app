@@ -1,8 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { globalSearch } from "@/repositories/research-repository";
 import { searchQuerySchema } from "@/schemas/veritas";
+import { getVerifiedUser } from "@/lib/supabase/server";
 
 export async function GET(request: NextRequest) {
+  if (!await getVerifiedUser()) return NextResponse.json({ error: "Entre na sua conta." }, { status: 401 });
   const { searchParams } = new URL(request.url);
   const parsed = searchQuerySchema.safeParse({
     q: searchParams.get("q") ?? "",
@@ -21,7 +23,7 @@ export async function GET(request: NextRequest) {
   const data = globalSearch(parsed.data);
   return NextResponse.json(data, {
     headers: {
-      "Cache-Control": "public, max-age=60, stale-while-revalidate=300",
+      "Cache-Control": "private, no-store",
     },
   });
 }

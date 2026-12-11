@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 import sharp from "sharp";
+import { memberTest } from "./member-test";
 
-test("Galeria oficial filtra sem acentos, seleciona por teclado e preserva a escolha", async ({ page }) => {
+memberTest("Galeria oficial filtra sem acentos, seleciona por teclado e preserva a escolha", async ({ page }) => {
   await page.goto("/configuracoes");
   await page.getByRole("button", { name: "Alterar avatar", exact: true }).click();
   const dialog = page.getByRole("dialog", { name: "Escolha seu avatar" });
@@ -19,7 +20,7 @@ test("Galeria oficial filtra sem acentos, seleciona por teclado e preserva a esc
   await expect(page.locator('header img[src*="sao-bento"]')).toHaveCount(1);
 });
 
-test("Avatar pessoal tem prévia, recorte, cancelamento, persistência e remoção", async ({ page }) => {
+memberTest("Avatar pessoal tem prévia, recorte, cancelamento, persistência e remoção", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   const image = await sharp({
     create: { width: 480, height: 320, channels: 3, background: "#733e47" },
@@ -47,17 +48,17 @@ test("Avatar pessoal tem prévia, recorte, cancelamento, persistência e remoç�
   await expect(dialog.getByRole("slider", { name: "Zoom" })).toHaveValue("101");
   await dialog.getByRole("button", { name: "Cancelar" }).click();
   await expect(dialog).toHaveCount(0);
-  await expect(page.locator('header img[src^="data:image/"]')).toHaveCount(0);
+  await expect(page.locator('header img[src^="/api/avatars/me/image"]')).toHaveCount(0);
 
   await open.click();
   await input.setInputFiles(file);
   await dialog.getByRole("button", { name: "Salvar alterações" }).click();
   await expect(page.getByRole("status").filter({ hasText: "Avatar salvo." })).toBeVisible();
-  const avatar = page.locator('header img[src^="data:image/webp"]').first();
-  await expect(page.locator('header img[src^="data:image/webp"]')).toHaveCount(1);
+  const avatar = page.locator('header img[src^="/api/avatars/me/image"]').first();
+  await expect(page.locator('header img[src^="/api/avatars/me/image"]')).toHaveCount(1);
   await page.goto("/minha-colecao");
-  await expect(page.locator('header img[src^="data:image/webp"]')).toHaveCount(2);
-  await expect(page.locator('main img[src^="data:image/webp"]')).toHaveCount(1);
+  await expect(page.locator('header img[src^="/api/avatars/me/image"]')).toHaveCount(2);
+  await expect(page.locator('main img[src^="/api/avatars/me/image"]')).toHaveCount(1);
 
   await page.goto("/configuracoes");
   await open.click();

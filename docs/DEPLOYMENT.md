@@ -27,6 +27,10 @@ Em **Authentication → URL Configuration**:
   - `http://localhost:3000/auth/callback`
   - `https://seu-dominio.vercel.app/auth/callback`
 
+Confirmação de cadastro e recuperação usam a mesma URL de callback. A recuperação encaminha para `/auth/nova-senha` após estabelecer a sessão. A raiz `/` apresenta a landing a visitantes e encaminha quem já entrou para `/inicio`. O valor de `NEXT_PUBLIC_SITE_URL` define a URL canônica, os metadados de compartilhamento e o sitemap.
+
+Os testes públicos do Playwright rodam sem sessão. Para os testes internos, defina `PLAYWRIGHT_MEMBER_STATE` com o caminho para um estado do navegador obtido com uma conta descartável. Guarde esse arquivo fora do repositório. O teste `landing-auth.spec.ts` roda quando `PLAYWRIGHT_SUPABASE_REAL=1` e utiliza um projeto Supabase configurado para gerar e verificar tokens sem enviar e-mails.
+
 ## 4. Limites e Desempenho
 
 - O build da Vercel não processa PDFs nem executa scripts Python pesados.

@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { memberTest as test } from "./member-test";
 
 test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () => {
   test("Início revela os três pilares em duas etapas e mantém o favorito acessível", async ({
@@ -7,7 +8,7 @@ test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () =
     await page.goto("/inicio?data=2026-12-10");
     const main = page.getByRole("main");
     await expect(main.getByRole("heading", { level: 1 })).toHaveText(
-      /^(Bom dia|Boa tarde|Boa noite), Peregrino\.$/
+      /^(Bom dia|Boa tarde|Boa noite), .+\.$/
     );
     await expect(main.getByRole("heading", { level: 2, name: /Os Três Pilares/ })).toBeVisible();
     const painting = main.getByRole("img", { name: /Maria segura o Menino Jesus/ });
@@ -64,6 +65,7 @@ test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () =
     await expect(main.getByText(/^Página 2 de /)).toBeVisible();
 
     await main.getByRole("link", { name: /Documentos do acervo \(655\)/ }).click();
+    await expect(page).toHaveURL(/tipo=documentos/);
     await main.getByRole("searchbox").fill("DOC-0106");
     await main.getByRole("button", { name: "Buscar" }).click();
     const results = main.getByRole("list", { name: "Resultados" });
@@ -139,7 +141,7 @@ test.describe("Veritas — Fluxos E2E Reais, Privacidade e Responsividade", () =
     await expect(page.getByRole("main").getByText(/Agostinho/i).first()).toBeVisible();
 
     await page.goto("/admin");
-    await expect(page.getByRole("main").getByText(/Qualidade/i).first()).toBeVisible();
+    await expect(page.getByRole("main").getByText(/Acesso Restrito/i)).toBeVisible();
   });
 
   test("Configurações permite salvar e apagar o histórico e o rodapé abre os créditos", async ({ page }) => {

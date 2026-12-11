@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { memberTest as test } from "./member-test";
 
 test.describe("Exame de Consciência — 6 Modalidades, Botões WCAG, Privacidade e Modo Foco", () => {
   test("percorre as 8 etapas com 6 modalidades ampliadas, CIC §§1854–1864, adaptação contextual e privacidade de rede", async ({

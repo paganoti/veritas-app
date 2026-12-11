@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import { ARTWORK_CREDITS, CATHOLIC_AVATARS } from "@/config/site";
 import { ExportPersonalDataButton } from "./export-personal-data-button";
+import { PublicDocument } from "@/components/landing/public-document";
+import { VeritasProvider } from "@/components/providers/veritas-provider";
+import { getCurrentUserContext } from "@/lib/supabase/server";
+import { resolveLiturgicalDay } from "@/services/liturgical-calendar";
 
 export const metadata: Metadata = {
   title: "Créditos",
   description: "Sobre o Veritas, créditos artísticos, privacidade e termos de utilização.",
 };
 
-export default function CreditosPage() {
+export default async function CreditosPage() {
+  const auth = await getCurrentUserContext();
+  const liturgy = resolveLiturgicalDay(new Date(), process.env.APP_TIMEZONE || "America/Fortaleza");
   return (
+    <PublicDocument article>
     <div className="space-y-8">
       <header className="border-b border-[var(--color-hairline)] pb-6">
         <h1 className="font-editorial text-3xl font-semibold leading-tight sm:text-4xl">
@@ -53,6 +60,9 @@ export default function CreditosPage() {
           ))}
         </ul>
         <p className="text-sm text-[var(--color-text-muted)]">
+          A representação de Nossa Senhora e a textura arquitetônica da página inicial foram geradas para o Veritas.
+        </p>
+        <p className="text-sm text-[var(--color-text-muted)]">
           Os {CATHOLIC_AVATARS.length} emblemas da Galeria de Avatares Católicos
           são composições iconográficas vetoriais originais criadas
           exclusivamente para o Projeto Veritas.
@@ -81,7 +91,9 @@ export default function CreditosPage() {
             somente na memória temporária da sessão e{" "}
             <strong>nunca são gravadas, enviadas ou exportadas</strong>.
           </p>
-          <ExportPersonalDataButton />
+          <VeritasProvider initialLiturgicalColor={liturgy.colorKey} supabaseConfigured={auth.configured} initialAuthUser={auth.user} avatarCatalog={[]}>
+            <ExportPersonalDataButton />
+          </VeritasProvider>
         </section>
 
         <section aria-labelledby="usage-rights" className="space-y-3">
@@ -100,5 +112,6 @@ export default function CreditosPage() {
         </section>
       </div>
     </div>
+    </PublicDocument>
   );
 }

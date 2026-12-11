@@ -1,4 +1,5 @@
-import { expect, test } from "@playwright/test";
+import { expect } from "@playwright/test";
+import { memberTest as test } from "./member-test";
 
 test.describe("Santo Rosário, Arte Sacra Mensal e Liturgia Diária — E2E Real", () => {
   test("Rosário exibe os 4 conjuntos com pinturas, galeria de 5 mistérios, modal com contas interativas e oração guiada", async ({

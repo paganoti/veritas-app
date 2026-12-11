@@ -1,5 +1,6 @@
 import fs from "fs";
 import { NextRequest, NextResponse } from "next/server";
+import { getVerifiedUser } from "@/lib/supabase/server";
 import {
   getDocumentByCode,
   resolveLocalPdfFilePath,
@@ -14,6 +15,7 @@ export async function GET(
   _request: NextRequest,
   context: { params: Promise<{ docCode: string }> }
 ) {
+  if (!await getVerifiedUser()) return NextResponse.json({ error: "Entre na sua conta." }, { status: 401 });
   const { docCode } = await context.params;
   if (!/^DOC-\d{4}$/.test(docCode)) {
     return NextResponse.json(

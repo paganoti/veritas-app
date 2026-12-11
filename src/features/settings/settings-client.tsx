@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   Check,
   LogIn,
@@ -87,7 +86,6 @@ const FONT_SCALE_OPTIONS: Array<{
 ];
 
 export function SettingsClient() {
-  const router = useRouter();
   const {
     hydrated,
     supabaseConfigured,
@@ -109,6 +107,7 @@ export function SettingsClient() {
   const [choosingAvatar, setChoosingAvatar] = useState(false);
   const [avatarSaved, setAvatarSaved] = useState(false);
   const [signingOut, setSigningOut] = useState(false);
+  const [signOutError, setSignOutError] = useState("");
   const [confirmClearHistory, setConfirmClearHistory] = useState(false);
   const [historyCleared, setHistoryCleared] = useState(false);
 
@@ -157,12 +156,17 @@ export function SettingsClient() {
 
   const handleSignOut = async () => {
     setSigningOut(true);
+    setSignOutError("");
     try {
       const supabase = createClient();
       if (supabase) {
-        await supabase.auth.signOut();
+        const { error } = await supabase.auth.signOut();
+        if (error) {
+          setSignOutError("Não foi possível sair da conta. Tente novamente.");
+          return;
+        }
       }
-      router.refresh();
+      window.location.replace("/");
     } finally {
       setSigningOut(false);
     }
@@ -313,6 +317,7 @@ export function SettingsClient() {
                     <LogOut className="h-3.5 w-3.5" />
                     <span>{signingOut ? "Saindo…" : "Sair da conta"}</span>
                   </button>
+                  {signOutError && <p className="w-full" role="alert">{signOutError}</p>}
                 </div>
               ) : (
                 <div className="flex flex-wrap items-center justify-between gap-2">

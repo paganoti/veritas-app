@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ExternalLink, Search } from "lucide-react";
 import { filterReferences, getReferenceIndex } from "@/services/reference-index";
+import { PublicDocument } from "@/components/landing/public-document";
 
 export const metadata: Metadata = {
   title: "Referências",
@@ -49,6 +50,7 @@ export default async function ReferencesPage({
   }
 
   return (
+    <PublicDocument article>
     <div className="space-y-6">
       <header className="border-b border-[var(--color-hairline)] pb-6">
         <h1 className="font-editorial text-4xl leading-tight sm:text-5xl">Referências</h1>
@@ -165,5 +167,6 @@ export default async function ReferencesPage({
         </nav>
       )}
     </div>
+    </PublicDocument>
   );
 }

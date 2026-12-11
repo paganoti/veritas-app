@@ -1,5 +1,6 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { AVATAR_CODE, DEFAULT_AVATAR_CODE, profileAvatarUrl } from "@/config/avatars";
 
@@ -45,6 +46,13 @@ export async function createServerSupabaseClient(): Promise<SupabaseClient | nul
   );
 }
 
+export const getVerifiedUser = cache(async () => {
+  const supabase = await createServerSupabaseClient();
+  if (!supabase) return null;
+  const { data, error } = await supabase.auth.getUser();
+  return error ? null : data.user;
+});
+
 export async function getCurrentUserContext(): Promise<{
   configured: boolean;
   authenticated: boolean;
@@ -66,9 +74,7 @@ export async function getCurrentUserContext(): Promise<{
     if (!supabase) {
       return { configured: false, authenticated: false, user: null };
     }
-    const {
-      data: { user },
-    } = await supabase.auth.getUser();
+    const user = await getVerifiedUser();
 
     if (!user) {
       return { configured: true, authenticated: false, user: null };
