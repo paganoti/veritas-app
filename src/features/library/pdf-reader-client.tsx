@@ -880,7 +880,7 @@ export function PdfReaderClient({
                 className="text-sm leading-relaxed"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                {status.kind === "restricted" ? status.message : "A publicação desta edição depende da verificação dos direitos de distribuição."}
+                {status.kind === "restricted" ? status.message : "Este arquivo ainda não faz parte do acervo disponível online."}
               </p>
             </div>
           </div>

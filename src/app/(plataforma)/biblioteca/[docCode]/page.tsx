@@ -688,7 +688,7 @@ export default async function LibraryDocumentDetailPage({
           </p>
           {pdfEdition && (
             <p className="mt-2 flex flex-wrap gap-x-4 text-xs">
-              <a href={pdfEdition.sourceUrl} className="underline" target="_blank" rel="noreferrer">Fonte da edição</a>
+              {pdfEdition.sourceUrl && <a href={pdfEdition.sourceUrl} className="underline" target="_blank" rel="noreferrer">Fonte da edição</a>}
               {pdfEdition.licenseUrl && <a href={pdfEdition.licenseUrl} className="underline" target="_blank" rel="noreferrer">Licença</a>}
               <a href={`/api/library/${doc.doc_id}/file`} className="underline" target="_blank" rel="noreferrer">Abrir PDF em nova aba</a>
             </p>

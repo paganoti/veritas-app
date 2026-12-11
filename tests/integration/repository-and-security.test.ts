@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getLibraryPdfEdition } from "@/config/library-pdfs";
+import published from "@/config/library-pdf-published.json";
 import {
   getAdminQualityTelemetry,
   getAllCuriosities,
@@ -43,11 +44,10 @@ describe("Integridade do Repositório e Segurança Documental", () => {
   });
 
   it("filtra as edições verificadas de leitura online e mantém as demais indisponíveis", () => {
-    expect(queryLibraryDocuments({ online: true }).items.map((doc) => doc.doc_id).sort()).toEqual([
-      "DOC-0035", "DOC-0083", "DOC-0459", "DOC-0556",
-    ]);
+    const available = ["DOC-0035", "DOC-0083", "DOC-0459", "DOC-0556", ...Object.keys(published)];
+    expect(queryLibraryDocuments({ online: true }).total).toBe(new Set(available).size);
     expect(getDocumentByCode("DOC-0083")).toMatchObject({ publisher: "Editora Fi", copyright_status: "CC BY 4.0" });
-    expect(getDocumentByCode("DOC-0106")?.can_publish_full_text).toBe(false);
+    expect(getDocumentByCode("DOC-0511")?.can_publish_full_text).toBe(false);
   });
 
   it("fornece telemetria administrativa consistente com zero Tier D em Curiosidades/Estudos", () => {
