@@ -1,6 +1,3 @@
-"use client";
-
-import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -9,16 +6,10 @@ import {
   Calendar,
   ChevronLeft,
   ChevronRight,
-  Info,
   Sparkles,
 } from "lucide-react";
-import type {
-  DailyLiturgyBundle,
-  ReadingTabId,
-} from "@/services/daily-liturgy";
-import { VeritasTabs, type VeritasTabItem } from "@/components/ui/veritas-controls";
-import { parseIsoDateParts, shiftIsoDate } from "@/lib/utils";
-import { cn } from "@/lib/utils";
+import type { loadLiturgyReader } from "@/services/liturgy-reader";
+import { cn, shiftIsoDate } from "@/lib/utils";
 
 interface WeekStripDay {
   dateIso: string;
@@ -28,41 +19,18 @@ interface WeekStripDay {
   isToday: boolean;
 }
 
-interface LiturgyReaderClientProps {
-  bundle: DailyLiturgyBundle;
+interface LiturgyReaderProps {
+  content: Awaited<ReturnType<typeof loadLiturgyReader>>;
   todayIso: string;
   weekDays: WeekStripDay[];
 }
 
-export function LiturgyReaderClient({
-  bundle,
+export function LiturgyReader({
+  content,
   todayIso,
   weekDays,
-}: LiturgyReaderClientProps) {
-  const [activeTab, setActiveTab] = useState<ReadingTabId>("primeira");
-
-  const tabs: VeritasTabItem<ReadingTabId>[] = useMemo(() => {
-    const list: VeritasTabItem<ReadingTabId>[] = [
-      { id: "primeira", label: "1ª leitura" },
-      { id: "salmo", label: "Salmo" },
-    ];
-    if (bundle.readings.segunda) {
-      list.push({ id: "segunda", label: "2ª leitura" });
-    }
-    list.push({ id: "evangelho", label: "Evangelho" });
-    return list;
-  }, [bundle.readings.segunda]);
-
-  const effectiveTab: ReadingTabId =
-    activeTab === "segunda" && !bundle.readings.segunda
-      ? "primeira"
-      : activeTab;
-
-  const currentReading =
-    effectiveTab === "segunda"
-      ? bundle.readings.segunda ?? bundle.readings.primeira
-      : bundle.readings[effectiveTab];
-
+}: LiturgyReaderProps) {
+  const { bundle, readings, reflection, commentary, vaticanUrl } = content;
   const prevWeekIso = shiftIsoDate(bundle.dateIso, -7);
   const nextWeekIso = shiftIsoDate(bundle.dateIso, 7);
   const tomorrowIso = shiftIsoDate(bundle.dateIso, 1);
@@ -97,7 +65,7 @@ export function LiturgyReaderClient({
             className="veritas-eyebrow"
             style={{ color: "var(--color-liturgical)" }}
           >
-            Liturgia Diária · Calendário Brasileiro (CNBB)
+            Liturgia diária
           </p>
           <h1 className="font-editorial text-4xl font-normal tracking-tight sm:text-5xl">
             Leituras da missa
@@ -239,104 +207,57 @@ export function LiturgyReaderClient({
         )}
       </section>
 
-      {/* Abas acessíveis de leitura */}
-      <div className="space-y-4">
-        <VeritasTabs
-          tabs={tabs}
-          activeId={effectiveTab}
-          onChange={setActiveTab}
-          ariaLabel="Leituras da Santa Missa"
-        />
+      <nav aria-label="Partes da liturgia" className="flex flex-wrap gap-x-4 gap-y-1">
+        {readings.map(({ id, label }) => (
+          <a key={id} href={`#${id}`} className="inline-flex min-h-11 items-center text-sm underline decoration-[var(--color-liturgical)] underline-offset-4">
+            {label}
+          </a>
+        ))}
+        <a href="#homilia" className="inline-flex min-h-11 items-center text-sm underline decoration-[var(--color-liturgical)] underline-offset-4">
+          Homilia e reflexão
+        </a>
+      </nav>
 
-        {/* Painel da leitura selecionada */}
-        <article
-          role="tabpanel"
-          aria-label={currentReading.label}
-          className="veritas-card space-y-5 p-6 sm:p-8"
-        >
-          <div className="space-y-1.5">
-            <p
-              className="veritas-eyebrow"
-              style={{ color: "var(--color-liturgical)" }}
-            >
-              {currentReading.label}
-            </p>
-            <h3 className="font-editorial text-3xl font-normal">
-              {currentReading.reference ?? "Referência no Lecionário Oficial"}
-            </h3>
-            <p
-              className="text-xs"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              {currentReading.referenceNote}
-            </p>
-          </div>
-
-          {/* Estado transparente de texto protegido / indisponível localmente */}
-          <div
-            className="rounded-xl border p-4 sm:p-5 space-y-3"
-            style={{
-              backgroundColor: "var(--color-surface-elevated)",
-              borderColor: "var(--color-hairline)",
-            }}
-          >
-            <div className="flex items-start gap-2.5">
-              <Info
-                className="mt-0.5 h-4 w-4 shrink-0"
-                style={{ color: "var(--color-liturgical)" }}
-              />
-              <div className="space-y-1.5 text-xs leading-relaxed sm:text-[13px]">
-                <p className="font-semibold text-[var(--color-text)]">
-                  Texto integral autorizado disponível nos canais oficiais
-                </p>
-                <p style={{ color: "var(--color-text-muted)" }}>
-                  {currentReading.fullTextUnavailableReason}
-                </p>
+      <div className="veritas-card divide-y divide-[var(--color-hairline)] px-5 sm:px-8">
+        {readings.map(({ id, label, passages }) => (
+          <section key={id} id={id} aria-labelledby={`${id}-titulo`} className="scroll-mt-24 space-y-3 py-5 sm:py-7">
+            <h2 id={`${id}-titulo`} className="font-editorial text-2xl font-semibold">{label}</h2>
+            {!passages.length && <p className="text-sm text-[var(--color-text-muted)]">Consulte a leitura desta data na edição litúrgica da CNBB.</p>}
+            {passages.map(({ reference, paragraphs, wholePsalm }) => (
+              <div key={reference} className="space-y-2">
+                <p className="text-sm font-medium text-[var(--color-liturgical)]">{reference}</p>
+                {wholePsalm && paragraphs && <p className="text-xs text-[var(--color-text-muted)]">Salmo completo</p>}
+                {paragraphs ? paragraphs.map((paragraph, index) => (
+                  <p key={index} className="font-reading text-base leading-relaxed sm:text-lg">{paragraph}</p>
+                )) : (
+                  <p className="text-sm text-[var(--color-text-muted)]">O texto desta passagem está disponível na edição litúrgica da CNBB.</p>
+                )}
               </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 pt-1">
-              {bundle.officialSources.map((src) => (
-                <a
-                  key={src.url}
-                  href={src.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="veritas-btn-secondary inline-flex min-h-[40px] items-center gap-1.5 px-3.5 py-2 text-xs"
-                >
-                  <span>{src.name}</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Reflexão complementar do tempo litúrgico */}
-          <div
-            className="space-y-2 border-t pt-5"
-            style={{ borderColor: "var(--color-hairline)" }}
-          >
-            <p className="veritas-eyebrow">Reflexão Litúrgica do Tempo</p>
-            <p className="font-reading text-[15px] leading-relaxed">
-              {bundle.complementaryReflection}
-            </p>
-          </div>
-
-          {/* Estado transparente sobre Homilia */}
-          <div
-            className="space-y-1 border-t pt-4 text-xs"
-            style={{
-              borderColor: "var(--color-hairline)",
-              color: "var(--color-text-muted)",
-            }}
-          >
-            <p className="font-semibold text-[var(--color-text)]">
-              Homilia do dia
-            </p>
-            <p className="leading-relaxed">{bundle.homilyStatus.note}</p>
-          </div>
-        </article>
+            ))}
+          </section>
+        ))}
+        <section id="homilia" aria-labelledby="homilia-titulo" className="scroll-mt-24 space-y-3 py-5 sm:py-7">
+          <h2 id="homilia-titulo" className="font-editorial text-2xl font-semibold">Homilia e reflexão</h2>
+          {reflection && <p className="font-reading text-base leading-relaxed sm:text-lg">{reflection}</p>}
+          {commentary && (
+            <figure className="space-y-2">
+              <blockquote className="font-reading text-base leading-relaxed sm:text-lg">“{commentary.excerpt}”</blockquote>
+              <figcaption className="text-sm text-[var(--color-text-muted)]">{commentary.attribution} · Trecho publicado pelo Vatican News</figcaption>
+            </figure>
+          )}
+          <a href={vaticanUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-1.5 text-sm underline underline-offset-4">
+            Ver o comentário do dia no Vatican News <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
+        </section>
       </div>
+
+      <p className="text-xs leading-relaxed text-[var(--color-text-muted)]">
+        Os textos para meditação seguem a{" "}
+        <a href="https://ebible.org/details.php?id=porbrbsl" target="_blank" rel="noreferrer" className="underline">Bíblia Portuguesa Mundial</a>{" "}
+        (domínio público). Consulte a{" "}
+        <a href="https://liturgiadiaria.cnbb.org.br/" target="_blank" rel="noreferrer" className="underline">edição litúrgica da CNBB</a>{" "}
+        para a redação proclamada na Missa.
+      </p>
 
       {/* Links úteis de continuidade */}
       <footer className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">

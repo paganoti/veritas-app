@@ -5,6 +5,7 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.resolve(__dirname),
   outputFileTracingIncludes: {
     "/**": ["./veritas-research/**/*"],
+    "/liturgia": ["./src/data/liturgy/*.gz"],
   },
   images: {
     formats: ["image/avif", "image/webp"],

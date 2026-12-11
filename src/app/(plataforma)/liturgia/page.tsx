@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
 import React from "react";
-import { resolveDailyLiturgy } from "@/services/daily-liturgy";
+import { loadLiturgyReader } from "@/services/liturgy-reader";
 import {
   getDatePartsInTimezone,
   parseIsoDateParts,
   shiftIsoDate,
 } from "@/lib/utils";
-import { LiturgyReaderClient } from "@/features/liturgy/liturgy-reader-client";
+import { LiturgyReader } from "@/features/liturgy/liturgy-reader";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Leituras da Missa · Liturgia Diária",
   description:
-    "Acompanhe o calendário litúrgico brasileiro (CNBB), celebrações, cores litúrgicas e referências das leituras diárias da Santa Missa.",
+    "Leia as passagens bíblicas da Missa do dia, com salmo, Evangelho e reflexão.",
 };
 
 const WEEKDAY_SHORT = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
@@ -29,7 +29,8 @@ export default async function LiturgiaPage({
   const targetIso =
     params.data && parseIsoDateParts(params.data) ? params.data : todayIso;
 
-  const bundle = resolveDailyLiturgy(targetIso, tz);
+  const content = await loadLiturgyReader(targetIso, tz);
+  const { bundle } = content;
   const selectedParts = parseIsoDateParts(bundle.dateIso)!;
 
   // Constrói faixa horizontal de 7 dias (Dom..Sáb) contendo a data selecionada
@@ -47,8 +48,8 @@ export default async function LiturgiaPage({
   });
 
   return (
-    <LiturgyReaderClient
-      bundle={bundle}
+    <LiturgyReader
+      content={content}
       todayIso={todayIso}
       weekDays={weekDays}
     />

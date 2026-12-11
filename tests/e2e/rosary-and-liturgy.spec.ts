@@ -74,7 +74,7 @@ test.describe("Santo Rosário, Arte Sacra Mensal e Liturgia Diária — E2E Real
     await expect(main.getByText(/Devoção Tradicional da Igreja/i)).toBeVisible();
   });
 
-  test("Início apresenta Liturgia do Dia abaixo dos 3 Pilares e página /liturgia alterna leituras e datas", async ({
+  test("Início abre a liturgia completa com leituras, salmo e reflexão e permite trocar de data", async ({
     page,
   }) => {
     await page.goto("/inicio?data=2026-12-10");
@@ -100,26 +100,27 @@ test.describe("Santo Rosário, Arte Sacra Mensal e Liturgia Diária — E2E Real
       main.getByRole("heading", { level: 2, name: "2ª Semana do Advento" })
     ).toBeVisible();
 
-    // Alterna entre abas 1ª leitura -> Salmo -> Evangelho
-    await expect(main.getByRole("tabpanel")).toContainText("Is 41,13-20");
-    await main.getByRole("tab", { name: "Salmo" }).click();
-    await expect(main.getByRole("tabpanel")).toContainText("144");
-    await main.getByRole("tab", { name: "Evangelho" }).click();
-    await expect(main.getByRole("tabpanel")).toContainText("Mt 11,11-15");
+    await expect(main.getByRole("region", { name: "Primeira leitura" })).toContainText("Is 41,13-20");
+    await expect(main.getByRole("region", { name: "Salmo responsorial" })).toContainText("144");
+    await expect(main.getByRole("region", { name: "Evangelho" })).toContainText("Mt 11,11-15");
+    await expect(main.getByRole("link", { name: "edição litúrgica da CNBB" })).toBeVisible();
 
-    // Verifica estado honesto de texto integral protegido e links oficiais
-    await expect(
-      main.getByText(/Texto integral autorizado disponível nos canais oficiais/i)
-    ).toBeVisible();
-    await expect(
-      main.getByRole("link", { name: /CNBB — Liturgia Diária Oficial/i })
-    ).toBeVisible();
+    await main.getByRole("link", { name: "Ver as leituras de amanhã" }).click();
+    await expect(page).toHaveURL(/\/liturgia\?data=2026-12-11/);
+    await expect(main.getByRole("region", { name: "Primeira leitura" })).toContainText("Santo de Israel");
+    await expect(main.getByRole("region", { name: "Salmo responsorial" })).toContainText("correntes de águas");
+    await expect(main.getByRole("region", { name: "Evangelho" })).toContainText("crianças sentadas");
+    await expect(main.getByRole("region", { name: "Homilia e reflexão" })).toContainText("João Batista chamou à conversão");
 
-    // Testa data de Solenidade com 2ª leitura (08/12 Imaculada Conceição)
-    await page.goto("/liturgia?data=2026-12-08");
-    await expect(main.getByRole("tab", { name: "2ª leitura" })).toBeVisible();
-    await main.getByRole("tab", { name: "2ª leitura" }).click();
-    await expect(main.getByRole("tabpanel")).toContainText("Ef 1,3-6.11-12");
+    await page.goto("/liturgia?data=2026-12-13");
+    await expect(main.getByRole("region", { name: "Salmo responsorial" })).toContainText("minha alma engrandece");
+    await expect(main.getByRole("region", { name: "Segunda leitura" })).toContainText("1Ts 5,16-24");
+
+    await page.goto("/liturgia?data=2026-07-19");
+    await expect(main.getByRole("region", { name: "Primeira leitura" })).toContainText("que cuidas de todos");
+    await expect(main.getByRole("region", { name: "Salmo responsorial" })).toContainText("pronto a perdoar");
+    await expect(main.getByRole("region", { name: "Segunda leitura" })).toContainText("Rm 8,26-27");
+    await expect(main.getByRole("region", { name: "Homilia e reflexão" })).toContainText("Papa Bento XVI");
 
     // Responsividade sem overflow
     for (const width of [360, 390, 768, 1024, 1440]) {

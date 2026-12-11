@@ -13,9 +13,6 @@ export interface LiturgyReadingEntry {
   id: ReadingTabId;
   label: string;
   reference: string | null;
-  referenceNote: string;
-  fullTextAuthorized: boolean;
-  fullTextUnavailableReason: string;
 }
 
 export interface DailyLiturgyBundle {
@@ -36,11 +33,6 @@ export interface DailyLiturgyBundle {
     salmo: LiturgyReadingEntry;
     segunda: LiturgyReadingEntry | null;
     evangelho: LiturgyReadingEntry;
-  };
-  complementaryReflection: string;
-  homilyStatus: {
-    available: boolean;
-    note: string;
   };
   officialSources: Array<{
     name: string;
@@ -187,7 +179,7 @@ const ADVENT_WEEKDAY_READINGS: Record<string, VerifiedReadingSet> = {
     psalm: "Sl 144(145),1.9-13ab",
     gospel: "Mt 11,11-15",
   },
-  "advento-2-5": { first: "Is 48,17-19", psalm: "Sl 1,1-4.6", gospel: "Mt 11,16-19" },
+  "advento-2-5": { first: "Is 48,17-19", psalm: "Sl 1,1-2.3.4.6", gospel: "Mt 11,16-19" },
   "advento-2-6": { first: "Eclo 48,1-4.9-11", psalm: "Sl 79(80),2ac.3b.15-16.18-19", gospel: "Mt 17,10-13" },
 };
 
@@ -201,9 +193,6 @@ const FIXED_SAINTS_MEMORIES: Record<string, { name: string; subtitle: string; hr
   "12-13": { name: "Santa Luzia, Virgem e Mártir", subtitle: "Testemunha da luz de Cristo em Siracusa.", href: "/santos" },
   "12-14": { name: "São João da Cruz", subtitle: "Presbítero e Doutor da Igreja, mestre da contemplação.", href: "/santos" },
 };
-
-const UNAVAILABLE_CNBB_TEXT_NOTE =
-  "O texto integral do Lecionário Oficial brasileiro é protegido por direitos autorais da Conferência Nacional dos Bispos do Brasil (CNBB). Para fidelidade editorial, o Veritas não inventa nem parafraseia leituras litúrgicas; utilize os links oficiais abaixo para ler o texto autorizado completo.";
 
 function diffDaysUtc(a: Date, b: Date): number {
   return Math.floor((a.getTime() - b.getTime()) / 86_400_000);
@@ -331,6 +320,15 @@ export function resolveDailyLiturgy(
       ADVENT_WEEKDAY_READINGS[`advento-${adventWeekNum}-${parts.weekday}`] ?? null;
   }
 
+  if (!verifiedSet && adventWeekNum === 3 && parts.weekday === 0 && cycleLabel.startsWith("Ano B")) {
+    verifiedSet = {
+      first: "Is 61,1-2a.10-11",
+      psalm: "Lc 1,46-48.49-50.53-54",
+      second: "1Ts 5,16-24",
+      gospel: "Jo 1,6-8.19-28",
+    };
+  }
+
   const isSundayOrSolemnity =
     parts.weekday === 0 || liturgy.celebrationRank === "Solenidade";
   const hasSecondReading = Boolean(verifiedSet?.second) || isSundayOrSolemnity;
@@ -362,11 +360,6 @@ export function resolveDailyLiturgy(
     id,
     label,
     reference,
-    referenceNote: reference
-      ? `Referência oficial do Lecionário Romano (${weekLabel}).`
-      : `Referência diária específica ainda não cadastrada localmente para ${liturgy.formattedDate} (${weekLabel}). Consulte o Lecionário oficial da CNBB abaixo.`,
-    fullTextAuthorized: false,
-    fullTextUnavailableReason: UNAVAILABLE_CNBB_TEXT_NOTE,
   });
 
   const celebrationTitle = liturgy.celebrationName || weekLabel;
@@ -386,11 +379,6 @@ export function resolveDailyLiturgy(
         ? makeEntry("segunda", "2ª leitura", verifiedSet?.second ?? null)
         : null,
       evangelho: makeEntry("evangelho", "Evangelho", verifiedSet?.gospel ?? null),
-    },
-    complementaryReflection: `${liturgy.liturgicalNote} Na liturgia de ${liturgy.formattedDate}, a Igreja convida à escuta orante da Palavra em comunhão com o ${liturgy.seasonName}.`,
-    homilyStatus: {
-      available: false,
-      note: "Homilias diárias completas são exibidas apenas quando provenientes de fonte magistral ou pastoral expressamente autorizada. O Veritas não gera nem improvisa homilias.",
     },
     officialSources: [
       {

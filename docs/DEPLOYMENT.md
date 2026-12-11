@@ -32,6 +32,8 @@ Os testes públicos do Playwright rodam sem sessão. Para os testes internos, de
 
 ## 4. Limites e Desempenho
 
+- O leitor de liturgia consulta apenas as referências da API Liturgia Diária v2. O texto vem do arquivo VPL da [Bíblia Portuguesa Mundial](https://ebible.org/details.php?id=porbrbsl), publicado em domínio público e empacotado em `src/data/liturgy/biblia-portuguesa-mundial.vpl.gz`. O conteúdo bíblico é lido no servidor e a página envia somente as passagens da data selecionada.
+
 - O build da Vercel não processa PDFs nem executa scripts Python pesados.
 - `pdfjs-dist` é carregado apenas sob demanda (`next/dynamic`, `ssr: false`) quando o leitor integrado é aberto.
 - Os PDFs da biblioteca ficam no bucket privado `veritas-library-pdfs`. As edições liberadas são registradas com o SHA-256, a atribuição e a fonte em `src/config/library-pdf-editions.json`. Para conferir os arquivos locais, execute `node scripts/import/library-pdfs.mjs "<raiz-do-acervo>"`. Para enviá-los, carregue o ambiente de servidor e acrescente `--apply`. O importador confere o SHA-256 local e remoto e testa a leitura em partes.
