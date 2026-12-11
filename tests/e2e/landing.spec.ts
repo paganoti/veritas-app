@@ -73,15 +73,42 @@ test("larguras, teclado e integração litúrgica", async ({ page }) => {
   }
 
   const primary = page.getByRole("link", { name: "Criar conta gratuita" });
-  const initial = await primary.evaluate((el) => getComputedStyle(el).backgroundColor);
-  await page.evaluate(() => {
-    const html = document.documentElement;
-    html.dataset.liturgicalColor = html.dataset.liturgicalColor === "verde" ? "vermelho" : "verde";
-  });
-  await expect.poll(() => primary.evaluate((el) => getComputedStyle(el).backgroundColor)).not.toBe(initial);
+  const site = page.locator("#veritas-public");
+  const colors = ["roxo", "branco", "verde", "vermelho", "rosa"];
+  const current = await page.locator("html").getAttribute("data-liturgical-color");
+  expect(colors).toContain(current);
+  await expect(site).toHaveAttribute("data-liturgical-color", current!);
+  const readPalette = () => site.evaluate((element, liturgicalColors) => {
+    const button = element.querySelector<HTMLElement>(".public-hero .public-button-primary")!;
+    button.style.transitionProperty = "none";
+    return liturgicalColors.map((color) => {
+      element.setAttribute("data-liturgical-color", color);
+      const buttonStyle = getComputedStyle(button);
+      return {
+        action: buttonStyle.backgroundColor,
+        foreground: buttonStyle.color,
+        surface: getComputedStyle(element).backgroundColor,
+      };
+    });
+  }, colors);
+
+  const dark = await readPalette();
+  await page.getByRole("button", { name: "Ativar tema claro" }).click();
+  await expect(site).toHaveAttribute("data-public-theme", "light");
+  const light = await readPalette();
+  for (const palette of [dark, light]) {
+    expect(new Set(palette.map(({ action }) => action)).size).toBe(colors.length);
+    expect(new Set(palette.map(({ surface }) => surface)).size).toBe(1);
+  }
+  for (const [index, entry] of dark.entries()) {
+    expect(entry.action).not.toBe(light[index].action);
+    expect(entry.foreground).not.toBe(light[index].foreground);
+  }
+  await expect(primary).toBeVisible();
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await expect(site).toHaveAttribute("data-liturgical-color", current!);
   await page.keyboard.press("Tab");
   await expect(page.getByRole("link", { name: "Pular para o conteúdo" })).toBeFocused();
   await page.keyboard.press("Enter");

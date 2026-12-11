@@ -29,10 +29,6 @@
   --public-gold: #ddb47d;
   --public-border: #403631;
   --public-control: #b9aea4;
-  --public-action-base: #f4d4ae;
-  --public-on-action: #29221e;
-  --public-action: color-mix(in srgb, var(--public-action-base) 92%, var(--color-liturgical));
-  --public-focus: color-mix(in srgb, var(--public-gold) 78%, var(--color-liturgical));
   --public-serif: "Cormorant Garamond", Georgia, serif;
   --color-surface: var(--public-surface);
   --color-text: var(--public-ink);
@@ -55,12 +51,11 @@
   --public-gold: #755322;
   --public-border: #ddd3c5;
   --public-control: #877465;
-  --public-action-base: #e9c494;
   color-scheme: light;
 }
 
 .public-site :focus-visible {
-  outline: 2px solid var(--public-focus);
+  outline: 2px solid var(--color-liturgical);
   outline-offset: 4px;
 }
 
@@ -114,7 +109,7 @@
 }
 
 .public-nav a { padding-block: 12px; }
-.public-nav a:hover, .public-footer a:hover, .public-about-link:hover { color: var(--public-gold); }
+.public-nav a:hover, .public-footer a:hover, .public-about-link:hover { color: var(--color-liturgical); }
 
 .public-actions { justify-self: end; gap: 12px; }
 
@@ -142,14 +137,14 @@
 .public-button:hover { background: var(--public-surface); border-color: var(--public-gold); }
 
 .public-button-primary {
-  background: var(--public-action);
-  color: var(--public-on-action);
-  border-color: var(--public-action);
+  background: var(--color-liturgical);
+  color: var(--color-liturgical-on);
+  border-color: var(--color-liturgical);
   font-weight: 700;
 }
 
 .public-button-primary:hover {
-  background: color-mix(in srgb, var(--public-action) 86%, var(--public-ink));
+  background: color-mix(in srgb, var(--color-liturgical) 86%, var(--public-ink));
   border-color: var(--public-gold);
 }
 
@@ -190,7 +185,7 @@
 }
 
 .public-hero-eyebrow { display: flex; align-items: center; gap: 22px; }
-.public-hero-eyebrow::after { content: ""; width: clamp(22px, 6vw, 80px); height: 1px; background: currentColor; opacity: .7; }
+.public-hero-eyebrow::after { content: ""; width: clamp(22px, 6vw, 80px); height: 1px; background: var(--color-liturgical); opacity: .7; }
 
 .public-hero h1,
 .public-overview h2,
@@ -303,7 +298,7 @@
   font: inherit;
   font-weight: 400;
 }
-.public-auth input:focus { border-color: var(--public-gold); }
+.public-auth input:focus { border-color: var(--color-liturgical); }
 .public-auth .public-button:disabled { opacity: .62; }
 .public-auth-note { color: var(--public-muted); margin-top: 18px; font-size: 13px; }
 .public-auth :is(.public-auth-note, .public-auth-links) a,
@@ -327,7 +322,7 @@
     border-radius: 10px;
   }
   .public-mobile-menu nav a { padding: 10px 12px; min-height: 44px; }
-  .public-mobile-menu nav a:hover { color: var(--public-gold); }
+  .public-mobile-menu nav a:hover { color: var(--color-liturgical); }
   .public-hero-break { display: none; }
 }
 

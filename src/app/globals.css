@@ -98,35 +98,35 @@
    Tons museológicos desaturados (nunca roxo/cores vibrantes de SaaS)
    ============================================================================ */
 
-:root[data-liturgical-adapt="true"][data-liturgical-color="roxo"] {
+:is(:root, .public-site)[data-liturgical-adapt="true"][data-liturgical-color="roxo"] {
   --color-liturgical: #5c3a4c;
   --color-liturgical-soft: rgba(92, 58, 76, 0.055);
   --color-liturgical-border: rgba(92, 58, 76, 0.22);
   --color-liturgical-on: #faf7f1;
 }
 
-:root[data-liturgical-adapt="true"][data-liturgical-color="branco"] {
+:is(:root, .public-site)[data-liturgical-adapt="true"][data-liturgical-color="branco"] {
   --color-liturgical: #8a672e;
   --color-liturgical-soft: rgba(138, 103, 46, 0.065);
   --color-liturgical-border: rgba(138, 103, 46, 0.25);
   --color-liturgical-on: #faf7f1;
 }
 
-:root[data-liturgical-adapt="true"][data-liturgical-color="verde"] {
+:is(:root, .public-site)[data-liturgical-adapt="true"][data-liturgical-color="verde"] {
   --color-liturgical: #2d513d;
   --color-liturgical-soft: rgba(45, 81, 61, 0.055);
   --color-liturgical-border: rgba(45, 81, 61, 0.22);
   --color-liturgical-on: #faf7f1;
 }
 
-:root[data-liturgical-adapt="true"][data-liturgical-color="vermelho"] {
+:is(:root, .public-site)[data-liturgical-adapt="true"][data-liturgical-color="vermelho"] {
   --color-liturgical: #78252f;
   --color-liturgical-soft: rgba(120, 37, 47, 0.055);
   --color-liturgical-border: rgba(120, 37, 47, 0.22);
   --color-liturgical-on: #faf7f1;
 }
 
-:root[data-liturgical-adapt="true"][data-liturgical-color="rosa"] {
+:is(:root, .public-site)[data-liturgical-adapt="true"][data-liturgical-color="rosa"] {
   --color-liturgical: #7e4656;
   --color-liturgical-soft: rgba(126, 70, 86, 0.055);
   --color-liturgical-border: rgba(126, 70, 86, 0.22);
@@ -134,35 +134,35 @@
 }
 
 /* Adaptação Litúrgica Discreta — Tema Escuro */
-:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="roxo"] {
+:is(:root, .public-site):is([data-theme="dark"], [data-public-theme="dark"])[data-liturgical-adapt="true"][data-liturgical-color="roxo"] {
   --color-liturgical: #c4a3b5;
   --color-liturgical-soft: rgba(196, 163, 181, 0.09);
   --color-liturgical-border: rgba(196, 163, 181, 0.26);
   --color-liturgical-on: #14100e;
 }
 
-:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="branco"] {
+:is(:root, .public-site):is([data-theme="dark"], [data-public-theme="dark"])[data-liturgical-adapt="true"][data-liturgical-color="branco"] {
   --color-liturgical: #d2b274;
   --color-liturgical-soft: rgba(210, 178, 116, 0.09);
   --color-liturgical-border: rgba(210, 178, 116, 0.28);
   --color-liturgical-on: #14100e;
 }
 
-:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="verde"] {
+:is(:root, .public-site):is([data-theme="dark"], [data-public-theme="dark"])[data-liturgical-adapt="true"][data-liturgical-color="verde"] {
   --color-liturgical: #8cb59a;
   --color-liturgical-soft: rgba(140, 181, 154, 0.09);
   --color-liturgical-border: rgba(140, 181, 154, 0.26);
   --color-liturgical-on: #14100e;
 }
 
-:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="vermelho"] {
+:is(:root, .public-site):is([data-theme="dark"], [data-public-theme="dark"])[data-liturgical-adapt="true"][data-liturgical-color="vermelho"] {
   --color-liturgical: #d98e95;
   --color-liturgical-soft: rgba(217, 142, 149, 0.09);
   --color-liturgical-border: rgba(217, 142, 149, 0.26);
   --color-liturgical-on: #14100e;
 }
 
-:root[data-theme="dark"][data-liturgical-adapt="true"][data-liturgical-color="rosa"] {
+:is(:root, .public-site):is([data-theme="dark"], [data-public-theme="dark"])[data-liturgical-adapt="true"][data-liturgical-color="rosa"] {
   --color-liturgical: #d49fae;
   --color-liturgical-soft: rgba(212, 159, 174, 0.09);
   --color-liturgical-border: rgba(212, 159, 174, 0.26);
