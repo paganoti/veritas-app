@@ -48,7 +48,7 @@ const REFLECTIONS: Readonly<Record<string, string>> = {
 const HTML_ENTITIES = new Map([
   ["amp", "&"], ["quot", '"'], ["apos", "'"], ["nbsp", " "],
   ["ldquo", "“"], ["rdquo", "”"], ["lsquo", "‘"], ["rsquo", "’"],
-  ["hellip", "…"], ["ndash", "–"], ["mdash", "—"],
+  ["hellip", "…"], ["ndash", "–"], ["mdash", "—"], ["laquo", "«"], ["raquo", "»"],
   ...Object.entries({ Aacute: "Á", aacute: "á", Agrave: "À", agrave: "à", Acirc: "Â", acirc: "â",
     Atilde: "Ã", atilde: "ã", Ccedil: "Ç", ccedil: "ç", Eacute: "É", eacute: "é", Ecirc: "Ê",
     ecirc: "ê", Iacute: "Í", iacute: "í", Oacute: "Ó", oacute: "ó", Ocirc: "Ô", ocirc: "ô",
@@ -85,12 +85,14 @@ export function parseVaticanExcerpt(html: string, reference: string) {
   if (!book || !gospelText.includes(book) || !sameVerses) return null;
 
   const paragraphs = Array.from(evidence[0].matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi), (match) => plainText(match[1])).filter(Boolean);
-  const attribution = paragraphs.at(-1)?.match(/\bPapa (?:Francisco|(?:Leão|Bento|João Paulo) [IVX]+)\b/u)?.[0];
-  if (!attribution || paragraphs.length < 2) return null;
-  const firstSentence = paragraphs[0].match(/^.{20,}?[.!?](?=\s|$)/)?.[0];
-  const words = (firstSentence ?? paragraphs[0]).split(" ");
+  const byline = paragraphs.at(-1)?.match(/\(?(Papa (?:Francisco|(?:Leão|Bento|João Paulo) [IVX]+))\b[^()]*\)?$/u);
+  if (!byline || !paragraphs[0]) return null;
+  const opening = paragraphs.length === 1 ? paragraphs[0].slice(0, byline.index).trim() : paragraphs[0];
+  if (!opening) return null;
+  const firstSentence = opening.match(/^.{20,}?[.!?](?=\s|$)/)?.[0];
+  const words = (firstSentence ?? opening).split(" ");
   const excerpt = words.slice(0, 20).join(" ") + (words.length > 20 || !firstSentence ? "…" : "");
-  return { excerpt, attribution };
+  return { excerpt, attribution: byline[1] };
 }
 
 async function fetchReferences(dateIso: string) {

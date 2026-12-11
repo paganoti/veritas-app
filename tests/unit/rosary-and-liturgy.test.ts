@@ -112,6 +112,8 @@ describe("Liturgia Diária", () => {
     expect(commentary?.excerpt).toContain("expressão em português");
     expect(commentary?.excerpt.split(" ").length).toBeLessThanOrEqual(20);
     expect(parseVaticanExcerpt(html, "Mt 11,11-15")).toBeNull();
+    const inlineByline = html.replace("</p>\n        <p>(", " (");
+    expect(parseVaticanExcerpt(inlineByline, "Mt 11,16-19")?.attribution).toBe("Papa Francisco");
   });
 
   it("inclui 2ª leitura em Solenidades (Imaculada Conceição 08/12 e Aparecida 12/10) e Domingos", () => {
