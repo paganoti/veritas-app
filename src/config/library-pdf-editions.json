@@ -1,0 +1,35 @@
+{
+  "DOC-0035": {
+    "sha256": "53796a1d246dce6f0d844e7e6b9464d66175d6622349c6476e062f8479e40d88",
+    "license": "Domínio público",
+    "publisher": "Aloysio Gomes da Silva",
+    "year": "1905",
+    "credit": "Mons. Gaston de Ségur. Segunda edição portuguesa, de tradução sem crédito nesta edição, publicada no Porto em 1905.",
+    "sourceUrl": "https://data.bnf.fr/ark:/12148/cb12159300n"
+  },
+  "DOC-0083": {
+    "sha256": "909b11d8eb56faed90f7c4b63df68edebfdf7e002d671770ca410c66ed246a28",
+    "license": "CC BY 4.0",
+    "publisher": "Editora Fi",
+    "year": "2016",
+    "credit": "Boaventura: filósofo, teólogo e místico. Luis Alberto De Boni, Editora Fi, 2016. ISBN 978-85-5696-008-5. PDF original, sem alterações.",
+    "sourceUrl": "https://www.editorafi.org/008deboni",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/deed.pt-br"
+  },
+  "DOC-0459": {
+    "sha256": "6681a02e584d02333349fc12b61ff6c8b70e75f0fabc9242ce4b9fc887d01889",
+    "license": "Domínio público",
+    "publisher": "Tipografia do Apóstolo",
+    "year": "1875",
+    "credit": "Dom Vital de Oliveira. Rio de Janeiro, Tipografia do Apóstolo, 1875. Fac-símile digitalizado pelo Google de um exemplar da Universidade da Califórnia.",
+    "sourceUrl": "https://periodicos.ufmg.br/index.php/temporalidades/article/download/60041/50377#page=13"
+  },
+  "DOC-0556": {
+    "sha256": "98e57ab86427ec06827e574626843c806dc311558eb89977fa3bcd5d8f4bf532",
+    "license": "Domínio público",
+    "publisher": "A. Campos",
+    "year": "1907",
+    "credit": "Carlos de Laet. São Paulo, A. Campos, 1907. Fac-símile do exemplar disponível no acervo.",
+    "sourceUrl": "https://www.academia.org.br/academicos/carlos-de-laet/biografia"
+  }
+}

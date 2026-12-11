@@ -16,4 +16,4 @@
 
 - **Cabeçalhos HTTP:** `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy`, `Permissions-Policy` e remoção de `X-Powered-By` em `next.config.ts`.
 - **Validação de Entrada:** Schemas `zod` em cliente e servidor (autenticação, busca, trilhas personalizadas e upload de avatar restrito a PNG/JPEG/WebP <= 2 MB).
-- **Prevenção de Path Traversal:** A rota `/api/library/[docCode]/file` valida `^DOC-\d{4}$`, consulta o catálogo do servidor, verifica que o caminho resolvido permanece dentro do diretório autorizado e bloqueia o acesso (`403`) fora do modo pessoal local.
+- **PDFs da biblioteca.** A rota `/api/library/[docCode]/file` exige sessão válida e uma edição registrada para publicação. O servidor emite um link temporário para o bucket privado. O caminho usa o código e o SHA-256 do PDF revisado.

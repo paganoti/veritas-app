@@ -14,7 +14,6 @@ import {
   Maximize2,
   Minimize2,
   RotateCcw,
-  Terminal,
   X,
   ZoomIn,
   ZoomOut,
@@ -34,13 +33,14 @@ interface PdfReaderClientProps {
   publisher: string;
   copyrightStatus: string;
   totalPagesHint: number | null;
+  online: boolean;
   officialExternalLinks?: Array<{ label: string; url: string; note?: string }>;
 }
 
 interface PdfCanvasViewerProps {
   docCode: string;
   title: string;
-  pdfData: ArrayBuffer;
+  pdfUrl: string;
   initialPage: number;
   initialBookmarks: number[];
   onProgressChange: (
@@ -57,7 +57,7 @@ const ZOOM_STEP = 0.15;
 
 /**
  * Componente carregado dinamicamente (ssr: false) APENAS quando o usuário abre
- * o leitor integrado e o endpoint local retorna o PDF (HTTP 200).
+ * o leitor integrado e recebe o endereço temporário do PDF no acervo.
  * Nunca inclui `pdfjs-dist` no bundle inicial nem realiza SSR.
  */
 const DynamicPdfCanvasViewer = dynamic<PdfCanvasViewerProps>(
@@ -78,7 +78,7 @@ const DynamicPdfCanvasViewer = dynamic<PdfCanvasViewerProps>(
     return function PdfCanvasViewer({
       docCode,
       title,
-      pdfData,
+      pdfUrl,
       initialPage,
       initialBookmarks,
       onProgressChange,
@@ -104,25 +104,24 @@ const DynamicPdfCanvasViewer = dynamic<PdfCanvasViewerProps>(
       const [renderingPage, setRenderingPage] = useState<boolean>(false);
       const [renderError, setRenderError] = useState<string | null>(null);
 
-      // Carrega o documento PDF a partir do buffer clonado (seguro em React StrictMode)
+      // O PDF.js solicita diretamente ao Storage os trechos necessários.
       useEffect(() => {
         let cancelled = false;
         let loadedDoc: PDFDocumentProxy | null = null;
+        const loadingTask = pdfjsLib.getDocument({
+          url: pdfUrl,
+          useSystemFonts: true,
+          isEvalSupported: false,
+          disableStream: true,
+          disableAutoFetch: true,
+        });
 
         async function loadPdf() {
           setLoadingDoc(true);
           setRenderError(null);
           try {
-            const bytesCopy = new Uint8Array(pdfData).slice();
-            const loadingTask = pdfjsLib.getDocument({
-              data: bytesCopy,
-              useSystemFonts: true,
-            });
             loadedDoc = await loadingTask.promise;
-            if (cancelled) {
-              await loadedDoc.destroy();
-              return;
-            }
+            if (cancelled) return;
             pdfDocRef.current = loadedDoc;
             setNumPages(loadedDoc.numPages);
             const clampedInitial = Math.min(
@@ -156,12 +155,10 @@ const DynamicPdfCanvasViewer = dynamic<PdfCanvasViewerProps>(
               // Ignora cancelamento tardio
             }
           }
-          if (loadedDoc) {
-            void loadedDoc.destroy();
-          }
+          void loadingTask.destroy().catch(() => {});
           pdfDocRef.current = null;
         };
-      }, [docCode, pdfData]);
+      }, [docCode, pdfUrl]);
 
       // Renderiza a página atual no <canvas> com suporte a HiDPI
       useEffect(() => {
@@ -661,7 +658,7 @@ type ReaderStatus =
   | { kind: "error"; message: string }
   | {
       kind: "ready";
-      data: ArrayBuffer;
+      url: string;
       startPage: number;
       startBookmarks: number[];
     };
@@ -674,6 +671,7 @@ export function PdfReaderClient({
   publisher,
   copyrightStatus,
   totalPagesHint,
+  online,
   officialExternalLinks,
 }: PdfReaderClientProps) {
   const { hydrated, readingProgress, saveReadingProgress } = useVeritas();
@@ -692,7 +690,7 @@ export function PdfReaderClient({
     setStatus({ kind: "fetching" });
     try {
       const response = await fetch(
-        `/api/library/${encodeURIComponent(docCode)}/file`,
+        `/api/library/${encodeURIComponent(docCode)}/file?format=json`,
         {
           method: "GET",
           cache: "no-store",
@@ -701,7 +699,7 @@ export function PdfReaderClient({
 
       if (response.status === 403) {
         let serverMessage =
-          "A leitura integral desta obra está protegida por direitos autorais neste ambiente público.";
+          "Esta edição ainda não está disponível para leitura integral no Veritas.";
         try {
           const json = (await response.json()) as { error?: string };
           if (json.error) serverMessage = json.error;
@@ -725,10 +723,11 @@ export function PdfReaderClient({
         return;
       }
 
-      const buffer = await response.arrayBuffer();
+      const { url } = await response.json() as { url?: string };
+      if (!url) throw new Error("Endereço do PDF indisponível");
       setStatus({
         kind: "ready",
-        data: buffer,
+        url,
         startPage: savedRecord?.currentPage ?? 1,
         startBookmarks: savedRecord?.bookmarks ? [...savedRecord.bookmarks] : [],
       });
@@ -781,7 +780,7 @@ export function PdfReaderClient({
       <DynamicPdfCanvasViewer
         docCode={docCode}
         title={title}
-        pdfData={status.data}
+        pdfUrl={status.url}
         initialPage={status.startPage}
         initialBookmarks={status.startBookmarks}
         onProgressChange={handleProgressChange}
@@ -810,9 +809,7 @@ export function PdfReaderClient({
             className="max-w-2xl text-sm leading-relaxed"
             style={{ color: "var(--color-text-muted)" }}
           >
-            Nenhum arquivo PDF é carregado automaticamente. O leitor só é
-            inicializado quando você solicita a abertura e respeita estritamente
-            as regras de direitos autorais do ambiente.
+            {online ? "Leia o PDF no site e retome de onde parou." : "O catálogo mantém a ficha bibliográfica desta edição."}
           </p>
 
           {savedRecord && (
@@ -833,7 +830,7 @@ export function PdfReaderClient({
           )}
         </div>
 
-        <div className="shrink-0">
+        {online && <div className="shrink-0">
           <button
             type="button"
             onClick={() => void handleOpenReader()}
@@ -854,11 +851,10 @@ export function PdfReaderClient({
               </>
             )}
           </button>
-        </div>
+        </div>}
       </div>
 
-      {/* Estado 403: Proteção de Direitos Autorais no Ambiente Público/Vercel */}
-      {status.kind === "restricted" && (
+      {(!online || status.kind === "restricted") && (
         <div
           className="mt-6 space-y-5 rounded-xl border p-5"
           style={{
@@ -878,16 +874,13 @@ export function PdfReaderClient({
             </div>
             <div className="space-y-1.5">
               <h3 className="font-editorial text-xl font-semibold">
-                Leitura integral protegida neste ambiente público
+                PDF integral indisponível
               </h3>
               <p
                 className="text-sm leading-relaxed"
                 style={{ color: "var(--color-text-muted)" }}
               >
-                {status.message} O Veritas mantém uma política rigorosa de
-                integridade editorial e nunca disponibiliza publicamente textos
-                integrais de obras protegidas ou sem licença explícita de
-                redistribuição.
+                {status.kind === "restricted" ? status.message : "A publicação desta edição depende da verificação dos direitos de distribuição."}
               </p>
             </div>
           </div>
@@ -930,43 +923,6 @@ export function PdfReaderClient({
             </div>
           )}
 
-          {/* Instrução clara do Modo Pessoal Local */}
-          <div
-            className="space-y-2 rounded-xl border p-4 text-xs"
-            style={{
-              borderColor: "var(--color-border)",
-              backgroundColor: "var(--color-surface)",
-            }}
-          >
-            <p className="flex items-center gap-1.5 font-semibold">
-              <Terminal
-                className="h-3.5 w-3.5"
-                style={{ color: "var(--color-liturgical)" }}
-              />
-              Modo Pessoal Local (acervo próprio)
-            </p>
-            <p
-              className="leading-relaxed"
-              style={{ color: "var(--color-text-muted)" }}
-            >
-              Se você executa o Veritas localmente com o seu próprio acervo
-              autorizado, habilite a leitura sob demanda no arquivo{" "}
-              <code className="rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold" style={{ backgroundColor: "var(--color-surface-elevated)" }}>
-                .env.local
-              </code>{" "}
-              e reinicie o servidor local:
-            </p>
-            <pre
-              className="overflow-x-auto rounded-lg border px-3 py-2 font-mono text-[11px]"
-              style={{
-                borderColor: "var(--color-border)",
-                backgroundColor: "var(--color-background)",
-                color: "var(--color-text)",
-              }}
-            >
-              VERITAS_LOCAL_LIBRARY_ENABLED=true
-            </pre>
-          </div>
         </div>
       )}
 

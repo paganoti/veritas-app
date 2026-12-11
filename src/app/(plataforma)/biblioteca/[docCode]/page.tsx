@@ -34,6 +34,7 @@ import {
   FavoriteButton,
 } from "@/components/ui/favorite-button";
 import { PdfReaderClient } from "@/features/library/pdf-reader-client";
+import { getLibraryPdfEdition } from "@/config/library-pdfs";
 
 interface CoverPalette {
   bg: string;
@@ -165,9 +166,9 @@ const COPYRIGHT_LABELS: Record<string, string> = {
   protegido_direitos_autorais:
     "Obra protegida por direitos autorais — redistribuição pública bloqueada.",
   direitos_nao_verificados_restrito_local:
-    "Situação autoral não verificada integralmente — acesso integral restrito ao modo pessoal local.",
+    "A permissão para disponibilizar esta edição integralmente ainda não foi verificada.",
   magisterio_traducao_verificar_origem:
-    "Documento magisterial com tradução sujeita a verificação de origem/licença — consulte o portal oficial da Santa Sé ou o modo local.",
+    "Documento magisterial com tradução sujeita à verificação de origem e licença. Consulte o portal oficial da Santa Sé.",
   magisterio_lev_verificar_reproducao:
     "Documento magisterial ou compilação editorial vinculada à Libreria Editrice Vaticana / editora — reprodução integral restrita.",
   obra_original_antiga_traducao_protegida:
@@ -251,6 +252,9 @@ export default async function LibraryDocumentDetailPage({
     : null;
 
   const languageLabel = LANGUAGE_LABELS[doc.language] ?? doc.language;
+  const pdfEdition = doc.can_publish_full_text
+    ? getLibraryPdfEdition(doc.exact_duplicate_of ?? doc.doc_id)
+    : undefined;
   const copyrightDescription =
     COPYRIGHT_LABELS[doc.copyright_status] ??
     "Acesso integral sujeito à verificação de direitos autorais; redistribuição pública bloqueada.";
@@ -673,16 +677,22 @@ export default async function LibraryDocumentDetailPage({
             className="mt-2 text-sm leading-relaxed"
             style={{ color: "var(--color-text-muted)" }}
           >
-            {copyrightDescription}
+            {pdfEdition ? pdfEdition.credit : copyrightDescription}
           </p>
           <p
             className="mt-2 flex items-center gap-1.5 text-xs font-medium"
             style={{ color: "var(--color-liturgical)" }}
           >
             <FileWarning className="h-3.5 w-3.5 shrink-0" />
-            Publicação pública de texto integral: desabilitada por política
-            editorial conservadora.
+            {pdfEdition ? `PDF integral disponível · ${pdfEdition.license}` : "PDF integral indisponível nesta edição."}
           </p>
+          {pdfEdition && (
+            <p className="mt-2 flex flex-wrap gap-x-4 text-xs">
+              <a href={pdfEdition.sourceUrl} className="underline" target="_blank" rel="noreferrer">Fonte da edição</a>
+              {pdfEdition.licenseUrl && <a href={pdfEdition.licenseUrl} className="underline" target="_blank" rel="noreferrer">Licença</a>}
+              <a href={`/api/library/${doc.doc_id}/file`} className="underline" target="_blank" rel="noreferrer">Abrir PDF em nova aba</a>
+            </p>
+          )}
         </div>
       </section>
 
@@ -695,6 +705,7 @@ export default async function LibraryDocumentDetailPage({
         publisher={doc.publisher}
         copyrightStatus={doc.copyright_status}
         totalPagesHint={doc.page_count}
+        online={Boolean(pdfEdition)}
       />
 
       {/* Assuntos Relacionados na Árvore do Conhecimento */}

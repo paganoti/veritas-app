@@ -26,11 +26,13 @@ export default async function BibliotecaPage({
     category?: string;
     tier?: string;
     language?: string;
+    online?: string;
     sort?: string;
     page?: string;
   }>;
 }) {
   const params = await searchParams;
+  const online = params.online === "1";
 
   const q = (params.q ?? "").trim();
   const category = params.category && params.category.trim() ? params.category.trim() : "all";
@@ -48,6 +50,7 @@ export default async function BibliotecaPage({
     category,
     tier,
     language,
+    online,
     sort,
     page,
     pageSize: 24,
@@ -66,6 +69,7 @@ export default async function BibliotecaPage({
         category,
         tier,
         language,
+        online,
         sort,
       }}
     />

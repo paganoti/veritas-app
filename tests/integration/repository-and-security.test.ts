@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getLibraryPdfEdition } from "@/config/library-pdfs";
 import {
   getAdminQualityTelemetry,
   getAllCuriosities,
@@ -13,7 +14,7 @@ import {
   getKnowledgeBranches,
   getStudyPaths,
   queryLibraryDocuments,
-  resolveLocalPdfFilePath,
+  getDocumentByCode,
 } from "@/repositories/research-repository";
 
 describe("Integridade do Repositório e Segurança Documental", () => {
@@ -35,17 +36,18 @@ describe("Integridade do Repositório e Segurança Documental", () => {
     const page = queryLibraryDocuments({ page: 1, pageSize: 24 });
     expect(page.total).toBe(630); // 630 únicos deduplicados
     for (const doc of page.items) {
-      expect(doc.can_publish_full_text).toBe(false);
+      expect(doc.can_publish_full_text).toBe(Boolean(getLibraryPdfEdition(doc.doc_id)));
       expect("_internalRelativePath" in doc).toBe(false);
       expect(JSON.stringify(doc)).not.toContain("C:\\Users\\");
     }
   });
 
-  it("bloqueia acesso a PDF local quando VERITAS_LOCAL_LIBRARY_ENABLED não é 'true'", () => {
-    const prev = process.env.VERITAS_LOCAL_LIBRARY_ENABLED;
-    process.env.VERITAS_LOCAL_LIBRARY_ENABLED = "false";
-    expect(resolveLocalPdfFilePath("DOC-0106")).toBeNull();
-    process.env.VERITAS_LOCAL_LIBRARY_ENABLED = prev;
+  it("filtra as edições verificadas de leitura online e mantém as demais indisponíveis", () => {
+    expect(queryLibraryDocuments({ online: true }).items.map((doc) => doc.doc_id).sort()).toEqual([
+      "DOC-0035", "DOC-0083", "DOC-0459", "DOC-0556",
+    ]);
+    expect(getDocumentByCode("DOC-0083")).toMatchObject({ publisher: "Editora Fi", copyright_status: "CC BY 4.0" });
+    expect(getDocumentByCode("DOC-0106")?.can_publish_full_text).toBe(false);
   });
 
   it("fornece telemetria administrativa consistente com zero Tier D em Curiosidades/Estudos", () => {

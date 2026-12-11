@@ -24,6 +24,7 @@ import type {
   StudyPathItem,
 } from "@/types/veritas";
 import { normalizeText } from "@/lib/utils";
+import { getLibraryPdfEdition } from "@/config/library-pdfs";
 
 /**
  * Repositório server-side que lê os conjuntos validados de `veritas-research/`
@@ -48,11 +49,6 @@ interface AnnualPlanFile {
   }>;
 }
 
-interface InternalDocumentRecord extends LibraryDocument {
-  /** Mantido apenas em memória no servidor para resolução segura no modo pessoal local */
-  _internalRelativePath?: string;
-}
-
 interface CachedResearchStore {
   curiosities: CuriosityItem[];
   studies: StudyItem[];
@@ -69,7 +65,7 @@ interface CachedResearchStore {
   catechismComparisons: CatechismComparison[];
   catechismPlans: CatechismReadingPlan[];
   saints: SaintItem[];
-  libraryDocs: InternalDocumentRecord[];
+  libraryDocs: LibraryDocument[];
   apologeticsQA: ApologeticsQAItem[];
   studyPaths: StudyPathItem[];
   examinationFoundations: ExaminationFoundation[];
@@ -101,10 +97,6 @@ export function resolveResearchRoot(): string {
   throw new Error(
     "Diretório veritas-research/ não encontrado. Defina VERITAS_RESEARCH_DIR ou execute a partir de veritas-app/."
   );
-}
-
-export function resolveArchiveRoot(): string {
-  return path.resolve(resolveResearchRoot(), "..");
 }
 
 function readJsonFile<T>(filePath: string): T {
@@ -151,17 +143,19 @@ function sanitizeCuriosity(raw: Record<string, unknown>): CuriosityItem {
   };
 }
 
-function sanitizeDocument(raw: Record<string, unknown>): InternalDocumentRecord {
+function sanitizeDocument(raw: Record<string, unknown>): LibraryDocument {
+  const edition = getLibraryPdfEdition(String(raw.exact_duplicate_of || raw.doc_id));
+  const reviewedPdf = edition?.sha256 === raw.sha256 ? edition : undefined;
   return {
     library_item_id: String(raw.library_item_id ?? raw.doc_id),
     doc_id: String(raw.doc_id),
     title: String(raw.title ?? "Sem título"),
     subtitle: raw.subtitle ? String(raw.subtitle) : null,
     author: String(raw.author ?? "Desconhecido"),
-    publisher: String(raw.publisher ?? "Desconhecido"),
+    publisher: reviewedPdf?.publisher ?? String(raw.publisher ?? "Desconhecido"),
     edition: String(raw.edition ?? "Desconhecido"),
     language: String(raw.language ?? "pt"),
-    year: String(raw.year ?? "Desconhecido"),
+    year: reviewedPdf?.year ?? String(raw.year ?? "Desconhecido"),
     page_count: typeof raw.page_count === "number" ? raw.page_count : null,
     original_summary: raw.original_summary ? String(raw.original_summary) : null,
     primary_category: String(raw.primary_category ?? "Geral"),
@@ -184,19 +178,12 @@ function sanitizeDocument(raw: Record<string, unknown>): InternalDocumentRecord 
       : [],
     extracted_text_quality: String(raw.extracted_text_quality ?? "alta"),
     processing_status: String(raw.processing_status ?? "extracted"),
-    copyright_status: String(
+    copyright_status: reviewedPdf?.license ?? String(
       raw.copyright_status ?? "direitos_nao_verificados_restrito_local"
     ),
     can_read_locally: Boolean(raw.can_read_locally ?? true),
-    can_publish_full_text: false, // Trava conservadora
-    _internalRelativePath: raw.relative_path ? String(raw.relative_path) : undefined,
+    can_publish_full_text: Boolean(reviewedPdf),
   };
-}
-
-function stripInternalFields(doc: InternalDocumentRecord): LibraryDocument {
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const { _internalRelativePath, ...publicDoc } = doc;
-  return publicDoc;
 }
 
 function loadStore(): CachedResearchStore {
@@ -494,31 +481,11 @@ export function getSaintOfTheDay(
 
 export function getDocumentByCode(docCode: string): LibraryDocument | null {
   const found = loadStore().libraryDocs.find((d) => d.doc_id === docCode);
-  return found ? stripInternalFields(found) : null;
+  return found ? { ...found } : null;
 }
 
 export function getAllLibraryDocuments(): LibraryDocument[] {
-  return loadStore().libraryDocs.map(stripInternalFields);
-}
-
-/**
- * Resolve o caminho absoluto seguro de um PDF SOMENTE para streaming controlado
- * no modo pessoal local (`VERITAS_LOCAL_LIBRARY_ENABLED=true`).
- */
-export function resolveLocalPdfFilePath(docCode: string): string | null {
-  if (process.env.VERITAS_LOCAL_LIBRARY_ENABLED !== "true") {
-    return null;
-  }
-  const found = loadStore().libraryDocs.find((d) => d.doc_id === docCode);
-  if (!found || !found._internalRelativePath) return null;
-  if (!found._internalRelativePath.toLowerCase().endsWith(".pdf")) return null;
-  if (found._internalRelativePath.includes("Patrística.rar::")) return null;
-
-  const archiveRoot = resolveArchiveRoot();
-  const resolved = path.resolve(archiveRoot, found._internalRelativePath);
-  if (!resolved.startsWith(archiveRoot)) return null;
-  if (!fs.existsSync(resolved)) return null;
-  return resolved;
+  return loadStore().libraryDocs.map((doc) => ({ ...doc }));
 }
 
 export function queryLibraryDocuments(params: {
@@ -527,6 +494,7 @@ export function queryLibraryDocuments(params: {
   tier?: string;
   language?: string;
   onlyUnique?: boolean;
+  online?: boolean;
   sort?: "title" | "author" | "pages_desc" | "tier";
   page?: number;
   pageSize?: number;
@@ -550,6 +518,9 @@ export function queryLibraryDocuments(params: {
   let filtered = all;
   if (params.onlyUnique !== false) {
     filtered = filtered.filter((d) => !d.exact_duplicate_of);
+  }
+  if (params.online) {
+    filtered = filtered.filter((document) => document.can_publish_full_text);
   }
   if (params.category && params.category !== "all") {
     filtered = filtered.filter((d) => d.primary_category === params.category);
@@ -594,7 +565,7 @@ export function queryLibraryDocuments(params: {
   const start = (page - 1) * pageSize;
 
   return {
-    items: sorted.slice(start, start + pageSize).map(stripInternalFields),
+    items: sorted.slice(start, start + pageSize).map((doc) => ({ ...doc })),
     total,
     page,
     pageSize,
@@ -949,7 +920,7 @@ export function getAdminQualityTelemetry() {
     tierDPendingReview: uniqueDocs
       .filter((d) => d.authority_tier === "D")
       .slice(0, 20)
-      .map(stripInternalFields),
+      .map((doc) => ({ ...doc })),
     upcomingPreview,
   };
 }

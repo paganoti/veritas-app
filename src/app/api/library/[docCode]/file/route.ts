@@ -1,57 +1,38 @@
-import fs from "fs";
 import { NextRequest, NextResponse } from "next/server";
+import { getLibraryPdfEdition } from "@/config/library-pdfs";
+import { signLibraryPdf } from "@/lib/supabase/library-pdf-server";
 import { getVerifiedUser } from "@/lib/supabase/server";
-import {
-  getDocumentByCode,
-  resolveLocalPdfFilePath,
-} from "@/repositories/research-repository";
+import { getDocumentByCode } from "@/repositories/research-repository";
 
-/**
- * Entrega sob demanda o PDF apenas quando o modo pessoal local está habilitado
- * (`VERITAS_LOCAL_LIBRARY_ENABLED=true`). Em produção (Vercel / público),
- * bloqueia qualquer obra protegida (`can_publish_full_text = false`) com HTTP 403.
- */
-export async function GET(
-  _request: NextRequest,
-  context: { params: Promise<{ docCode: string }> }
-) {
-  if (!await getVerifiedUser()) return NextResponse.json({ error: "Entre na sua conta." }, { status: 401 });
+const headers = { "Cache-Control": "private, no-store" };
+
+function failure(error: string, status: number) {
+  return NextResponse.json({ error }, { status, headers });
+}
+
+export async function GET(request: NextRequest, context: { params: Promise<{ docCode: string }> }) {
+  if (!await getVerifiedUser()) return failure("Entre na sua conta para ler o PDF.", 401);
+
   const { docCode } = await context.params;
-  if (!/^DOC-\d{4}$/.test(docCode)) {
-    return NextResponse.json(
-      { error: "Código de documento inválido." },
-      { status: 400 }
-    );
-  }
+  if (!/^DOC-\d{4}$/.test(docCode)) return failure("Código de documento inválido.", 400);
 
   const doc = getDocumentByCode(docCode);
-  if (!doc) {
-    return NextResponse.json(
-      { error: "Documento não encontrado no catálogo." },
-      { status: 404 }
-    );
+  if (!doc) return failure("Documento não encontrado no catálogo.", 404);
+
+  const editionCode = doc.exact_duplicate_of ?? doc.doc_id;
+  const edition = getLibraryPdfEdition(editionCode);
+  if (!doc.can_publish_full_text || !edition) {
+    return failure("Esta edição ainda não está disponível para leitura integral no Veritas.", 403);
   }
 
-  const localPath = resolveLocalPdfFilePath(docCode);
-  if (!localPath) {
-    return NextResponse.json(
-      {
-        error:
-          "Leitura integral indisponível neste ambiente. Esta obra possui restrição de direitos autorais para distribuição pública ou exige leitura pessoal local autorizada.",
-        copyrightStatus: doc.copyright_status,
-      },
-      { status: 403 }
-    );
+  try {
+    const signed = await signLibraryPdf(editionCode, edition);
+    if (!signed) return failure("O PDF está temporariamente indisponível. Tente novamente em instantes.", 503);
+    if (request.nextUrl.searchParams.get("format") === "json") {
+      return NextResponse.json({ url: signed.href }, { headers });
+    }
+    return NextResponse.redirect(signed, { status: 307, headers });
+  } catch {
+    return failure("Não foi possível conectar ao acervo digital. Tente novamente em instantes.", 503);
   }
-
-  const buffer = fs.readFileSync(localPath);
-  return new NextResponse(buffer, {
-    status: 200,
-    headers: {
-      "Content-Type": "application/pdf",
-      "Content-Disposition": `inline; filename="${doc.doc_id}.pdf"`,
-      "Cache-Control": "private, max-age=300",
-      "X-Content-Type-Options": "nosniff",
-    },
-  });
 }

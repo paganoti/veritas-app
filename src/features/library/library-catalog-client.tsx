@@ -37,6 +37,7 @@ export interface LibraryCatalogProps {
     category: string;
     tier: string;
     language: string;
+    online: boolean;
     sort: "title" | "author" | "pages_desc" | "tier";
   };
 }
@@ -156,6 +157,7 @@ function buildLibraryHref(params: {
   category?: string;
   tier?: string;
   language?: string;
+  online?: boolean;
   sort?: string;
   page?: number;
 }): string {
@@ -164,6 +166,7 @@ function buildLibraryHref(params: {
   if (params.category && params.category !== "all") qs.set("category", params.category);
   if (params.tier && params.tier !== "all") qs.set("tier", params.tier);
   if (params.language && params.language !== "all") qs.set("language", params.language);
+  if (params.online) qs.set("online", "1");
   if (params.sort && params.sort !== "title") qs.set("sort", params.sort);
   if (params.page && params.page > 1) qs.set("page", String(params.page));
   const query = qs.toString();
@@ -223,6 +226,7 @@ export function LibraryCatalogClient({
     currentFilters.category !== "all" ||
     currentFilters.tier !== "all" ||
     currentFilters.language !== "all" ||
+    currentFilters.online ||
     currentFilters.sort !== "title";
 
   const navigateWith = (patch: Partial<LibraryCatalogProps["currentFilters"]> & { page?: number }) => {
@@ -231,6 +235,7 @@ export function LibraryCatalogClient({
       category: patch.category !== undefined ? patch.category : currentFilters.category,
       tier: patch.tier !== undefined ? patch.tier : currentFilters.tier,
       language: patch.language !== undefined ? patch.language : currentFilters.language,
+      online: patch.online ?? currentFilters.online,
       sort: patch.sort !== undefined ? patch.sort : currentFilters.sort,
       page: patch.page ?? 1,
     };
@@ -445,6 +450,15 @@ export function LibraryCatalogClient({
           </form>
 
           <div className="flex flex-wrap items-center justify-between gap-2 md:justify-end">
+            <button
+              type="button"
+              aria-pressed={currentFilters.online}
+              onClick={() => navigateWith({ online: !currentFilters.online, q: searchInput })}
+              className={cn(currentFilters.online ? "veritas-btn-primary" : "veritas-btn-secondary", "inline-flex items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-medium")}
+            >
+              <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+              PDF online
+            </button>
             <button
               type="button"
               onClick={() => setShowFilters((v) => !v)}

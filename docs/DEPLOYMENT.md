@@ -17,7 +17,6 @@ Configure no painel do projeto na Vercel:
 | `SUPABASE_SERVICE_ROLE_KEY` | Server / Scripts apenas | Nunca expor no navegador |
 | `NEXT_PUBLIC_SITE_URL` | Production | `https://veritas.vercel.app` |
 | `APP_TIMEZONE` | All | `America/Fortaleza` |
-| `VERITAS_LOCAL_LIBRARY_ENABLED` | Production | **`false`** (obrigatório em produção) |
 
 ## 3. URLs de Callback no Supabase Auth
 
@@ -35,4 +34,5 @@ Os testes públicos do Playwright rodam sem sessão. Para os testes internos, de
 
 - O build da Vercel não processa PDFs nem executa scripts Python pesados.
 - `pdfjs-dist` é carregado apenas sob demanda (`next/dynamic`, `ssr: false`) quando o leitor integrado é aberto.
+- Os PDFs da biblioteca ficam no bucket privado `veritas-library-pdfs`. As edições liberadas são registradas com o SHA-256, a atribuição e a fonte em `src/config/library-pdf-editions.json`. Para conferir os arquivos locais, execute `node scripts/import/library-pdfs.mjs "<raiz-do-acervo>"`. Para enviá-los, carregue o ambiente de servidor e acrescente `--apply`. O importador confere o SHA-256 local e remoto e testa a leitura em partes.
 - Para ambiente em produção na Vercel sem acesso à pasta irmã `veritas-research/`, conecte a camada de dados ao Supabase PostgreSQL após rodar o importador (veja `docs/KNOWN_LIMITATIONS.md`).
