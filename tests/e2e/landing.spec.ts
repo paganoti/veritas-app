@@ -80,7 +80,6 @@ test("larguras, teclado e integração litúrgica", async ({ page }) => {
   await expect(site).toHaveAttribute("data-liturgical-color", current!);
   const readPalette = () => site.evaluate((element, liturgicalColors) => {
     const button = element.querySelector<HTMLElement>(".public-hero .public-button-primary")!;
-    const editorial = element.querySelectorAll(".public-hero-eyebrow, #landing-title em, #pillars-title");
     button.style.transitionProperty = "none";
     return liturgicalColors.map((color) => {
       element.setAttribute("data-liturgical-color", color);
@@ -89,7 +88,6 @@ test("larguras, teclado e integração litúrgica", async ({ page }) => {
         action: buttonStyle.backgroundColor,
         foreground: buttonStyle.color,
         surface: getComputedStyle(element).backgroundColor,
-        editorial: Array.from(editorial, (text) => getComputedStyle(text).color),
       };
     });
   }, colors);
@@ -101,9 +99,6 @@ test("larguras, teclado e integração litúrgica", async ({ page }) => {
   for (const palette of [dark, light]) {
     expect(new Set(palette.map(({ action }) => action)).size).toBe(colors.length);
     expect(new Set(palette.map(({ surface }) => surface)).size).toBe(1);
-    for (const { action, editorial } of palette) {
-      expect(editorial).toEqual([action, action, action]);
-    }
   }
   for (const [index, entry] of dark.entries()) {
     expect(entry.action).not.toBe(light[index].action);

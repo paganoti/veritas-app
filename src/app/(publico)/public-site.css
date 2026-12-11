@@ -98,10 +98,9 @@
   letter-spacing: .18em;
 }
 
-.public-brand svg { color: var(--public-gold); }
-
+.public-brand svg,
 .public-pillar svg,
-.public-benefits svg { color: var(--color-liturgical); }
+.public-benefits svg { color: var(--public-gold); }
 
 .public-nav, .public-actions {
   display: flex;
@@ -177,7 +176,7 @@
 }
 
 .public-eyebrow {
-  color: var(--color-liturgical);
+  color: var(--public-gold);
   font-size: 13px;
   font-weight: 650;
   line-height: 1.4;
@@ -199,7 +198,7 @@
 }
 
 .public-hero h1 { font-size: clamp(42px, 4.45vw, 60px); font-weight: 500; margin-top: clamp(24px, 3.7vw, 43px); }
-.public-hero h1 em { color: var(--color-liturgical); font-weight: inherit; white-space: nowrap; }
+.public-hero h1 em { color: var(--public-gold); font-weight: inherit; white-space: nowrap; }
 .public-hero-description { max-width: 46ch; margin-top: 22px; font-size: clamp(15px, 1.35vw, 17px); }
 .public-hero-actions { display: flex; flex-wrap: wrap; gap: 12px 16px; margin-top: 32px; }
 .public-hero-actions .public-button, .public-cta .public-button { min-height: 48px; }
